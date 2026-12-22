@@ -5,7 +5,7 @@
 No figure without a claim:
 
 * Figure 2 (validation, H1): every known-answer row, simulated mean against closed form.
-* Figure 3 (cost, H2 and H5b): p99 sojourn against the number of cells, per router.
+* Figure 3 (cost, H2 and H5b): q99 sojourn against the number of cells, per router.
 * Figure 4 (scope, H3): share of clients over budget, Bernoulli split against key affinity,
   observed (95% interval) and predicted by Equation (11).
 * Figure 5 (shuffle sharding, H5a and H5d): share of clients over budget against ``N``.
@@ -58,7 +58,7 @@ TEXT = {
         "round_robin": "round robin",
         "pool": "single pool (N = 1)",
         "cells": "number of cells N",
-        "q99": "p99 sojourn time (mean service = 1)",
+        "q99": "q99 sojourn time (mean service = 1)",
         "budget": "error budget b",
         "G": "share of clients over budget",
         "pred": "Equation (9)",
@@ -72,7 +72,7 @@ TEXT = {
         "metric": {
             "p_wait": "probability of waiting",
             "mean_wait": "mean wait",
-            "q_sojourn": "p99 sojourn",
+            "q_sojourn": "q99 sojourn",
             "F": "failed fraction",
             "G": "clients over budget",
         },
@@ -85,7 +85,7 @@ TEXT = {
         "round_robin": "rodízio",
         "pool": "grupo único (N = 1)",
         "cells": "número de células N",
-        "q99": "p99 da permanência (serviço médio = 1)",
+        "q99": "q99 da permanência (serviço médio = 1)",
         "budget": "orçamento de erro b",
         "G": "fração de clientes acima do orçamento",
         "pred": "Equação (9)",
@@ -99,7 +99,7 @@ TEXT = {
         "metric": {
             "p_wait": "probabilidade de espera",
             "mean_wait": "espera média",
-            "q_sojourn": "p99 da permanência",
+            "q_sojourn": "q99 da permanência",
             "F": "fração com falha",
             "G": "clientes acima do orçamento",
         },
@@ -250,7 +250,7 @@ def fig_validation(kat, out, lang):
 
 
 def fig_cost(res, out, lang):
-    """Figure 3: p99 sojourn against ``N`` per router (no skew, exponential service).
+    """Figure 3: q99 sojourn against ``N`` per router (no skew, exponential service).
 
     Parameters
     ----------
