@@ -30,9 +30,9 @@ INK, MUTED, DOWN_C, OK_C, ACCENT = "#1f2328", "#6e7781", "#cf222e", "#2da44e", "
 
 TEXT = {
     "en": {
-        "a": "(a) One pool: 1 queue, 12 servers",
-        "b": "(b) 4 cells, key affinity",
-        "c": "(c) Shuffle sharding, 2 cells per key",
+        "a": "(a) One pool:\n1 queue, 12 servers",
+        "b": "(b) 4 cells,\nkey affinity",
+        "c": "(c) Shuffle sharding,\n2 cells per key",
         "router": "router",
         "poison": "poison key",
         "down": "down",
@@ -41,9 +41,9 @@ TEXT = {
         "all": "every client fails",
     },
     "pt": {
-        "a": "(a) Grupo único: 1 fila, 12 servidores",
-        "b": "(b) 4 células, afinidade por chave",
-        "c": "(c) Shuffle sharding, 2 células por chave",
+        "a": "(a) Grupo único:\n1 fila, 12 servidores",
+        "b": "(b) 4 células,\nafinidade por chave",
+        "c": "(c) Shuffle sharding,\n2 células por chave",
         "router": "roteador",
         "poison": "chave venenosa",
         "down": "fora do ar",
@@ -52,6 +52,10 @@ TEXT = {
         "all": "todo cliente falha",
     },
 }
+
+
+# Font scale: the figure prints at the full text width (16 cm), about half its size.
+FS = 1.6
 
 
 def _box(ax, x, y, w, h, color, fill="white", lw=1.4):
@@ -125,41 +129,41 @@ def draw(lang):
         Language of the labels.
     """
     t = TEXT[lang]
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.2))
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.8))
     for ax in axes:
         ax.set_xlim(0, 4.4)
         ax.set_ylim(0, 4.4)
         ax.axis("off")
     # (a) pool
     ax = axes[0]
-    ax.set_title(t["a"], fontsize=11.5, color=INK, loc="left")
+    ax.set_title(t["a"], fontsize=11.5 * FS, color=INK, loc="left")
     _box(ax, 1.6, 3.3, 1.1, 0.6, ACCENT)
-    ax.text(2.15, 3.6, t["router"], ha="center", va="center", fontsize=10)
-    ax.text(2.15, 4.15, t["poison"], ha="center", fontsize=9.5, color=DOWN_C)
+    ax.text(2.15, 3.6, t["router"], ha="center", va="center", fontsize=10 * FS)
+    ax.text(2.15, 4.15, t["poison"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
     _box(ax, 0.4, 1.2, 3.6, 1.1, DOWN_C, "#ffebe9")
     _servers(ax, 2.2 - 11 * 0.22 / 2, 1.75, 12, DOWN_C)
     _arrow(ax, (2.15, 3.3), (2.15, 2.35), DOWN_C)
-    ax.text(2.2, 0.9, t["down"], ha="center", fontsize=9.5, color=DOWN_C)
-    ax.text(2.2, 0.5, t["all"], ha="center", fontsize=9.5, color=DOWN_C)
+    ax.text(2.2, 0.9, t["down"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
+    ax.text(2.2, 0.5, t["all"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
     # (b) cells with key affinity
     ax = axes[1]
-    ax.set_title(t["b"], fontsize=11.5, color=INK, loc="left")
+    ax.set_title(t["b"], fontsize=11.5 * FS, color=INK, loc="left")
     _box(ax, 1.6, 3.3, 1.1, 0.6, ACCENT)
-    ax.text(2.15, 3.6, t["router"], ha="center", va="center", fontsize=10)
+    ax.text(2.15, 3.6, t["router"], ha="center", va="center", fontsize=10 * FS)
     for i in range(4):
         x = 0.15 + i * 1.07
         down = i == 1
         _box(ax, x, 1.2, 0.92, 1.1, DOWN_C if down else INK, "#ffebe9" if down else "white")
         _servers(ax, x + 0.24, 1.75, 3, DOWN_C if down else INK)
         _arrow(ax, (2.15, 3.3), (x + 0.46, 2.35), DOWN_C if down else MUTED)
-    ax.text(0.15 + 1.07 + 0.46, 0.9, t["down"], ha="center", fontsize=9.5, color=DOWN_C)
-    ax.text(0.15 + 1.07 + 0.46, 0.5, t["fails"], ha="center", fontsize=9.5, color=DOWN_C)
-    ax.text(2.15, 4.15, t["poison"], ha="center", fontsize=9.5, color=DOWN_C)
+    ax.text(0.15 + 1.07 + 0.46, 0.9, t["down"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
+    ax.text(0.15 + 1.07 + 0.46, 0.5, t["fails"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
+    ax.text(2.15, 4.15, t["poison"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
     # (c) shuffle sharding
     ax = axes[2]
-    ax.set_title(t["c"], fontsize=11.5, color=INK, loc="left")
+    ax.set_title(t["c"], fontsize=11.5 * FS, color=INK, loc="left")
     _box(ax, 1.6, 3.3, 1.1, 0.6, ACCENT)
-    ax.text(2.15, 3.6, t["router"], ha="center", va="center", fontsize=10)
+    ax.text(2.15, 3.6, t["router"], ha="center", va="center", fontsize=10 * FS)
     for i in range(4):
         x = 0.15 + i * 1.07
         down = i in (0, 1)
@@ -169,15 +173,15 @@ def draw(lang):
     _arrow(ax, (2.0, 3.3), (1.68, 2.35), DOWN_C)
     _arrow(ax, (2.3, 3.3), (1.68, 2.35), MUTED, ls="--")
     _arrow(ax, (2.4, 3.3), (2.75, 2.35), OK_C)
-    ax.text(2.15, 4.15, t["poison"], ha="center", fontsize=9.5, color=DOWN_C)
-    ax.text(1.15, 0.9, t["down"], ha="center", fontsize=9.5, color=DOWN_C)
-    ax.text(2.75, 0.5, t["moves"], ha="center", fontsize=9.5, color=OK_C)
+    ax.text(2.15, 4.15, t["poison"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
+    ax.text(1.15, 0.9, t["down"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
+    ax.text(2.75, 0.5, t["moves"], ha="center", fontsize=9.5 * FS, color=OK_C)
     fig.tight_layout()
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("svg", "pdf", "png"):
         kw = {"dpi": 200} if ext == "png" else {}
-        if ext == "svg":
-            kw["metadata"] = {"Date": None}
+        if ext != "png":  # no creation date: rebuilds are byte-identical
+            kw["metadata"] = {"svg": {"Date": None}, "pdf": {"CreationDate": None}}[ext]
         fig.savefig(OUT / f"fig1-schematic-{lang}.{ext}", transparent=True, **kw)
     plt.close(fig)
 

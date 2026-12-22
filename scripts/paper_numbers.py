@@ -56,7 +56,7 @@ SOURCES = (
 )
 
 
-def render(value, decimals, lang, percent=False, sign=False):
+def render(value, decimals, lang, percent=False, sign=False, prop=False):
     """Render a value as printed in one edition.
 
     Parameters
@@ -71,6 +71,9 @@ def render(value, decimals, lang, percent=False, sign=False):
         Print ``100 value`` followed by ``%``.
     sign : bool
         Print an explicit sign; a minus is the Unicode minus.
+    prop : bool
+        A value that cannot exceed 1 (a share or a difference of shares): no zero before
+        the decimal mark (APA 7, section 6.36).
 
     Returns
     -------
@@ -79,6 +82,8 @@ def render(value, decimals, lang, percent=False, sign=False):
     """
     v = value * 100 if percent else value
     text = f"{abs(v):,.{decimals}f}"
+    if prop and text.startswith("0."):
+        text = text[1:]
     if lang == "pt":
         text = text.replace(",", "\0").replace(".", ",").replace("\0", ".")
     if v < 0:
@@ -134,14 +139,14 @@ def derive():
     cover = _load("output/posthoc/h3_coverage.json")
     out = {}
 
-    def put(name, value, decimals, source, percent=False, sign=False):
+    def put(name, value, decimals, source, percent=False, sign=False, prop=False):
         """Record one number with its renderings (arguments as in ``render``)."""
         out[name] = {
             "value": value,
             "decimals": decimals,
             "percent": percent,
-            "en": render(value, decimals, "en", percent, sign),
-            "pt": render(value, decimals, "pt", percent, sign),
+            "en": render(value, decimals, "en", percent, sign, prop),
+            "pt": render(value, decimals, "pt", percent, sign, prop),
             "source": source,
         }
 
@@ -169,7 +174,7 @@ def derive():
     put("kat_metric_checks", checks, 0, "output/kat.json")
     for metric in ("p_wait", "mean_wait", "q_sojourn", "F"):
         put(f"kat_maxdev_{metric}", max(rel[metric]), 1, "output/kat.json", percent=True)
-    put("kat_maxdev_G", max(rel["G"]), 3, "output/kat.json")
+    put("kat_maxdev_G", max(rel["G"]), 3, "output/kat.json", prop=True)
     put("kat_paired_maxdev", max(paired), 1, "output/kat.json", percent=True)
 
     # H2: cost of splitting, round robin against the Bernoulli split.
@@ -215,14 +220,37 @@ def derive():
     put("h3_small", reasons["predicted difference below max(0.02, half the larger)"], 0, "posthoc")
     put("h3_signflip", reasons["predicted sign changes with crash intensity"], 0, "posthoc")
     inv = {c["b"]: c for c in clear if c["N"] == 12 and c["level"] == 0.5}
-    put("h3_inv_pos_obs", inv["0.01"]["diff_G"][0], 3, "output/results.json:H3", sign=True)
-    put("h3_inv_pos_pred", inv["0.01"]["pred_diff"], 3, "output/results.json:H3", sign=True)
-    put("h3_inv_neg_obs", inv["0.1"]["diff_G"][0], 3, "output/results.json:H3", sign=True)
-    put("h3_inv_neg_pred", inv["0.1"]["pred_diff"], 3, "output/results.json:H3", sign=True)
+    put(
+        "h3_inv_pos_obs",
+        inv["0.01"]["diff_G"][0],
+        3,
+        "output/results.json:H3",
+        sign=True,
+        prop=True,
+    )
+    put(
+        "h3_inv_pos_pred",
+        inv["0.01"]["pred_diff"],
+        3,
+        "output/results.json:H3",
+        sign=True,
+        prop=True,
+    )
+    put(
+        "h3_inv_neg_obs", inv["0.1"]["diff_G"][0], 3, "output/results.json:H3", sign=True, prop=True
+    )
+    put(
+        "h3_inv_neg_pred",
+        inv["0.1"]["pred_diff"],
+        3,
+        "output/results.json:H3",
+        sign=True,
+        prop=True,
+    )
     calib = h3["calibration"]
     put("h3c_cells", len(calib), 0, "output/results.json:H3")
     err = [abs(c[f"obs_{a}"] - c[f"pred_{a}"]) for c in calib for a in ("event", "key")]
-    put("h3c_maxerr", max(err), 3, "output/results.json:H3")
+    put("h3c_maxerr", max(err), 3, "output/results.json:H3", prop=True)
 
     # H4: Equation (8) under independent crashes.
     h4 = res["H4"]["cells"]
@@ -246,8 +274,8 @@ def derive():
     put("h5a_cells", len(a["cells"]), 0, "output/results.json:H5")
     put("h5a_expected", a["expected"], 0, "output/results.json:H5")
     da = [c["diff_G"][0] for c in a["cells"]]
-    put("h5a_min", min(da), 2, "output/results.json:H5", sign=True)
-    put("h5a_max", max(da), 2, "output/results.json:H5", sign=True)
+    put("h5a_min", min(da), 2, "output/results.json:H5", sign=True, prop=True)
+    put("h5a_max", max(da), 2, "output/results.json:H5", sign=True, prop=True)
     b = res["H5"]["b_recovery"]
     put("h5b_cells", len(b), 0, "output/results.json:H5")
     # Observed share of the split's tail cost over the pool that shuffle sharding recovers.
@@ -267,8 +295,8 @@ def derive():
     put("h5d_expected", d["expected"], 0, "output/results.json:H5")
     put("h5d_opposite", d["opposite"], 0, "output/results.json:H5")
     dd = [c["diff_G"][0] for c in d["cells"] if c["N"] >= 30 and c["diff_G"][2] < 0]
-    put("h5d_opp_min", min(dd), 2, "output/results.json:H5", sign=True)
-    put("h5d_opp_max", max(dd), 2, "output/results.json:H5", sign=True)
+    put("h5d_opp_min", min(dd), 2, "output/results.json:H5", sign=True, prop=True)
+    put("h5d_opp_max", max(dd), 2, "output/results.json:H5", sign=True, prop=True)
 
     # H6: health-aware dilution as a capacity loss.
     h6 = res["H6"]["cells"]

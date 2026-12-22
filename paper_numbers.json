@@ -100,8 +100,8 @@
    "value": 0.034469999136387236,
    "decimals": 3,
    "percent": false,
-   "en": "0.034",
-   "pt": "0,034",
+   "en": ".034",
+   "pt": ",034",
    "source": "output/kat.json"
   },
   "kat_paired_maxdev": {
@@ -276,32 +276,32 @@
    "value": 0.9117450784117451,
    "decimals": 3,
    "percent": false,
-   "en": "+0.912",
-   "pt": "+0,912",
+   "en": "+.912",
+   "pt": "+,912",
    "source": "output/results.json:H3"
   },
   "h3_inv_pos_pred": {
    "value": 0.9190189605113683,
    "decimals": 3,
    "percent": false,
-   "en": "+0.919",
-   "pt": "+0,919",
+   "en": "+.919",
+   "pt": "+,919",
    "source": "output/results.json:H3"
   },
   "h3_inv_neg_obs": {
    "value": -0.08825492158825492,
    "decimals": 3,
    "percent": false,
-   "en": "−0.088",
-   "pt": "−0,088",
+   "en": "−.088",
+   "pt": "−,088",
    "source": "output/results.json:H3"
   },
   "h3_inv_neg_pred": {
    "value": -0.08098098095997172,
    "decimals": 3,
    "percent": false,
-   "en": "−0.081",
-   "pt": "−0,081",
+   "en": "−.081",
+   "pt": "−,081",
    "source": "output/results.json:H3"
   },
   "h3c_cells": {
@@ -316,8 +316,8 @@
    "value": 0.007273940607273932,
    "decimals": 3,
    "percent": false,
-   "en": "0.007",
-   "pt": "0,007",
+   "en": ".007",
+   "pt": ",007",
    "source": "output/results.json:H3"
   },
   "h4_cells": {
@@ -420,16 +420,16 @@
    "value": -0.3296963630296964,
    "decimals": 2,
    "percent": false,
-   "en": "−0.33",
-   "pt": "−0,33",
+   "en": "−.33",
+   "pt": "−,33",
    "source": "output/results.json:H5"
   },
   "h5a_max": {
    "value": -0.07367367367367367,
    "decimals": 2,
    "percent": false,
-   "en": "−0.07",
-   "pt": "−0,07",
+   "en": "−.07",
+   "pt": "−,07",
    "source": "output/results.json:H5"
   },
   "h5b_cells": {
@@ -500,16 +500,16 @@
    "value": -0.2652652652652653,
    "decimals": 2,
    "percent": false,
-   "en": "−0.27",
-   "pt": "−0,27",
+   "en": "−.27",
+   "pt": "−,27",
    "source": "output/results.json:H5"
   },
   "h5d_opp_max": {
    "value": -0.11221221221221221,
    "decimals": 2,
    "percent": false,
-   "en": "−0.11",
-   "pt": "−0,11",
+   "en": "−.11",
+   "pt": "−,11",
    "source": "output/results.json:H5"
   },
   "h6_cells": {

@@ -104,6 +104,11 @@ TEXT = {
 }
 
 
+# Drop the creation date so a rebuild writes byte-identical vector files
+# (the PDF backend names the key CreationDate, the SVG backend names it Date).
+NO_DATE = {"svg": {"Date": None}, "pdf": {"CreationDate": None}}
+
+
 def _style():
     """Apply the shared matplotlib style."""
     plt.rcParams.update(
@@ -146,7 +151,7 @@ def _save(fig, out, name, lang):
         fig.savefig(
             out / f"{name}-{lang}.{ext}",
             bbox_inches="tight",
-            metadata={"Date": None} if ext in ("svg", "pdf") else None,
+            metadata=NO_DATE.get(ext),
             **kw,
         )
     plt.close(fig)
@@ -382,7 +387,7 @@ def fig_shuffle(res, out, lang, rho=0.8, skew=0.0):
             xscale="log",
             xlabel=t["cells"],
             ylim=(-0.04, 1.04),
-            title=f"θD = {level:g}, b = {b}".replace(".", dec),
+            title=f"θD = {level:g}, b = {b.lstrip('0')}".replace(".", dec),
         )
         ax.set_xticks([2, 4, 6, 12, 30, 60], ["2", "4", "6", "12", "30", "60"])
         ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
