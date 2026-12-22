@@ -42,7 +42,8 @@ ROOT = Path(__file__).resolve().parent
 REP = ROOT / "output" / "replicated"
 SUMS = ROOT / "SHA256SUMS"
 MANIFEST = ROOT / "runs" / "confirmatory" / "manifest.json"
-# Published artefacts sealed by SHA256SUMS: the frozen record, the runs, every derived output.
+# Published artefacts sealed by SHA256SUMS: the frozen record, the runs, every derived output
+# and the paper.
 SEALED = (
     ["data/PREREGISTRATION.md", "data/preregistration.sha256", "data/prereg-code.sha256"]
     # The OpenTimestamps proof (.ots) is left out: upgrading it to the Bitcoin attestation
@@ -57,6 +58,8 @@ SEALED = (
         "output/posthoc/h3_coverage.json",
         "paper_numbers.json",
     ]
+    # The two editions of the paper, as published (PDF and the DOCX the number test reads).
+    + [f"docs/paper/paper-final{s}.{e}" for s in ("", "-en") for e in ("pdf", "docx")]
 )
 
 
