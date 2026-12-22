@@ -31,6 +31,7 @@ Repository: https://github.com/ulissesflores/mit507-yape-architecture-sim
 import argparse
 import hashlib
 import json
+import math
 import os
 import platform
 import subprocess
@@ -92,24 +93,43 @@ def step(title, cmd):
         sys.exit(f"FAILED: {title}")
 
 
-def same_results(published, replicated):
+def same_results(published, replicated, rel_tol=1e-9):
     """Compare two analysis outputs, ignoring only the dry-run flag.
+
+    Every key, length, verdict, count, string and boolean must be equal. Floats must agree to a
+    relative tolerance of ``rel_tol``: the published file was computed on macOS arm64, and
+    NumPy's vectorised summation on x86-64 Linux differs in the last binary digits (measured
+    maximum relative difference 3e-13 over 2,319 floats, every verdict identical).
 
     Parameters
     ----------
     published, replicated : pathlib.Path
         ``results.json`` files.
+    rel_tol : float
+        Relative tolerance for floats.
 
     Returns
     -------
     list of str
         Top-level keys that differ (empty when equal).
     """
+
+    def same(x, y):
+        if isinstance(x, dict):
+            return isinstance(y, dict) and x.keys() == y.keys() and all(same(x[k], y[k]) for k in x)
+        if isinstance(x, list):
+            return isinstance(y, list) and len(x) == len(y) and all(map(same, x, y))
+        if isinstance(x, float) and isinstance(y, float):
+            return math.isclose(x, y, rel_tol=rel_tol, abs_tol=0.0) or (x != x and y != y)
+        return type(x) is type(y) and x == y
+
     a = json.loads(published.read_text())
     b = json.loads(replicated.read_text())
     a.pop("dry_run", None)
     b.pop("dry_run", None)
-    return sorted(k for k in a.keys() | b.keys() if a.get(k) != b.get(k))
+    return sorted(
+        k for k in a.keys() | b.keys() if k not in a or k not in b or not same(a[k], b[k])
+    )
 
 
 def check_sums():
@@ -238,7 +258,7 @@ def main(argv=None):
     diff = same_results(ROOT / "output" / "results.json", REP / "results.json")
     if diff:
         sys.exit(f"FAILED: re-analysis differs from output/results.json in {diff}")
-    print("re-analysis equals output/results.json")
+    print("re-analysis equals output/results.json (floats to 1e-9 relative)")
     check_figures()
     print("\nALL CHECKS PASSED")
     return 0

@@ -105,7 +105,7 @@ H4 FAIL
 H5 PASS
 H6 PASS
 H3c PASS | H5d FAIL
-re-analysis equals output/results.json
+re-analysis equals output/results.json (floats to 1e-9 relative)
 ...
 24 vector figures byte-identical
 

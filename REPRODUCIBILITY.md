@@ -25,7 +25,8 @@ python run_all.py
 `run_all.py` checks the freeze and both timestamps, the hashes above, runs the test suite with
 no test skipped (closed-form validation, planted defects, and every number of both editions
 of the paper against the outputs), re-runs the analysis from the published runs and requires
-the same `results.json` verdict by verdict and number by number, and redraws every figure,
+the same `results.json`: every verdict, count and key equal, every float equal to a relative
+tolerance of 1e-9 (see Precision), and redraws every figure,
 requiring the vector files (SVG and PDF) to be byte-identical. PNG files are raster output of
 the local font stack and are not compared.
 
@@ -45,10 +46,13 @@ files must hash to the published manifests, and the analysis is then repeated on
 
 The simulator is an exact event recursion on random numbers drawn from seeds derived from a
 registered base (NumPy `default_rng`), with no wall-clock input. On the same platform and
-locked environment the outputs are bit-identical. Across platforms, the analysis compares
-results with exact equality; if a different CPU or library build ever moves a last decimal,
-`run_all.py` fails loudly rather than tolerating it, and the verdicts in `results.json` remain
-the reference.
+locked environment the outputs are bit-identical. The simulated rows are also identical across
+platforms: the spot re-run of two workloads per grid, which requires identical rows, passes on
+x86-64 Linux as on macOS arm64. The statistics computed from those rows are not: NumPy's
+vectorised summation differs between the two in the last binary digits (2,319 floats of
+`results.json` differ, by at most 3e-13 relative; every verdict, count and printed number is
+identical). `run_all.py` therefore compares floats to a relative tolerance of 1e-9 and
+everything else exactly; a change at the precision of any printed number fails it.
 
 ## What cannot change inside this package
 
