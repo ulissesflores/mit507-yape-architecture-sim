@@ -1,0 +1,9 @@
+{
+ "grid": "cost",
+ "workloads": 900,
+ "runs": 18900,
+ "reps": 30,
+ "seed_base": 41000000,
+ "dry_run": false,
+ "sha256": "df9f45740173f6dbeb7145246ea85d7b3fe720ff04e25daad23c267d34097f93"
+}

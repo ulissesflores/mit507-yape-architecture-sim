@@ -1,0 +1,9 @@
+{
+ "grid": "failure",
+ "workloads": 360,
+ "runs": 15120,
+ "reps": 30,
+ "seed_base": 41000000,
+ "dry_run": false,
+ "sha256": "371901c818227d5f3d9fe791bc28f75bfe4bfb56a3356e2ba50e70b2b95e775f"
+}
