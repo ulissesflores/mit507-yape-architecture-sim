@@ -25,6 +25,7 @@ path = [
   "LICENSE",
   "CITATION.cff",
   "codemeta.json",
+  ".bestpractices.json",
   ".zenodo.json",
   "SHA256SUMS",
   "legacy/**",
