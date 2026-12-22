@@ -62,7 +62,7 @@ READMEs point to the English edition.
 1. **One ruler for both sides of the trade-off.** Engineering guides describe what cells buy
    (a bounded blast radius) and queueing theory prices what they cost (lost pooling); here both
    are measured at the same total capacity, with the same metric, router by router.
-2. **Closed forms that decide before the data.** Equations for each router's tail cost and for
+2. **Closed forms that decide before the data.** Equations for the tail cost of the static routers (Bernoulli splitting, key affinity, round robin) and for
    the share of clients over their error budget under a poison client (Equations 1 to 9 of the
    paper), used to pick and sign every tested configuration from parameters alone; the sign rule
    held in 21 of 21 clear configurations, including an inversion as the budget changes.
@@ -200,7 +200,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
+assets/               banner, finding cards, terminal recording, README copies of Figure 3
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```

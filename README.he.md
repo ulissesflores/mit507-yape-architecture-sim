@@ -64,7 +64,7 @@ Report 2026-13, גרסה 3.0.0).
 1. **סרגל אחד לשני צדי הפשרה.** מדריכי הנדסה מתארים מה התאים קונים
    (תחום פגיעה חסום) ותורת התורים מתמחרת מה הם עולים (אובדן האיגום); כאן שניהם
    נמדדים באותה קיבולת כוללת, באותו מדד, נתב אחר נתב.
-2. **צורות סגורות שמכריעות לפני הנתונים.** משוואות לעלות הזנב של כל נתב ולשיעור
+2. **צורות סגורות שמכריעות לפני הנתונים.** משוואות לעלות הזנב של הנתבים הסטטיים (פיצול לפי בקשה, זיקה לפי מפתח, round robin) ולשיעור
    הלקוחות שמעל תקציב השגיאות שלהם תחת לקוח מורעל (משוואות 1 עד 9 במאמר),
    ששימשו לבחירה ולקביעת הסימן של כל תצורה שנבדקה מתוך הפרמטרים בלבד; כלל הסימן
    התקיים ב־21 מתוך 21 תצורות ברורות, כולל היפוך כשהתקציב משתנה.
@@ -230,7 +230,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
+assets/               banner, finding cards, terminal recording, README copies of Figure 3
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```

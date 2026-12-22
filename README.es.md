@@ -64,8 +64,7 @@ italiano y hebreo apuntan a la edición en inglés.
    compran las células (un alcance de fallo acotado) y la teoría de colas pone precio a lo que
    cuestan (agrupamiento perdido); aquí ambos se miden con la misma capacidad total, con la misma
    métrica, enrutador por enrutador.
-2. **Fórmulas cerradas que deciden antes de los datos.** Ecuaciones para el coste de cola de cada
-   enrutador y para la fracción de clientes por encima de su presupuesto de error ante un cliente
+2. **Fórmulas cerradas que deciden antes de los datos.** Ecuaciones para el coste de cola de los enrutadores estáticos (reparto por solicitud, afinidad por clave, round robin) y para la fracción de clientes por encima de su presupuesto de error ante un cliente
    envenenado (Ecuaciones 1 a 9 del artículo), usadas para elegir y dar signo a cada configuración
    probada solo a partir de los parámetros; la regla de signo se cumplió en 21 de 21 configuraciones
    claras, incluida una inversión cuando cambia el presupuesto.
@@ -210,7 +209,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
+assets/               banner, finding cards, terminal recording, README copies of Figure 3
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```

@@ -63,8 +63,7 @@ italiano e hebraico apontam para a edição inglesa.
    compram (um alcance de falha limitado) e a teoria de filas precifica o que elas custam
    (agrupamento perdido); aqui os dois são medidos com a mesma capacidade total, com a mesma
    métrica, roteador por roteador.
-2. **Fórmulas fechadas que decidem antes dos dados.** Equações para o custo de cauda de cada
-   roteador e para a fração de clientes acima do orçamento de erro sob um cliente envenenado
+2. **Fórmulas fechadas que decidem antes dos dados.** Equações para o custo de cauda dos roteadores estáticos (divisão de Bernoulli, afinidade por chave, rodízio) e para a fração de clientes acima do orçamento de erro sob um cliente envenenado
    (Equações 1 a 9 do artigo), usadas para escolher e dar o sinal de cada configuração testada só a
    partir dos parâmetros; a regra de sinal valeu em 21 de 21 configurações claras, incluindo uma
    inversão quando o orçamento muda.
@@ -208,7 +207,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
+assets/               banner, finding cards, terminal recording, README copies of Figure 3
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```

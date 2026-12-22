@@ -64,7 +64,7 @@ italiano ed ebraico rimandano all'edizione inglese.
    comprano le celle (un raggio di guasto limitato) e la teoria delle code dà un prezzo a che cosa
    costano (aggregazione perduta); qui entrambi sono misurati a parità di capacità totale, con la
    stessa metrica, router per router.
-2. **Forme chiuse che decidono prima dei dati.** Equazioni per il costo in coda di ogni router e per
+2. **Forme chiuse che decidono prima dei dati.** Equazioni per il costo in coda dei router statici (suddivisione per richiesta, affinità per chiave, round robin) e per
    la quota di clienti oltre il loro budget di errore con un cliente avvelenato (Equazioni da 1 a 9
    dell'articolo), usate per scegliere e dare il segno a ogni configurazione testata a partire dai
    soli parametri; la regola del segno ha retto in 21 su 21 configurazioni chiare, compresa
@@ -207,7 +207,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
+assets/               banner, finding cards, terminal recording, README copies of Figure 3
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```
