@@ -137,8 +137,7 @@ ALL CHECKS PASSED
 ## תוצאות
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="output/figures/fig3-cost-en.png">
-  <img src="output/figures/fig3-cost-en.png" width="100%" alt="אחוזון 99 של זמן השהייה במערכת מול מספר התאים, בעומסים 0.8 ו־0.9, עם מפתחות אחידים. מאגר אחד נשאר על 4.6. זיקה לפי מפתח עוברת את 400 החל מ־30 תאים. פיצול לפי בקשה מגיע ל־12.0 ול־23.3 ב־60 תאים, round robin ל־7.1 ול־12.5, ו־shuffle sharding עם בחירה מבין שניים ל־5.3 ול־5.9.">
+  <img src="assets/figures/fig3-cost-he.png" width="100%" alt="אחוזון 99 של זמן השהייה במערכת מול מספר התאים, בעומסים 0.8 ו־0.9, עם מפתחות אחידים. מאגר אחד נשאר על 4.6. זיקה לפי מפתח עוברת את 400 החל מ־30 תאים. פיצול לפי בקשה מגיע ל־12.0 ול־23.3 ב־60 תאים, round robin ל־7.1 ול־12.5, ו־shuffle sharding עם בחירה מבין שניים ל־5.3 ול־5.9.">
 </picture>
 
 | השערה | תפקיד | תוצאה |
@@ -218,6 +217,7 @@ push.
 README*.md            this file in 5 languages
 docs/paper/           the paper in PDF and DOCX, English and Portuguese
 docs/adr/             architecture decision records
+docs/community/       code of conduct in the other four languages
 isolation/            simulator, closed forms, known-answer validation (frozen)
 scripts/              grids, analysis, freeze check, figures, schematic, printed numbers
 posthoc/              coverage table of H3, made after the data and labelled as such
@@ -229,7 +229,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording
+assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```

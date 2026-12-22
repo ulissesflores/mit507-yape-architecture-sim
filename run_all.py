@@ -115,6 +115,7 @@ def same_results(published, replicated, rel_tol=1e-9):
     """
 
     def same(x, y):
+        """Return True when ``x`` and ``y`` agree under the rule above, recursively."""
         if isinstance(x, dict):
             return isinstance(y, dict) and x.keys() == y.keys() and all(same(x[k], y[k]) for k in x)
         if isinstance(x, list):

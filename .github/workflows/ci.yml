@@ -46,3 +46,4 @@ jobs:
       - run: ruff format --check .
       - run: ruff check .
       - run: interrogate -f 100 .
+      - run: reuse lint

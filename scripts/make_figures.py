@@ -19,7 +19,12 @@ Equation (7) (paper, Section 4.1).
 Every figure is written in English and Portuguese, as SVG, PDF and PNG with a transparent
 background. Labels sit in legends or away from reference lines, never on them.
 
-Run: ``python scripts/make_figures.py [--out DIR]`` (default ``output/figures``).
+With ``--readme``, only Figure 3 is drawn, in Spanish, Italian and Hebrew, as SVG and PNG in
+``assets/figures/``, for the Results section of the READMEs in those languages. The paper
+figures in ``output/figures/`` are not touched.
+
+Run: ``python scripts/make_figures.py [--out DIR]`` (default ``output/figures``), or
+``python scripts/make_figures.py --readme`` (default ``assets/figures``).
 
 Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
 Repository: https://github.com/ulissesflores/mit507-yape-architecture-sim
@@ -105,7 +110,39 @@ TEXT = {
         },
         "safe": "U = 1",
     },
+    # README-only editions of Figure 3 (``--readme``); they carry just the strings it uses.
+    "es": {
+        "event": "reparto por solicitud",
+        "key": "afinidad por clave",
+        "shuffle_choice": "shuffle sharding, elección de dos",
+        "round_robin": "round robin",
+        "pool": "grupo único (N = 1)",
+        "cells": "número de células N",
+        "q99": "q99 del tiempo en el sistema (servicio medio = 1)",
+        "rho": "carga",
+    },
+    "it": {
+        "event": "suddivisione per richiesta",
+        "key": "affinità per chiave",
+        "shuffle_choice": "shuffle sharding, scelta tra due",
+        "round_robin": "round robin",
+        "pool": "gruppo unico (N = 1)",
+        "cells": "numero di celle N",
+        "q99": "q99 del tempo nel sistema (servizio medio = 1)",
+        "rho": "carico",
+    },
+    "he": {
+        "event": "פיצול לפי בקשה",
+        "key": "זיקה לפי מפתח",
+        "shuffle_choice": "shuffle sharding, בחירה מבין שניים",
+        "round_robin": "round robin",
+        "pool": "מאגר אחד (N = 1)",
+        "cells": "מספר התאים N",
+        "q99": "אחוזון 99 של זמן השהייה (שירות ממוצע = 1)",  # starts in Hebrew: RTL base
+        "rho": "עומס",
+    },
 }
+COMMA = {"pt", "es", "it"}  # editions with a decimal comma
 
 
 # Drop the creation date so a rebuild writes byte-identical vector files
@@ -136,8 +173,8 @@ def _style():
     )
 
 
-def _save(fig, out, name, lang):
-    """Write a figure as SVG, PDF and PNG.
+def _save(fig, out, name, lang, exts=("svg", "pdf", "png")):
+    """Write a figure as SVG, PDF and PNG (or the formats in ``exts``).
 
     Parameters
     ----------
@@ -149,8 +186,10 @@ def _save(fig, out, name, lang):
         Base name.
     lang : str
         ``en`` or ``pt``.
+    exts : tuple of str
+        Formats to write.
     """
-    for ext in ("svg", "pdf", "png"):
+    for ext in exts:
         kw = {"dpi": 200} if ext == "png" else {}
         fig.savefig(
             out / f"{name}-{lang}.{ext}",
@@ -173,7 +212,7 @@ def _decimal(ax, lang, axis="y"):
     axis : str
         ``x`` or ``y``.
     """
-    if lang != "pt":
+    if lang not in COMMA:
         return
     fmt = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ","))
     (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(fmt)
@@ -249,7 +288,7 @@ def fig_validation(kat, out, lang):
     _save(fig, out, "fig2-validation", lang)
 
 
-def fig_cost(res, out, lang):
+def fig_cost(res, out, lang, exts=("svg", "pdf", "png")):
     """Figure 3: q99 sojourn against ``N`` per router (no skew, exponential service).
 
     Parameters
@@ -260,6 +299,8 @@ def fig_cost(res, out, lang):
         Output folder.
     lang : str
         Language.
+    exts : tuple of str
+        Formats to write.
     """
     t = TEXT[lang]
     rows = res["summaries"]["cost"]
@@ -289,14 +330,14 @@ def fig_cost(res, out, lang):
             xscale="log",
             yscale="log",
             xlabel=t["cells"],
-            title=f"{t['rho']} {rho:g}".replace(".", "," if lang == "pt" else "."),
+            title=f"{t['rho']} {rho:g}".replace(".", "," if lang in COMMA else "."),
         )
         ax.set_xticks([2, 4, 6, 12, 30, 60], ["2", "4", "6", "12", "30", "60"])
         ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     axes[0].set_ylabel(t["q99"])
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=8)
-    _save(fig, out, "fig3-cost", lang)
+    _save(fig, out, "fig3-cost", lang, exts)
 
 
 def fig_scope(res, out, lang, rho=0.8, skew=0.0, level=0.5):
@@ -386,7 +427,7 @@ def fig_shuffle(res, out, lang, rho=0.8, skew=0.0):
                 capsize=2,
                 label=t[router],
             )
-        dec = "," if lang == "pt" else "."
+        dec = "," if lang in COMMA else "."
         ax.set(
             xscale="log",
             xlabel=t["cells"],
@@ -439,7 +480,7 @@ def fig_health(res, out, lang):
     )
     ax.set(xscale="log", xlabel=t["U"], ylabel=t["bad"], ylim=(-0.03, 1.03))
     ticks = [0.8, 1, 1.5, 2, 3, 4]
-    ax.set_xticks(ticks, [f"{v:g}".replace(".", "," if lang == "pt" else ".") for v in ticks])
+    ax.set_xticks(ticks, [f"{v:g}".replace(".", "," if lang in COMMA else ".") for v in ticks])
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     _decimal(ax, lang)
     ax.legend(loc="lower right", framealpha=1)  # empty corner, away from U = 1
@@ -460,14 +501,18 @@ def main(argv=None):
         Exit status.
     """
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(ROOT / "output" / "figures"))
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--readme", action="store_true", help="Figure 3 in es, it and he only")
     a = ap.parse_args(argv)
-    out = Path(a.out)
+    out = Path(a.out or ROOT / ("assets/figures" if a.readme else "output/figures"))
     out.mkdir(parents=True, exist_ok=True)
     kat = json.loads((ROOT / "output" / "kat.json").read_text())
     res = json.loads((ROOT / "output" / "results.json").read_text())
     _style()
-    for lang in ("en", "pt"):
+    if a.readme:
+        for lang in ("es", "it", "he"):
+            fig_cost(res, out, lang, exts=("svg", "png"))
+    for lang in () if a.readme else ("en", "pt"):
         fig_validation(kat, out, lang)
         fig_cost(res, out, lang)
         fig_scope(res, out, lang)

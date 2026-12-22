@@ -122,7 +122,6 @@ O que cada selo prova e com que precisão: [`REPRODUCIBILITY.md`](REPRODUCIBILIT
 ## Resultados
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="output/figures/fig3-cost-pt.png">
   <img src="output/figures/fig3-cost-pt.png" width="100%" alt="Percentil 99 do tempo no sistema contra o número de células, nas cargas 0,8 e 0,9, com chaves uniformes. O grupo único fica em 4,6. A afinidade por chave passa de 400 a partir de 30 células. A divisão por requisição chega a 12,0 e 23,3 com 60 células, o round robin a 7,1 e 12,5, e o shuffle sharding com escolha de duas a 5,3 e 5,9.">
 </picture>
 
@@ -196,6 +195,7 @@ de curso; nenhum de seus números é reaproveitado.
 README*.md            this file in 5 languages
 docs/paper/           the paper in PDF and DOCX, English and Portuguese
 docs/adr/             architecture decision records
+docs/community/       code of conduct in the other four languages
 isolation/            simulator, closed forms, known-answer validation (frozen)
 scripts/              grids, analysis, freeze check, figures, schematic, printed numbers
 posthoc/              coverage table of H3, made after the data and labelled as such
@@ -207,7 +207,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording
+assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```

@@ -124,8 +124,7 @@ Qué prueba cada sello y con qué precisión: [`REPRODUCIBILITY.md`](REPRODUCIBI
 ## Resultados
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="output/figures/fig3-cost-en.png">
-  <img src="output/figures/fig3-cost-en.png" width="100%" alt="Percentil 99 del tiempo en el sistema frente al número de células, con cargas 0,8 y 0,9 y claves uniformes. El grupo único se mantiene en 4,6. La afinidad por clave supera 400 a partir de 30 células. El reparto por solicitud llega a 12,0 y 23,3 con 60 células, el round robin a 7,1 y 12,5, y el shuffle sharding con elección de dos a 5,3 y 5,9.">
+  <img src="assets/figures/fig3-cost-es.png" width="100%" alt="Percentil 99 del tiempo en el sistema frente al número de células, con cargas 0,8 y 0,9 y claves uniformes. El grupo único se mantiene en 4,6. La afinidad por clave supera 400 a partir de 30 células. El reparto por solicitud llega a 12,0 y 23,3 con 60 células, el round robin a 7,1 y 12,5, y el shuffle sharding con elección de dos a 5,3 y 5,9.">
 </picture>
 
 | Hipótesis | Papel | Resultado |
@@ -198,6 +197,7 @@ ninguno de sus números se reutiliza.
 README*.md            this file in 5 languages
 docs/paper/           the paper in PDF and DOCX, English and Portuguese
 docs/adr/             architecture decision records
+docs/community/       code of conduct in the other four languages
 isolation/            simulator, closed forms, known-answer validation (frozen)
 scripts/              grids, analysis, freeze check, figures, schematic, printed numbers
 posthoc/              coverage table of H3, made after the data and labelled as such
@@ -209,7 +209,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording
+assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```

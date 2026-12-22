@@ -119,7 +119,6 @@ What each seal proves and to what precision: [`REPRODUCIBILITY.md`](REPRODUCIBIL
 ## Results
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="output/figures/fig3-cost-en.png">
   <img src="output/figures/fig3-cost-en.png" width="100%" alt="99th percentile of sojourn time against the number of cells, at loads 0.8 and 0.9, with uniform keys. One pool stays at 4.6. Key affinity climbs past 400 from 30 cells on. Per-request splitting reaches 12.0 and 23.3 at 60 cells, round robin 7.1 and 12.5, and shuffle sharding with a choice of two 5.3 and 5.9.">
 </picture>
 
@@ -188,6 +187,7 @@ and a frozen analysis plan. The earlier code is kept unchanged in [`legacy/`](le
 README*.md            this file in 5 languages
 docs/paper/           the paper in PDF and DOCX, English and Portuguese
 docs/adr/             architecture decision records
+docs/community/       code of conduct in the other four languages
 isolation/            simulator, closed forms, known-answer validation (frozen)
 scripts/              grids, analysis, freeze check, figures, schematic, printed numbers
 posthoc/              coverage table of H3, made after the data and labelled as such
@@ -199,7 +199,7 @@ paper_numbers.json    every printed number, its source file and both printed for
 tests/                validation, planted defects, printed numbers
 run_all.py            single entry point (Track 1; --full for Track 2)
 colab/                zero-setup replication notebook
-assets/               banner, finding cards, terminal recording
+assets/               banner, finding cards, terminal recording, Figure 3 in es/it/he
 legacy/               version 2.0.0, unchanged
 LICENSES/             full licence texts
 ```
