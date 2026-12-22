@@ -17,6 +17,7 @@
 [![CI](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml)
 [![REUSE status](https://api.reuse.software/badge/github.com/ulissesflores/mit507-yape-architecture-sim)](https://api.reuse.software/info/github.com/ulissesflores/mit507-yape-architecture-sim)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/ulissesflores/mit507-yape-architecture-sim/badge)](https://securityscorecards.dev/viewer/?uri=github.com/ulissesflores/mit507-yape-architecture-sim)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18550/badge)](https://www.bestpractices.dev/projects/18550)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/ulissesflores/mit507-yape-architecture-sim/blob/main/colab/replication.ipynb)
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
@@ -227,19 +228,31 @@ LICENSES/             full licence texts
 
 ## Citação
 
-Cite o DOI de conceito [`10.5281/zenodo.18641335`](https://doi.org/10.5281/zenodo.18641335): ele
-cobre todas as versões e sempre resolve para a release mais recente. Cada release também tem o seu
-DOI de versão, listado no registro do Zenodo.
+Cite o artigo pelo DOI próprio, [`10.5281/zenodo.25533204`](https://doi.org/10.5281/zenodo.25533204)
+(edição em português; a edição em inglês é
+[`10.5281/zenodo.25533200`](https://doi.org/10.5281/zenodo.25533200)), e o pacote de replicação pelo
+DOI de conceito [`10.5281/zenodo.18641335`](https://doi.org/10.5281/zenodo.18641335): ele cobre
+todas as versões do pacote e sempre resolve para a release mais recente. Cada release também tem o
+seu DOI de versão, listado no registro do Zenodo.
 
 ```bibtex
 @techreport{flores2026isolation,
   author      = {Flores, Carlos Ulisses},
-  title       = {The price of isolation: when splitting a service into cells pays off},
+  title       = {O preço do isolamento: quando dividir um serviço em células compensa},
   institution = {Codex Hash Research Laboratory},
   number      = {Codex Hash Research Report 2026-13},
   year        = {2026},
-  doi         = {10.5281/zenodo.18641335},
-  url         = {https://github.com/ulissesflores/mit507-yape-architecture-sim},
+  doi         = {10.5281/zenodo.25533204},
+}
+
+@software{flores2026isolationpackage,
+  author    = {Flores, Carlos Ulisses},
+  title     = {The price of isolation: when splitting a service into cells pays off — replication package},
+  version   = {3.0.0},
+  publisher = {Zenodo},
+  year      = {2026},
+  doi       = {10.5281/zenodo.18641335},
+  url       = {https://github.com/ulissesflores/mit507-yape-architecture-sim},
 }
 ```
 

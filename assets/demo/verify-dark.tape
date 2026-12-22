@@ -19,7 +19,7 @@ Type "# The analysis plan was frozen and timestamped before the first confirmato
 Sleep 600ms
 Type "python scripts/freeze_prereg.py --check-stamped" Enter
 Sleep 4s
-Type "sha256sum --quiet -c SHA256SUMS && echo 'SHA256SUMS: 15 files OK'" Enter
+Type `sha256sum --quiet -c SHA256SUMS && echo "SHA256SUMS: $(grep -c . SHA256SUMS) files OK"` Enter
 Sleep 3s
 Type "python -m pytest -q tests/test_paper_numbers.py tests/test_brand_numbers.py" Enter
 Sleep 6s

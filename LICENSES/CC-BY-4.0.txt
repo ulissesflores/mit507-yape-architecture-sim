@@ -14,5 +14,6 @@ Human-readable summary: https://creativecommons.org/licenses/by/4.0/
 Attribution:
   Carlos Ulisses Flores, "The price of isolation: when splitting a service into
   cells pays off", Codex Hash Research Report 2026-13, Codex Hash Research
-  Laboratory (2026). https://doi.org/10.5281/zenodo.18641335
+  Laboratory (2026). https://doi.org/10.5281/zenodo.25533200 (English edition;
+  Portuguese edition https://doi.org/10.5281/zenodo.25533204)
   ORCID: https://orcid.org/0000-0002-6034-7765

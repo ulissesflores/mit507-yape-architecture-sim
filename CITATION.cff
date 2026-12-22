@@ -60,5 +60,14 @@ preferred-citation:
   institution:
     name: "Codex Hash Research Laboratory"
   number: "Codex Hash Research Report 2026-13"
-  doi: "10.5281/zenodo.18641335"
+  # The article has its own Zenodo records (English edition below; Portuguese edition 10.5281/zenodo.25533204);
+  # the software entry above keeps the concept DOI of the replication package.
+  doi: "10.5281/zenodo.25533200"
+  identifiers:
+    - type: doi
+      value: "10.5281/zenodo.25533200"
+      description: "Article, English edition"
+    - type: doi
+      value: "10.5281/zenodo.25533204"
+      description: "Article, Portuguese (Brazil) edition"
   url: "https://github.com/ulissesflores/mit507-yape-architecture-sim"
