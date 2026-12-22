@@ -1,6 +1,6 @@
 # Runtime of the study (exact versions in requirements.lock).
 numba>=0.60
-numpy>=2.0
+numpy>=2.4.6
 scipy>=1.13
 matplotlib>=3.9
 pytest>=8

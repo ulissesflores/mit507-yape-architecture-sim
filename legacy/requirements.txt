@@ -2,7 +2,7 @@
 # On Google Colab, only 'simpy' needs explicit installation;
 # numpy, pandas, matplotlib, and seaborn ship pre-compiled.
 simpy==4.1.1
-numpy==1.26.4
+numpy==2.4.6
 pandas==2.2.1
 matplotlib==3.8.3
 seaborn==0.13.2
