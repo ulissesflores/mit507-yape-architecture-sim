@@ -12,6 +12,7 @@ Python 3.13 and the `openssl` command line tool are required.
 pip install -r requirements.txt   # exact versions: requirements.lock
 python run_all.py                 # Track 1, about 6 minutes
 python run_all.py --full          # re-runs both grids, about 20 minutes on 14 cores
+python -m pytest -q               # the tests alone
 ```
 
 ## Frozen files
@@ -24,6 +25,9 @@ The following files are fixed by hashes (pre-registration or `SHA256SUMS`) and a
 A change of analysis is a new version with a new pre-registration, never an edit of the frozen one.
 
 ## Pull requests
+
+New functionality (a script, a check, a figure) comes with a test in `tests/`, added in the same pull request;
+the CI runs `python run_all.py`, which runs the tests, on every pull request.
 
 Other changes (documentation, additional tests, infrastructure) are welcome. Keep `python run_all.py`,
 `ruff format --check .`, `ruff check .`, `interrogate -f 100 .` and `reuse lint` passing.
