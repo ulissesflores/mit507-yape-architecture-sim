@@ -1,0 +1,434 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+"""Figures 2-6 of the paper, drawn from ``output/kat.json`` and ``output/results.json``.
+
+No figure without a claim:
+
+* Figure 2 (validation, H1): every known-answer row, simulated mean against closed form.
+* Figure 3 (cost, H2 and H5b): p99 sojourn against the number of cells, per router.
+* Figure 4 (scope, H3): share of clients over budget, Bernoulli split against key affinity,
+  observed (95% interval) and predicted by Equation (11).
+* Figure 5 (shuffle sharding, H5a and H5d): share of clients over budget against ``N``.
+* Figure 6 (health-aware routing, H6): share of bad requests against the live-capacity
+  utilisation of Equation (10), with the throughput bound ``1 - 1/U``.
+
+Every figure is written in English and Portuguese, as SVG, PDF and PNG with a transparent
+background. Labels sit in legends or away from reference lines, never on them.
+
+Run: ``python scripts/make_figures.py [--out DIR]`` (default ``output/figures``).
+
+Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
+Repository: https://github.com/ulissesflores/mit507-yape-architecture-sim
+"""
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from isolation import closed_form as cf  # noqa: E402
+
+INK, MUTED = "#191919", "#666666"
+SERIES = {
+    "event": "#257de0",
+    "key": "#f47230",
+    "shuffle_choice": "#00b894",
+    "round_robin": "#6a4ce2",
+    "event_health": "#257de0",
+}
+MARK = {"event": "o", "key": "s", "shuffle_choice": "^", "round_robin": "D"}
+TEXT = {
+    "en": {
+        "event": "Bernoulli split",
+        "key": "key affinity",
+        "shuffle_choice": "shuffle sharding, choice of two",
+        "round_robin": "round robin",
+        "pool": "pooled (N = 1)",
+        "cells": "number of cells N",
+        "q99": "p99 sojourn time (mean service = 1)",
+        "budget": "error budget b",
+        "G": "share of clients over budget",
+        "pred": "Equation (11)",
+        "obs": "simulated (95% interval)",
+        "formula": "closed form",
+        "sim": "simulated mean",
+        "U": "live-capacity utilisation U",
+        "bad": "share of failed or slow requests",
+        "bound": "bound 1 - 1/U",
+        "rho": "load",
+        "metric": {
+            "p_wait": "probability of waiting",
+            "mean_wait": "mean wait",
+            "q_sojourn": "p99 sojourn",
+            "F": "failed fraction",
+        },
+        "safe": "U = 1",
+    },
+    "pt": {
+        "event": "divisão de Bernoulli",
+        "key": "afinidade por chave",
+        "shuffle_choice": "shuffle sharding, escolha de duas",
+        "round_robin": "rodízio",
+        "pool": "pool (N = 1)",
+        "cells": "número de células N",
+        "q99": "p99 da permanência (serviço médio = 1)",
+        "budget": "orçamento de erro b",
+        "G": "fração de clientes acima do orçamento",
+        "pred": "Equação (11)",
+        "obs": "simulado (intervalo de 95%)",
+        "formula": "fórmula fechada",
+        "sim": "média simulada",
+        "U": "utilização da capacidade viva U",
+        "bad": "fração de requisições com falha ou lentas",
+        "bound": "limite 1 - 1/U",
+        "rho": "carga",
+        "metric": {
+            "p_wait": "probabilidade de espera",
+            "mean_wait": "espera média",
+            "q_sojourn": "p99 da permanência",
+            "F": "fração com falha",
+        },
+        "safe": "U = 1",
+    },
+}
+
+
+def _style():
+    """Apply the shared matplotlib style."""
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "font.size": 9,
+            "axes.edgecolor": MUTED,
+            "axes.labelcolor": INK,
+            "xtick.color": INK,
+            "ytick.color": INK,
+            "axes.grid": True,
+            "grid.color": "#e6e6e6",
+            "grid.linewidth": 0.6,
+            "axes.spines.top": False,
+            "axes.spines.right": False,
+            "legend.frameon": False,
+            "lines.linewidth": 2,
+            "svg.hashsalt": "isolation",
+            "savefig.transparent": True,
+        }
+    )
+
+
+def _save(fig, out, name, lang):
+    """Write a figure as SVG, PDF and PNG.
+
+    Parameters
+    ----------
+    fig : matplotlib.figure.Figure
+        Figure.
+    out : pathlib.Path
+        Output folder.
+    name : str
+        Base name.
+    lang : str
+        ``en`` or ``pt``.
+    """
+    for ext in ("svg", "pdf", "png"):
+        kw = {"dpi": 200} if ext == "png" else {}
+        fig.savefig(
+            out / f"{name}-{lang}.{ext}",
+            bbox_inches="tight",
+            metadata={"Date": None} if ext in ("svg", "pdf") else None,
+            **kw,
+        )
+    plt.close(fig)
+
+
+def _find(rows, **kv):
+    """Select summary rows matching every field.
+
+    Parameters
+    ----------
+    rows : list of dict
+        Summary rows.
+    **kv
+        Field values.
+
+    Returns
+    -------
+    list of dict
+        Matching rows sorted by ``N``.
+    """
+    sel = [r for r in rows if all(r[k] == v for k, v in kv.items())]
+    return sorted(sel, key=lambda r: r["N"])
+
+
+def fig_validation(kat, out, lang):
+    """Figure 2: simulated mean against closed form for every KAT metric.
+
+    Parameters
+    ----------
+    kat : dict
+        ``output/kat.json``.
+    out : pathlib.Path
+        Output folder.
+    lang : str
+        Language.
+    """
+    t = TEXT[lang]
+    fig, ax = plt.subplots(figsize=(4.6, 4.2))
+    marks = {"p_wait": "o", "mean_wait": "s", "q_sojourn": "^", "F": "D"}
+    colors = {"p_wait": "#257de0", "mean_wait": "#f47230", "q_sojourn": "#00b894", "F": "#6a4ce2"}
+    lo, hi = 1e9, 0
+    for metric in marks:
+        pts = [
+            (v["formula"], v["sim"][0])
+            for r in kat["rows"]
+            for k, v in r["metrics"].items()
+            if k == metric
+        ]
+        if not pts:
+            continue
+        x, y = np.array(pts).T
+        lo, hi = min(lo, x.min(), y.min()), max(hi, x.max(), y.max())
+        ax.scatter(
+            x,
+            y,
+            s=34,
+            marker=marks[metric],
+            color=colors[metric],
+            zorder=3,
+            label=t["metric"][metric],
+            edgecolor="white",
+            linewidth=0.6,
+        )
+    ax.plot([lo / 1.5, hi * 1.5], [lo / 1.5, hi * 1.5], ls="--", color=MUTED, lw=1, zorder=1)
+    ax.set(xscale="log", yscale="log", xlabel=t["formula"], ylabel=t["sim"])
+    ax.legend(loc="upper left")
+    _save(fig, out, "fig2-validation", lang)
+
+
+def fig_cost(res, out, lang):
+    """Figure 3: p99 sojourn against ``N`` per router (no skew, exponential service).
+
+    Parameters
+    ----------
+    res : dict
+        ``output/results.json``.
+    out : pathlib.Path
+        Output folder.
+    lang : str
+        Language.
+    """
+    t = TEXT[lang]
+    rows = res["summaries"]["cost"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=False)
+    for ax, rho in zip(axes, (0.8, 0.9), strict=True):
+        pool = _find(rows, rho=rho, skew=0.0, service="exp", router="event", N=1)[0]["q99"][0]
+        ax.axhline(pool, ls=":", color=MUTED, lw=1.2, label=t["pool"])
+        for router in ("event", "key", "round_robin", "shuffle_choice"):
+            sel = [
+                r
+                for r in _find(rows, rho=rho, skew=0.0, service="exp", router=router)
+                if r["N"] > 1
+            ]
+            n = [r["N"] for r in sel]
+            m = np.array([r["q99"][:3] for r in sel])
+            ax.errorbar(
+                n,
+                m[:, 0],
+                yerr=[m[:, 0] - m[:, 1], m[:, 2] - m[:, 0]],
+                marker=MARK[router],
+                ms=5,
+                color=SERIES[router],
+                label=t[router],
+                capsize=2,
+            )
+        ax.set(
+            xscale="log",
+            xlabel=t["cells"],
+            title=f"{t['rho']} {rho:g}".replace(".", "," if lang == "pt" else "."),
+        )
+        ax.set_xticks([2, 4, 6, 12, 30, 60], ["2", "4", "6", "12", "30", "60"])
+    axes[0].set_ylabel(t["q99"])
+    axes[1].legend(loc="upper left", fontsize=8)
+    _save(fig, out, "fig3-cost", lang)
+
+
+def fig_scope(res, out, lang, rho=0.8, skew=0.0, level=0.5):
+    """Figure 4: share of clients over budget, observed and Equation (11).
+
+    Parameters
+    ----------
+    res : dict
+        ``output/results.json``.
+    out : pathlib.Path
+        Output folder.
+    lang : str
+        Language.
+    rho, skew, level : float
+        Setting shown.
+    """
+    t = TEXT[lang]
+    rows = res["summaries"]["failure"]
+    budgets = ("0.001", "0.01", "0.05", "0.1")
+    bx = [float(b) for b in budgets]
+    fig, axes = plt.subplots(1, 3, figsize=(8.4, 3.0), sharey=True)
+    for ax, n in zip(axes, (6, 12, 30), strict=True):
+        for router in ("event", "key"):
+            r = _find(rows, rho=rho, skew=skew, scenario="C", level=level, router=router, N=n)[0]
+            m = np.array([r[f"G_{b}"][:3] for b in budgets])
+            ax.errorbar(
+                bx,
+                m[:, 0],
+                yerr=[m[:, 0] - m[:, 1], m[:, 2] - m[:, 0]],
+                marker=MARK[router],
+                ms=5,
+                color=SERIES[router],
+                capsize=2,
+                label=f"{t[router]}, {t['obs']}",
+            )
+            ax.plot(
+                bx,
+                [r[f"pred_G_{b}"] for b in budgets],
+                ls="--",
+                lw=1.2,
+                color=SERIES[router],
+                marker=MARK[router],
+                mfc="none",
+                ms=7,
+                label=f"{t[router]}, {t['pred']}",
+            )
+        ax.set(xscale="log", xlabel=t["budget"], title=f"N = {n}", ylim=(-0.04, 1.04))
+    axes[0].set_ylabel(t["G"])
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.16), fontsize=8)
+    _save(fig, out, "fig4-scope", lang)
+
+
+def fig_shuffle(res, out, lang, rho=0.8, skew=0.0):
+    """Figure 5: shuffle sharding with choice against key affinity and the Bernoulli split.
+
+    Parameters
+    ----------
+    res : dict
+        ``output/results.json``.
+    out : pathlib.Path
+        Output folder.
+    lang : str
+        Language.
+    rho, skew : float
+        Setting shown.
+    """
+    t = TEXT[lang]
+    rows = res["summaries"]["failure"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.2), sharey=True)
+    for ax, (level, b) in zip(axes, ((0.5, "0.05"), (5.0, "0.01")), strict=True):
+        for router in ("event", "key", "shuffle_choice"):
+            sel = [
+                r
+                for r in _find(rows, rho=rho, skew=skew, scenario="C", level=level, router=router)
+                if r["N"] > 1
+            ]
+            m = np.array([r[f"G_{b}"][:3] for r in sel])
+            ax.errorbar(
+                [r["N"] for r in sel],
+                m[:, 0],
+                yerr=[m[:, 0] - m[:, 1], m[:, 2] - m[:, 0]],
+                marker=MARK[router],
+                ms=5,
+                color=SERIES[router],
+                capsize=2,
+                label=t[router],
+            )
+        dec = "," if lang == "pt" else "."
+        ax.set(
+            xscale="log",
+            xlabel=t["cells"],
+            ylim=(-0.04, 1.04),
+            title=f"θD = {level:g}, b = {b}".replace(".", dec),
+        )
+        ax.set_xticks([2, 4, 6, 12, 30, 60], ["2", "4", "6", "12", "30", "60"])
+    axes[0].set_ylabel(t["G"])
+    axes[1].legend(loc="center right", fontsize=8)
+    _save(fig, out, "fig5-shuffle", lang)
+
+
+def fig_health(res, out, lang):
+    """Figure 6: bad share against the utilisation of Equation (10).
+
+    Parameters
+    ----------
+    res : dict
+        ``output/results.json``.
+    out : pathlib.Path
+        Output folder.
+    lang : str
+        Language.
+    """
+    t = TEXT[lang]
+    rows = [
+        r
+        for r in res["summaries"]["failure"]
+        if r["router"] == "event_health" and r["scenario"] == "C" and r["N"] >= 2
+    ]
+    fig, ax = plt.subplots(figsize=(4.8, 3.6))
+    u = np.array([cf.health_aware_utilisation(r["rho"], r["N"], r["level"]) for r in rows])
+    m = np.array([r["bad_share"][:3] for r in rows])
+    grid = np.linspace(min(u.min(), 0.75), u.max() * 1.05, 300)
+    ax.plot(grid, np.clip(1 - 1 / grid, 0, None), ls="--", color=MUTED, lw=1.2, label=t["bound"])
+    ax.axvline(1.0, ls=":", color=MUTED, lw=1, label=t["safe"])
+    ax.errorbar(
+        u,
+        m[:, 0],
+        yerr=[m[:, 0] - m[:, 1], m[:, 2] - m[:, 0]],
+        fmt="o",
+        ms=5,
+        color=SERIES["event_health"],
+        capsize=2,
+        zorder=3,
+    )
+    ax.set(xscale="log", xlabel=t["U"], ylabel=t["bad"], ylim=(-0.03, 1.03))
+    ax.legend(loc="upper left")
+    _save(fig, out, "fig6-health", lang)
+
+
+def main(argv=None):
+    """Draw every figure in both languages.
+
+    Parameters
+    ----------
+    argv : list of str, optional
+        Command-line arguments.
+
+    Returns
+    -------
+    int
+        Exit status.
+    """
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "output" / "figures"))
+    a = ap.parse_args(argv)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    kat = json.loads((ROOT / "output" / "kat.json").read_text())
+    res = json.loads((ROOT / "output" / "results.json").read_text())
+    _style()
+    for lang in ("en", "pt"):
+        fig_validation(kat, out, lang)
+        fig_cost(res, out, lang)
+        fig_scope(res, out, lang)
+        fig_shuffle(res, out, lang)
+        fig_health(res, out, lang)
+    print(f"figures -> {out}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

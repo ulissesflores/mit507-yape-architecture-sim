@@ -1,0 +1,35 @@
+{
+ "crash does not reset the request count": {
+  "killed": true,
+  "failed_tests": [
+   "FAILED tests/test_semantics.py::test_choice_of_two_forgets_killed_work - asse..."
+  ]
+ },
+ "departures do not decrement the count": {
+  "killed": true,
+  "failed_tests": [
+   "FAILED tests/test_semantics.py::test_choice_of_two_counts_departures - assert..."
+  ]
+ },
+ "a crash on a down cell restarts its downtime": {
+  "killed": true,
+  "failed_tests": [
+   "FAILED tests/test_semantics.py::test_crash_kills_queued_and_in_service_and_restarts_empty",
+   "FAILED tests/test_semantics.py::test_crash_during_downtime_does_not_extend_it"
+  ]
+ },
+ "health-aware routing counts down cells as live": {
+  "killed": true,
+  "failed_tests": [
+   "FAILED tests/test_semantics.py::test_static_split_rejects_but_health_aware_reroutes"
+  ]
+ },
+ "a crash does not kill present requests": {
+  "killed": true,
+  "failed_tests": [
+   "FAILED tests/test_semantics.py::test_crash_kills_queued_and_in_service_and_restarts_empty",
+   "FAILED tests/test_semantics.py::test_poison_crashes_the_cell_it_is_dispatched_to",
+   "FAILED tests/test_semantics.py::test_choice_of_two_forgets_killed_work - asse..."
+  ]
+ }
+}
