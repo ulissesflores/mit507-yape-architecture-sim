@@ -9,12 +9,13 @@ client owns two cells and the poison key takes down its own pair while a client 
 one of those cells moves to its other cell. No numbers are drawn.
 
 Inputs: none. Outputs: ``output/figures/fig1-schematic-{en,pt}.{svg,pdf,png}``.
-Run: ``python scripts/make_schematic.py``.
+Run: ``python scripts/make_schematic.py [--out DIR]`` (default ``output/figures``).
 
 Author: Carlos Ulisses Flores (ORCID 0000-0002-6034-7765).
 Repository: https://github.com/ulissesflores/mit507-yape-architecture-sim
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -120,13 +121,15 @@ def _arrow(ax, a, b, color=MUTED, style="-|>", ls="-"):
     )
 
 
-def draw(lang):
+def draw(lang, out=OUT):
     """Draw and save the schematic in one language.
 
     Parameters
     ----------
     lang : {"en", "pt"}
         Language of the labels.
+    out : pathlib.Path
+        Output folder.
     """
     t = TEXT[lang]
     fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.8))
@@ -177,12 +180,12 @@ def draw(lang):
     ax.text(1.15, 0.9, t["down"], ha="center", fontsize=9.5 * FS, color=DOWN_C)
     ax.text(2.75, 0.5, t["moves"], ha="center", fontsize=9.5 * FS, color=OK_C)
     fig.tight_layout()
-    OUT.mkdir(parents=True, exist_ok=True)
+    out.mkdir(parents=True, exist_ok=True)
     for ext in ("svg", "pdf", "png"):
         kw = {"dpi": 200} if ext == "png" else {}
         if ext != "png":  # no creation date: rebuilds are byte-identical
             kw["metadata"] = {"svg": {"Date": None}, "pdf": {"CreationDate": None}}[ext]
-        fig.savefig(OUT / f"fig1-schematic-{lang}.{ext}", transparent=True, **kw)
+        fig.savefig(out / f"fig1-schematic-{lang}.{ext}", transparent=True, **kw)
     plt.close(fig)
 
 
@@ -192,16 +195,19 @@ def main(argv=None):
     Parameters
     ----------
     argv : list of str, optional
-        Unused.
+        ``[--out DIR]``.
 
     Returns
     -------
     int
         Exit status.
     """
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(OUT))
+    out = Path(ap.parse_args(argv).out)
     plt.rcParams["svg.hashsalt"] = "price-of-isolation"
     for lang in TEXT:
-        draw(lang)
+        draw(lang, out)
     return 0
 
 

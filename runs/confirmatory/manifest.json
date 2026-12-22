@@ -1,0 +1,48 @@
+{
+ "run": "confirmatory",
+ "date": "2026-12-22",
+ "grids": {
+  "cost": {
+   "grid": "cost",
+   "workloads": 900,
+   "runs": 18900,
+   "reps": 30,
+   "seed_base": 41000000,
+   "dry_run": false,
+   "sha256": "df9f45740173f6dbeb7145246ea85d7b3fe720ff04e25daad23c267d34097f93"
+  },
+  "failure": {
+   "grid": "failure",
+   "workloads": 360,
+   "runs": 15120,
+   "reps": 30,
+   "seed_base": 41000000,
+   "dry_run": false,
+   "sha256": "371901c818227d5f3d9fe791bc28f75bfe4bfb56a3356e2ba50e70b2b95e775f"
+  }
+ },
+ "executions": 34020,
+ "preregistration_sha256": "0fd84c3fa1a07219723754247997a968517f102fe7f3373c5d2c4669fb6ccb98",
+ "sha256sums_sha256": "24d6f4e4f881253768887e686cd6e83915fdb96de25825a08eb0f97c436501a9",
+ "python": "3.13.9",
+ "pip_freeze": [
+  "contourpy==1.4.0",
+  "cycler==0.12.1",
+  "fonttools==4.69.1",
+  "iniconfig==2.3.0",
+  "kiwisolver==1.5.1",
+  "llvmlite==0.50.0",
+  "matplotlib==3.11.2",
+  "numba==0.68.1",
+  "numpy==2.5.5",
+  "packaging==26.3",
+  "pillow==13.0.0",
+  "pluggy==1.6.0",
+  "pygments==2.21.0",
+  "pyparsing==3.3.4",
+  "pytest==9.1.1",
+  "python-dateutil==4.0.0",
+  "scipy==1.18.1"
+ ],
+ "rerun": "python run_all.py --full"
+}

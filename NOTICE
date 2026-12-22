@@ -1,0 +1,27 @@
+The price of isolation: when splitting a service into cells pays off (version 3.0.0)
+Copyright 2026 Carlos Ulisses Flores, Codex Hash Research Laboratory.
+
+This repository is dual-licensed:
+
+  * Source code (isolation/, scripts/, tests/, posthoc/, run_all.py, colab/, .github/,
+    Dockerfile and configuration) -- Apache License 2.0.
+    See LICENSE and LICENSES/Apache-2.0.txt.
+
+  * Paper text and figures (docs/paper/, output/figures/), artwork (assets/) and
+    documentation -- Creative Commons Attribution 4.0 International (CC BY 4.0).
+    See LICENSES/CC-BY-4.0.txt.
+
+  * legacy/ holds the previous version (2.0.0) of the study -- Apache License 2.0.
+
+The pre-registration record, the run files and the derived outputs (data/, output/, runs/,
+paper_numbers.json) are covered as stated per path in REUSE.toml.
+
+Third-party material:
+
+  data/timestamps/tsa/ holds certificates of the FreeTSA time stamping authority,
+  redistributed as received. They are not covered by the licenses above.
+  See LICENSES/LicenseRef-FreeTSA-certificate.txt.
+
+The Codex Hash Research Laboratory mark (assets/brand/lab-lockup-*.png) is the one exception among the project's
+own material: all rights reserved; it is outside the Apache-2.0 and CC-BY-4.0 licenses.
+See LICENSES/LicenseRef-CodexHash-mark.txt.

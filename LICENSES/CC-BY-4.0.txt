@@ -1,0 +1,18 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The paper text and figures in this repository (docs/paper/, output/figures/,
+assets/ except the laboratory mark, and the documentation) are licensed under the
+Creative Commons Attribution 4.0 International License.
+
+You are free to share and adapt the material for any purpose, even commercially,
+provided you give appropriate credit, provide a link to the license, and indicate
+if changes were made.
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Attribution:
+  Carlos Ulisses Flores, "The price of isolation: when splitting a service into
+  cells pays off", Codex Hash Research Report 2026-13, Codex Hash Research
+  Laboratory (2026). https://doi.org/10.5281/zenodo.18641335
+  ORCID: https://orcid.org/0000-0002-6034-7765

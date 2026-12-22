@@ -7,23 +7,23 @@ Purpose
 ``paper_numbers.json`` lists the computed numbers of the paper with their English and
 Brazilian Portuguese renderings. The tests assert that (a) the committed file equals what
 ``scripts/paper_numbers.py`` derives now from the outputs, (b) the source hashes it records
-match the files, and (c) each rendering appears, as a standalone number, in each edition of
-the paper source found in ``docs/paper`` (or in the folder named by ``PAPER_DIR``), so a
-number edited in the text without its output fails.
+match the files, and (c) each rendering appears, as a standalone number, in the text of each
+published edition (``docs/paper/*.docx``, or the folder named by ``PAPER_DIR``), so a number
+edited in the text without its output fails.
 
 Inputs
 ------
-``paper_numbers.json``, the outputs it names and, when present, ``paper-final.md`` (pt-BR) and
-``paper-final-en.md`` (en).
+``paper_numbers.json``, the outputs it names and the two editions, ``paper-final.docx`` (pt-BR)
+and ``paper-final-en.docx`` (en).
 
 Outputs
 -------
-Pass/fail per number and edition; the edition checks are skipped when the source is absent.
+Pass/fail per number and edition; the edition checks are skipped when an edition is absent.
 
 How to run
 ----------
 ``python -m pytest tests/test_paper_numbers.py -q`` (``PAPER_DIR=<folder>`` to point at the
-paper sources).
+paper editions).
 
 Status
 ------
@@ -36,10 +36,12 @@ Repository: https://github.com/ulissesflores/mit507-yape-architecture-sim
 """
 
 import hashlib
+import html
 import json
 import os
 import re
 import sys
+import zipfile
 from pathlib import Path
 
 import pytest
@@ -50,7 +52,26 @@ import paper_numbers  # noqa: E402
 
 COMMITTED = json.loads((ROOT / "paper_numbers.json").read_text())
 PAPER_DIR = Path(os.environ.get("PAPER_DIR", ROOT / "docs" / "paper"))
-EDITIONS = {"pt": PAPER_DIR / "paper-final.md", "en": PAPER_DIR / "paper-final-en.md"}
+EDITIONS = {"pt": PAPER_DIR / "paper-final.docx", "en": PAPER_DIR / "paper-final-en.docx"}
+
+
+def docx_text(path):
+    """Return the visible text of a DOCX, one line per paragraph.
+
+    Parameters
+    ----------
+    path : pathlib.Path
+        The DOCX file.
+
+    Returns
+    -------
+    str
+        Runs joined inside each paragraph, so a number split across formatting runs is whole.
+    """
+    xml = zipfile.ZipFile(path).read("word/document.xml").decode("utf-8")
+    paragraphs = re.findall(r"<w:p[ >].*?</w:p>", xml, flags=re.S)
+    runs = [re.findall(r"<w:t(?: [^>]*)?>([^<]*)</w:t>", par) for par in paragraphs]
+    return "\n".join(html.unescape("".join(r)) for r in runs)
 
 
 def test_committed_equals_fresh_derivation():
@@ -86,7 +107,7 @@ def test_rendering_in_edition(name, lang):
     src = EDITIONS[lang]
     if not src.exists():
         pytest.skip(f"{src.name} not present")
-    text = src.read_text()
+    text = docx_text(src)
     printed = COMMITTED["numbers"][name][lang]
     pattern = r"(?<![\d.,])" + re.escape(printed).replace("−", "[−-]") + r"(?![\d]|[.,]\d)"
     assert re.search(pattern, text), f"{name}: {printed!r} not in {src.name}"

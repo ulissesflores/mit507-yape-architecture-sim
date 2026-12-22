@@ -12,6 +12,10 @@ No figure without a claim:
 * Figure 6 (health-aware routing, H6): share of bad requests against the live-capacity
   utilisation of Equation (10), with the throughput bound ``1 - 1/U``.
 
+Equation numbers here follow the pre-registration (``data/PREREGISTRATION.md``); the paper
+renumbers them, Equation (11) there being Equation (9) in the paper and Equation (10) being
+Equation (7) (paper, Section 4.1).
+
 Every figure is written in English and Portuguese, as SVG, PDF and PNG with a transparent
 background. Labels sit in legends or away from reference lines, never on them.
 
@@ -48,11 +52,11 @@ SERIES = {
 MARK = {"event": "o", "key": "s", "shuffle_choice": "^", "round_robin": "D"}
 TEXT = {
     "en": {
-        "event": "Bernoulli split",
+        "event": "Bernoulli splitting",
         "key": "key affinity",
         "shuffle_choice": "shuffle sharding, choice of two",
         "round_robin": "round robin",
-        "pool": "pooled (N = 1)",
+        "pool": "single pool (N = 1)",
         "cells": "number of cells N",
         "q99": "p99 sojourn time (mean service = 1)",
         "budget": "error budget b",
@@ -61,7 +65,7 @@ TEXT = {
         "obs": "simulated (95% interval)",
         "formula": "closed form",
         "sim": "simulated mean",
-        "U": "live-capacity utilisation U",
+        "U": "live-capacity utilization U",
         "bad": "share of failed or slow requests",
         "bound": "bound 1 − 1/U",
         "rho": "load",
@@ -241,7 +245,7 @@ def fig_validation(kat, out, lang):
         )
     ax.plot([lo / 1.5, hi * 1.5], [lo / 1.5, hi * 1.5], ls="--", color=MUTED, lw=1, zorder=1)
     ax.set(xscale="log", yscale="log", xlabel=t["formula"], ylabel=t["sim"])
-    ax.legend(loc="upper left")
+    ax.legend(loc="lower right", framealpha=1)  # opaque: no line under a label
     _save(fig, out, "fig2-validation", lang)
 
 
@@ -438,7 +442,7 @@ def fig_health(res, out, lang):
     ax.set_xticks(ticks, [f"{v:g}".replace(".", "," if lang == "pt" else ".") for v in ticks])
     ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     _decimal(ax, lang)
-    ax.legend(loc="upper left")
+    ax.legend(loc="lower right", framealpha=1)  # empty corner, away from U = 1
     _save(fig, out, "fig6-health", lang)
 
 
@@ -469,7 +473,8 @@ def main(argv=None):
         fig_scope(res, out, lang)
         fig_shuffle(res, out, lang)
         fig_health(res, out, lang)
-    print(f"figures -> {out}")
+    shown = out.resolve().relative_to(ROOT) if out.resolve().is_relative_to(ROOT) else out
+    print(f"figures -> {shown}")
     return 0
 
 

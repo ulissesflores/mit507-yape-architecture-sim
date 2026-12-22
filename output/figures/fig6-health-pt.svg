@@ -1545,14 +1545,14 @@ z
    </g>
    <g id="legend_1">
     <g id="line2d_33">
-     <path d="M 49.766797 18.988594 
-L 58.766797 18.988594 
-L 67.766797 18.988594 
+     <path d="M 213.679297 179.871187 
+L 222.679297 179.871187 
+L 231.679297 179.871187 
 " style="fill: none; stroke-dasharray: 4.44,1.92; stroke-dashoffset: 0; stroke: #666666; stroke-width: 1.2"/>
     </g>
     <g id="text_15">
      <!-- limite 1 − 1/U -->
-     <g transform="translate(74.966797 22.138594) scale(0.09 -0.09)">
+     <g transform="translate(238.879297 183.021187) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-c9c" d="M 678 2272 
 L 4684 2272 
@@ -1586,14 +1586,14 @@ z
      </g>
     </g>
     <g id="line2d_34">
-     <path d="M 49.766797 32.489297 
-L 58.766797 32.489297 
-L 67.766797 32.489297 
+     <path d="M 213.679297 193.371891 
+L 222.679297 193.371891 
+L 231.679297 193.371891 
 " style="fill: none; stroke-dasharray: 1,1.65; stroke-dashoffset: 0; stroke: #666666"/>
     </g>
     <g id="text_16">
      <!-- U = 1 -->
-     <g transform="translate(74.966797 35.639297) scale(0.09 -0.09)">
+     <g transform="translate(238.879297 196.521891) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-20" d="M 678 2906 
 L 4684 2906 

@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Continuous integration: on every push to main and pull request, (1) replicate the study
+# (Track 1 of run_all.py: freeze, hashes, tests, re-analysis, figures) and (2) check format,
+# lint and docstring coverage. Every Python package is installed by hash.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: pip install --require-hashes -r .github/requirements/ci.txt
+      # openssl (RFC 3161 verification) ships with the runner image.
+      - name: Replicate (Track 1)
+        run: python run_all.py
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install linters
+        run: pip install --require-hashes -r .github/requirements/lint.txt
+      - run: ruff format --check .
+      - run: ruff check .
+      - run: interrogate -f 100 .

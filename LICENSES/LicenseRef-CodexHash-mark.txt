@@ -1,0 +1,4 @@
+Codex Hash Research Laboratory mark (assets/brand/lab-lockup-light.png and lab-lockup-dark.png). Copyright 2026 Codex Hash Ltda.
+All rights reserved. The mark is outside the Apache-2.0 and CC-BY-4.0 licences of this package:
+where it appears, it is distributed only as part of this package's documentation, and it may not be reused,
+modified or redistributed outside this package without written permission.

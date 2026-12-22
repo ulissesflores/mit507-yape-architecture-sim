@@ -1493,12 +1493,12 @@ z
    <g id="legend_1">
     <g id="PathCollection_6">
      <g>
-      <use xlink:href="#mbc9633f5ef" x="65.810703" y="19.776094" style="fill: #257de0; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#mbc9633f5ef" x="150.582266" y="172.547297" style="fill: #257de0; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_13">
      <!-- probabilidade de espera -->
-     <g transform="translate(82.010703 22.138594) scale(0.09 -0.09)">
+     <g transform="translate(166.782266 174.909797) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-53" d="M 1159 525 
 L 1159 -1331 
@@ -1601,12 +1601,12 @@ z
     </g>
     <g id="PathCollection_7">
      <g>
-      <use xlink:href="#m5fe46da707" x="65.810703" y="33.636797" style="fill: #f47230; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m5fe46da707" x="150.582266" y="186.408" style="fill: #f47230; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_14">
      <!-- espera média -->
-     <g transform="translate(82.010703 35.999297) scale(0.09 -0.09)">
+     <g transform="translate(166.782266 188.7705) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-48"/>
       <use xlink:href="#DejaVuSans-56" transform="translate(61.53125 0)"/>
       <use xlink:href="#DejaVuSans-53" transform="translate(113.625 0)"/>
@@ -1623,12 +1623,12 @@ z
     </g>
     <g id="PathCollection_8">
      <g>
-      <use xlink:href="#m4df0048b93" x="65.810703" y="47.4975" style="fill: #00b894; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m4df0048b93" x="150.582266" y="200.268703" style="fill: #00b894; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_15">
      <!-- p99 da permanência -->
-     <g transform="translate(82.010703 49.86) scale(0.09 -0.09)">
+     <g transform="translate(166.782266 202.631203) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-1c" d="M 703 97 
 L 703 672 
@@ -1736,12 +1736,12 @@ z
     </g>
     <g id="PathCollection_9">
      <g>
-      <use xlink:href="#mb1530592b5" x="65.810703" y="61.151484" style="fill: #6a4ce2; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#mb1530592b5" x="150.582266" y="213.922687" style="fill: #6a4ce2; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_16">
      <!-- fração com falha -->
-     <g transform="translate(82.010703 63.513984) scale(0.09 -0.09)">
+     <g transform="translate(166.782266 216.285188) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-a9" d="M 3122 3366 
 L 3122 2828 
@@ -1856,12 +1856,12 @@ z
     </g>
     <g id="PathCollection_10">
      <g>
-      <use xlink:href="#m47dd52bd6e" x="65.810703" y="74.652187" style="fill: #b8860b; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m47dd52bd6e" x="150.582266" y="227.423391" style="fill: #b8860b; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_17">
      <!-- clientes acima do orçamento -->
-     <g transform="translate(82.010703 77.014687) scale(0.09 -0.09)">
+     <g transform="translate(166.782266 229.785891) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-57" d="M 1172 4494 
 L 1172 3500 

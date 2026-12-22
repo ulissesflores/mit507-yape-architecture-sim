@@ -1473,12 +1473,12 @@ z
    <g id="legend_1">
     <g id="PathCollection_6">
      <g>
-      <use xlink:href="#mbc9633f5ef" x="65.450703" y="19.776094" style="fill: #257de0; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#mbc9633f5ef" x="185.492422" y="173.420578" style="fill: #257de0; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_13">
      <!-- probability of waiting -->
-     <g transform="translate(81.650703 22.138594) scale(0.09 -0.09)">
+     <g transform="translate(201.692422 175.783078) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-53" d="M 1159 525 
 L 1159 -1331 
@@ -1626,12 +1626,12 @@ z
     </g>
     <g id="PathCollection_7">
      <g>
-      <use xlink:href="#m5fe46da707" x="65.450703" y="33.276797" style="fill: #f47230; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m5fe46da707" x="185.492422" y="186.921281" style="fill: #f47230; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_14">
      <!-- mean wait -->
-     <g transform="translate(81.650703 35.639297) scale(0.09 -0.09)">
+     <g transform="translate(201.692422 189.283781) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-50"/>
       <use xlink:href="#DejaVuSans-48" transform="translate(97.40625 0)"/>
       <use xlink:href="#DejaVuSans-44" transform="translate(158.9375 0)"/>
@@ -1645,12 +1645,12 @@ z
     </g>
     <g id="PathCollection_8">
      <g>
-      <use xlink:href="#m4df0048b93" x="65.450703" y="46.7775" style="fill: #00b894; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m4df0048b93" x="185.492422" y="200.421984" style="fill: #00b894; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_15">
      <!-- p99 sojourn -->
-     <g transform="translate(81.650703 49.14) scale(0.09 -0.09)">
+     <g transform="translate(201.692422 202.784484) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-1c" d="M 703 97 
 L 703 672 
@@ -1717,12 +1717,12 @@ z
     </g>
     <g id="PathCollection_9">
      <g>
-      <use xlink:href="#mb1530592b5" x="65.450703" y="60.278203" style="fill: #6a4ce2; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#mb1530592b5" x="185.492422" y="213.922688" style="fill: #6a4ce2; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_16">
      <!-- failed fraction -->
-     <g transform="translate(81.650703 62.640703) scale(0.09 -0.09)">
+     <g transform="translate(201.692422 216.285188) scale(0.09 -0.09)">
       <use xlink:href="#DejaVuSans-49"/>
       <use xlink:href="#DejaVuSans-44" transform="translate(35.203125 0)"/>
       <use xlink:href="#DejaVuSans-4c" transform="translate(96.484375 0)"/>
@@ -1742,12 +1742,12 @@ z
     </g>
     <g id="PathCollection_10">
      <g>
-      <use xlink:href="#m47dd52bd6e" x="65.450703" y="73.778906" style="fill: #b8860b; stroke: #ffffff; stroke-width: 0.6"/>
+      <use xlink:href="#m47dd52bd6e" x="185.492422" y="227.423391" style="fill: #b8860b; stroke: #ffffff; stroke-width: 0.6"/>
      </g>
     </g>
     <g id="text_17">
      <!-- clients over budget -->
-     <g transform="translate(81.650703 76.141406) scale(0.09 -0.09)">
+     <g transform="translate(201.692422 229.785891) scale(0.09 -0.09)">
       <defs>
        <path id="DejaVuSans-59" d="M 191 3500 
 L 800 3500 
