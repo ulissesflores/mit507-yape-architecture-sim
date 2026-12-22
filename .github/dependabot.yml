@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Carlos Ulisses Flores (Codex Hash Ltda.)
+#
+# Dependabot: weekly update pull requests for the GitHub Actions pins and the Python requirements.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+  # requirements.lock records the environment of the frozen run. A pull request that changes
+  # it belongs to a new version with a new pre-registration, not to the published one.
+  - package-ecosystem: pip
+    directories:
+      - "/"
+      - "/.github/requirements"
+    schedule:
+      interval: weekly

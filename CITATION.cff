@@ -1,22 +1,64 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this replication package or cite the paper, please use the metadata below."
+title: "The price of isolation: when splitting a service into cells pays off — replication package"
+type: software
 authors:
   - family-names: "Flores"
     given-names: "Carlos Ulisses"
     orcid: "https://orcid.org/0000-0002-6034-7765"
+    affiliation: "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
     website: "https://ulissesflores.com"
-title: "Yape Architecture Simulation: Monolith vs. Cell-Based Resilience"
-version: 2.0.0
-date-released: 2026-02-15
-url: "https://github.com/ulissesflores/mit507-yape-architecture-sim"
-doi: 10.5281/zenodo.18645894
-license: Apache-2.0
+version: "3.0.0"
+date-released: "2026-12-22"
+# doi is the Zenodo concept (umbrella) DOI: it always resolves to the latest deposited version.
+# Version 2.0.0 (the earlier study this release replaces) is Version DOI 10.5281/zenodo.18645894.
+doi: "10.5281/zenodo.18641335"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.18641335"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.18645894"
+    description: "Version DOI of release 2.0.0 (superseded study)"
+repository-code: "https://github.com/ulissesflores/mit507-yape-architecture-sim"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+abstract: >-
+  Cell-based architecture splits a service into independent copies so that a failure reaches only
+  part of the clients, at the price of losing queue pooling. This study measures that price and
+  that gain at equal total capacity (120 servers) and with one metric (from arrival to completion
+  or failure), per router, in a simulator validated against closed forms, with the analysis plan
+  frozen and timestamped before the confirmatory grid (34,020 runs, 30 replications per
+  configuration). Per-request random splitting lengthens the tail as cells are added and spreads
+  the damage of a poison client over everyone; key affinity concentrates that damage on about 1/N
+  of the clients, but hash imbalance overloads cells even with uniform keys (99th percentile of
+  439.7 against 4.6 for the single pool at N = 60). A per-client formula predicted before the runs
+  which of the two leaves fewer clients over their error budget and got the sign right in all 21
+  clear configurations, with an inversion as the budget changes (+.912 and −.088). Shuffle
+  sharding with a choice of two cells recovers 91% to 98% of the lost tail and left fewer clients
+  over budget than key affinity in 24 of 24 configurations. Two secondary hypotheses failed and
+  are reported: equivalence of the failed fraction with few cells, for lack of precision, and the
+  prediction that the choice of two would lose under frequent poison, refuted in 7 of 12
+  configurations.
 keywords:
-  - fintech
-  - simulation
-  - simpy
-  - discrete-event-simulation
-  - cell-based-architecture
-  - queueing-theory
-  - little-law
-  - bulkhead-pattern
+  - cell-based architecture
+  - queueing theory
+  - resource pooling
+  - shuffle sharding
+  - fault isolation
+  - pre-registration
+preferred-citation:
+  type: report
+  title: "The price of isolation: when splitting a service into cells pays off"
+  authors:
+    - family-names: "Flores"
+      given-names: "Carlos Ulisses"
+      orcid: "https://orcid.org/0000-0002-6034-7765"
+      affiliation: "Codex Hash Research Laboratory, Codex Hash Ltda., Brazil"
+  year: 2026
+  institution:
+    name: "Codex Hash Research Laboratory"
+  number: "Codex Hash Research Report 2026-13"
+  doi: "10.5281/zenodo.18641335"
+  url: "https://github.com/ulissesflores/mit507-yape-architecture-sim"

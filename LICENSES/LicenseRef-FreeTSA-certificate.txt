@@ -1,0 +1,5 @@
+The certificates in data/timestamps/tsa/ belong to the FreeTSA time stamping authority
+(https://freetsa.org). They are redistributed as received, unmodified, so that the RFC 3161
+timestamp of the pre-registration can be verified offline. The Apache-2.0 and CC-BY-4.0
+licenses of this repository do not apply to them, and no rights over them are claimed or
+granted here.
