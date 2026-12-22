@@ -19,8 +19,9 @@ Equation (7) (paper, Section 4.1).
 Every figure is written in English and Portuguese, as SVG, PDF and PNG with a transparent
 background. Labels sit in legends or away from reference lines, never on them.
 
-With ``--readme``, only Figure 3 is drawn, in Spanish, Italian and Hebrew, as SVG and PNG in
-``assets/figures/``, for the Results section of the READMEs in those languages. The paper
+With ``--readme``, only Figure 3 is drawn, as SVG and PNG in ``assets/figures/``, for the
+Results section of the READMEs: light in Spanish, Italian and Hebrew, and dark (light ink, for
+the dark theme) in all five languages. The paper
 figures in ``output/figures/`` are not touched.
 
 Run: ``python scripts/make_figures.py [--out DIR]`` (default ``output/figures``), or
@@ -150,18 +151,26 @@ COMMA = {"pt", "es", "it"}  # editions with a decimal comma
 NO_DATE = {"svg": {"Date": None}, "pdf": {"CreationDate": None}}
 
 
-def _style():
-    """Apply the shared matplotlib style."""
+def _style(dark=False):
+    """Apply the shared matplotlib style.
+
+    Parameters
+    ----------
+    dark : bool
+        Light ink for a dark page (README dark theme only; the paper figures are light).
+    """
+    ink, muted, grid = ("#e6edf3", "#9198a1", "#30363d") if dark else (INK, MUTED, "#e6e6e6")
     plt.rcParams.update(
         {
             "font.family": "DejaVu Sans",
             "font.size": 9,
-            "axes.edgecolor": MUTED,
-            "axes.labelcolor": INK,
-            "xtick.color": INK,
-            "ytick.color": INK,
+            "text.color": ink if dark else "black",
+            "axes.edgecolor": muted,
+            "axes.labelcolor": ink,
+            "xtick.color": ink,
+            "ytick.color": ink,
             "axes.grid": True,
-            "grid.color": "#e6e6e6",
+            "grid.color": grid,
             "grid.linewidth": 0.6,
             "axes.spines.top": False,
             "axes.spines.right": False,
@@ -288,7 +297,7 @@ def fig_validation(kat, out, lang):
     _save(fig, out, "fig2-validation", lang)
 
 
-def fig_cost(res, out, lang, exts=("svg", "pdf", "png")):
+def fig_cost(res, out, lang, exts=("svg", "pdf", "png"), suffix=""):
     """Figure 3: q99 sojourn against ``N`` per router (no skew, exponential service).
 
     Parameters
@@ -301,13 +310,15 @@ def fig_cost(res, out, lang, exts=("svg", "pdf", "png")):
         Language.
     exts : tuple of str
         Formats to write.
+    suffix : str
+        Appended to the language in the file name (``-dark`` for the README dark theme).
     """
     t = TEXT[lang]
     rows = res["summaries"]["cost"]
     fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.3), sharey=False)
     for ax, rho in zip(axes, (0.8, 0.9), strict=True):
         pool = _find(rows, rho=rho, skew=0.0, service="exp", router="event", N=1)[0]["q99"][0]
-        ax.axhline(pool, ls=":", color=MUTED, lw=1.2, label=t["pool"])
+        ax.axhline(pool, ls=":", color=plt.rcParams["axes.edgecolor"], lw=1.2, label=t["pool"])
         for router in ("event", "key", "round_robin", "shuffle_choice"):
             sel = [
                 r
@@ -337,7 +348,7 @@ def fig_cost(res, out, lang, exts=("svg", "pdf", "png")):
     axes[0].set_ylabel(t["q99"])
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=8)
-    _save(fig, out, "fig3-cost", lang, exts)
+    _save(fig, out, "fig3-cost", lang + suffix, exts)
 
 
 def fig_scope(res, out, lang, rho=0.8, skew=0.0, level=0.5):
@@ -512,6 +523,9 @@ def main(argv=None):
     if a.readme:
         for lang in ("es", "it", "he"):
             fig_cost(res, out, lang, exts=("svg", "png"))
+        _style(dark=True)
+        for lang in ("en", "pt", "es", "it", "he"):
+            fig_cost(res, out, lang, exts=("svg", "png"), suffix="-dark")
     for lang in () if a.readme else ("en", "pt"):
         fig_validation(kat, out, lang)
         fig_cost(res, out, lang)

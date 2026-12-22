@@ -122,6 +122,7 @@ O que cada selo prova e com que precisão: [`REPRODUCIBILITY.md`](REPRODUCIBILIT
 ## Resultados
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-pt-dark.png">
   <img src="output/figures/fig3-cost-pt.png" width="100%" alt="Percentil 99 do tempo no sistema contra o número de células, nas cargas 0,8 e 0,9, com chaves uniformes. O grupo único fica em 4,6. A afinidade por chave passa de 400 a partir de 30 células. A divisão por requisição chega a 12,0 e 23,3 com 60 células, o round robin a 7,1 e 12,5, e o shuffle sharding com escolha de duas a 5,3 e 5,9.">
 </picture>
 

@@ -122,6 +122,7 @@ Che cosa prova ogni sigillo e con quale precisione: [`REPRODUCIBILITY.md`](REPRO
 ## Risultati
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-it-dark.png">
   <img src="assets/figures/fig3-cost-it.png" width="100%" alt="99° percentile del tempo nel sistema rispetto al numero di celle, con carichi 0,8 e 0,9 e chiavi uniformi. Il gruppo unico resta a 4,6. L'affinità per chiave supera 400 da 30 celle in poi. La suddivisione per richiesta arriva a 12,0 e 23,3 con 60 celle, il round robin a 7,1 e 12,5, e lo shuffle sharding con scelta tra due a 5,3 e 5,9.">
 </picture>
 

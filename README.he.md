@@ -137,6 +137,7 @@ ALL CHECKS PASSED
 ## תוצאות
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-he-dark.png">
   <img src="assets/figures/fig3-cost-he.png" width="100%" alt="אחוזון 99 של זמן השהייה במערכת מול מספר התאים, בעומסים 0.8 ו־0.9, עם מפתחות אחידים. מאגר אחד נשאר על 4.6. זיקה לפי מפתח עוברת את 400 החל מ־30 תאים. פיצול לפי בקשה מגיע ל־12.0 ול־23.3 ב־60 תאים, round robin ל־7.1 ול־12.5, ו־shuffle sharding עם בחירה מבין שניים ל־5.3 ול־5.9.">
 </picture>
 

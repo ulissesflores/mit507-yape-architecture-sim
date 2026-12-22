@@ -119,6 +119,7 @@ What each seal proves and to what precision: [`REPRODUCIBILITY.md`](REPRODUCIBIL
 ## Results
 
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-en-dark.png">
   <img src="output/figures/fig3-cost-en.png" width="100%" alt="99th percentile of sojourn time against the number of cells, at loads 0.8 and 0.9, with uniform keys. One pool stays at 4.6. Key affinity climbs past 400 from 30 cells on. Per-request splitting reaches 12.0 and 23.3 at 60 cells, round robin 7.1 and 12.5, and shuffle sharding with a choice of two 5.3 and 5.9.">
 </picture>
 
