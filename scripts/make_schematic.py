@@ -30,7 +30,7 @@ INK, MUTED, DOWN_C, OK_C, ACCENT = "#1f2328", "#6e7781", "#cf222e", "#2da44e", "
 
 TEXT = {
     "en": {
-        "a": "(a) Pool: 1 queue, 12 servers",
+        "a": "(a) One pool: 1 queue, 12 servers",
         "b": "(b) 4 cells, key affinity",
         "c": "(c) Shuffle sharding, 2 cells per key",
         "router": "router",
@@ -41,7 +41,7 @@ TEXT = {
         "all": "every client fails",
     },
     "pt": {
-        "a": "(a) Pool: 1 fila, 12 servidores",
+        "a": "(a) Grupo único: 1 fila, 12 servidores",
         "b": "(b) 4 células, afinidade por chave",
         "c": "(c) Shuffle sharding, 2 células por chave",
         "router": "roteador",

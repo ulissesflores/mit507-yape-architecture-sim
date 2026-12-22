@@ -57,19 +57,20 @@ TEXT = {
         "q99": "p99 sojourn time (mean service = 1)",
         "budget": "error budget b",
         "G": "share of clients over budget",
-        "pred": "Equation (11)",
+        "pred": "Equation (9)",
         "obs": "simulated (95% interval)",
         "formula": "closed form",
         "sim": "simulated mean",
         "U": "live-capacity utilisation U",
         "bad": "share of failed or slow requests",
-        "bound": "bound 1 - 1/U",
+        "bound": "bound 1 − 1/U",
         "rho": "load",
         "metric": {
             "p_wait": "probability of waiting",
             "mean_wait": "mean wait",
             "q_sojourn": "p99 sojourn",
             "F": "failed fraction",
+            "G": "clients over budget",
         },
         "safe": "U = 1",
     },
@@ -78,24 +79,25 @@ TEXT = {
         "key": "afinidade por chave",
         "shuffle_choice": "shuffle sharding, escolha de duas",
         "round_robin": "rodízio",
-        "pool": "pool (N = 1)",
+        "pool": "grupo único (N = 1)",
         "cells": "número de células N",
         "q99": "p99 da permanência (serviço médio = 1)",
         "budget": "orçamento de erro b",
         "G": "fração de clientes acima do orçamento",
-        "pred": "Equação (11)",
+        "pred": "Equação (9)",
         "obs": "simulado (intervalo de 95%)",
         "formula": "fórmula fechada",
         "sim": "média simulada",
         "U": "utilização da capacidade viva U",
         "bad": "fração de requisições com falha ou lentas",
-        "bound": "limite 1 - 1/U",
+        "bound": "limite 1 − 1/U",
         "rho": "carga",
         "metric": {
             "p_wait": "probabilidade de espera",
             "mean_wait": "espera média",
             "q_sojourn": "p99 da permanência",
             "F": "fração com falha",
+            "G": "clientes acima do orçamento",
         },
         "safe": "U = 1",
     },
@@ -150,6 +152,24 @@ def _save(fig, out, name, lang):
     plt.close(fig)
 
 
+def _decimal(ax, lang, axis="y"):
+    """Use the edition's decimal mark on a linear axis.
+
+    Parameters
+    ----------
+    ax : matplotlib.axes.Axes
+        Axes.
+    lang : str
+        ``en`` or ``pt``.
+    axis : str
+        ``x`` or ``y``.
+    """
+    if lang != "pt":
+        return
+    fmt = matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}".replace(".", ","))
+    (ax.yaxis if axis == "y" else ax.xaxis).set_major_formatter(fmt)
+
+
 def _find(rows, **kv):
     """Select summary rows matching every field.
 
@@ -183,15 +203,21 @@ def fig_validation(kat, out, lang):
     """
     t = TEXT[lang]
     fig, ax = plt.subplots(figsize=(4.6, 4.2))
-    marks = {"p_wait": "o", "mean_wait": "s", "q_sojourn": "^", "F": "D"}
-    colors = {"p_wait": "#257de0", "mean_wait": "#f47230", "q_sojourn": "#00b894", "F": "#6a4ce2"}
+    marks = {"p_wait": "o", "mean_wait": "s", "q_sojourn": "^", "F": "D", "G": "v"}
+    colors = {
+        "p_wait": "#257de0",
+        "mean_wait": "#f47230",
+        "q_sojourn": "#00b894",
+        "F": "#6a4ce2",
+        "G": "#b8860b",
+    }
     lo, hi = 1e9, 0
     for metric in marks:
         pts = [
             (v["formula"], v["sim"][0])
             for r in kat["rows"]
             for k, v in r["metrics"].items()
-            if k == metric
+            if k == metric or (metric == "G" and k.startswith("G_"))
         ]
         if not pts:
             continue
@@ -252,12 +278,15 @@ def fig_cost(res, out, lang):
             )
         ax.set(
             xscale="log",
+            yscale="log",
             xlabel=t["cells"],
             title=f"{t['rho']} {rho:g}".replace(".", "," if lang == "pt" else "."),
         )
         ax.set_xticks([2, 4, 6, 12, 30, 60], ["2", "4", "6", "12", "30", "60"])
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     axes[0].set_ylabel(t["q99"])
-    axes[1].legend(loc="upper left", fontsize=8)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=8)
     _save(fig, out, "fig3-cost", lang)
 
 
@@ -306,9 +335,10 @@ def fig_scope(res, out, lang, rho=0.8, skew=0.0, level=0.5):
                 label=f"{t[router]}, {t['pred']}",
             )
         ax.set(xscale="log", xlabel=t["budget"], title=f"N = {n}", ylim=(-0.04, 1.04))
+        _decimal(ax, lang)
     axes[0].set_ylabel(t["G"])
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=2, bbox_to_anchor=(0.5, -0.16), fontsize=8)
+    fig.legend(handles, labels, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.0), fontsize=8)
     _save(fig, out, "fig4-scope", lang)
 
 
@@ -355,8 +385,12 @@ def fig_shuffle(res, out, lang, rho=0.8, skew=0.0):
             title=f"θD = {level:g}, b = {b}".replace(".", dec),
         )
         ax.set_xticks([2, 4, 6, 12, 30, 60], ["2", "4", "6", "12", "30", "60"])
+        ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     axes[0].set_ylabel(t["G"])
-    axes[1].legend(loc="center right", fontsize=8)
+    for ax in axes:
+        _decimal(ax, lang)
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 0.0), fontsize=8)
     _save(fig, out, "fig5-shuffle", lang)
 
 
@@ -395,6 +429,10 @@ def fig_health(res, out, lang):
         zorder=3,
     )
     ax.set(xscale="log", xlabel=t["U"], ylabel=t["bad"], ylim=(-0.03, 1.03))
+    ticks = [0.8, 1, 1.5, 2, 3, 4]
+    ax.set_xticks(ticks, [f"{v:g}".replace(".", "," if lang == "pt" else ".") for v in ticks])
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
+    _decimal(ax, lang)
     ax.legend(loc="upper left")
     _save(fig, out, "fig6-health", lang)
 
