@@ -26,17 +26,19 @@ Outputs
 Claim map (no picture without a claim)
 --------------------------------------
 - ``banner``: the title of the study and its question; the icon is one queue split into cells.
-  The thesis line restates the headline of the README (the router decides what cells buy and
-  cost, at equal capacity and one metric); the last line says the study is a pre-registered
-  simulation with SHA-256 seals (``data/PREREGISTRATION.md``, ``SHA256SUMS``).
-- ``findings``, card 1: 99th percentile of sojourn time at 60 cells and load 0.8 for one pool
-  (``q99_pool_8``), per-request splitting (``q99_event_60_8``), shuffle sharding with a choice
-  of two (``q99_shuffle_choice_60_8``) and key affinity (``q99_key_60_8``), on a log scale.
+  The thesis line restates the headline of the README (the router and how evenly clients use
+  the service set the cost, at equal capacity and one metric); the last line says the study is
+  a pre-registered simulation with SHA-256 seals (``data/PREREGISTRATION.md``, ``SHA256SUMS``).
+- ``findings``, card 1: 99th percentile of sojourn time at 60 cells, load 0.8 and uniform keys
+  for one pool (``q99_pool_8``), per-request splitting (``q99_event_60_8``), shuffle sharding
+  with a choice of two (``q99_shuffle_choice_60_8``) and key affinity (``q99_key_60_8``), on a
+  log scale.
 - ``findings``, card 2: the sign rule held in ``h3_agree`` of ``h3_clear`` clear
   configurations.
 - ``findings``, card 3: shuffle sharding left fewer clients over budget than key affinity in
   ``h5a_expected`` of ``h5a_cells`` configurations, and recovers ``h5b_minrec`` to
-  ``h5b_maxrec`` of the lost tail.
+  ``h5b_maxrec`` of the tail lost to per-request splitting, with uniform keys (H5b was
+  registered for uniform keys only).
 - The condition labels of card 1 (60 cells, load 0.8, 99th percentile) name the measurement
   behind the ``q99_*_60_8`` keys; they are labels, not results.
 - ``lab-lockup-{light,dark}.png``: the mark of the laboratory. A mark, not a figure.
@@ -113,9 +115,9 @@ TEXTS = {
         "rtl": False,
         "title": "The price of isolation",
         "sub": "when splitting a service into cells pays off",
-        "thesis": "Same capacity, one metric: the router decides what the cells buy and cost.",
+        "thesis": "Same capacity, one metric: the router and the clients set the price.",
         "seal": "Pre-registered simulation · SHA-256 seals",
-        "c1_label": "60 CELLS · LOAD 0.8",
+        "c1_label": "60 CELLS · LOAD 0.8 · UNIFORM KEYS",
         "c1_title": ("The tail: 99th percentile", "of sojourn time"),
         "c1_rows": (
             "One pool",
@@ -127,7 +129,7 @@ TEXTS = {
         "c2_label": "PRIMARY HYPOTHESIS",
         "c2_title": ("Sign rule",),
         "of": "{a} of {b}",
-        "c2_what": "clear configurations",
+        "c2_what": "clear configurations, all with uniform keys",
         "c2_note": (
             "A formula fixed before the runs said whether",
             "diluting or concentrating leaves fewer",
@@ -137,16 +139,16 @@ TEXTS = {
         "c3_title": ("Shuffle sharding,", "choice of two"),
         "c3_what": ("configurations with fewer clients", "over budget than key affinity"),
         "range": "{a} to {b}",
-        "c3_tail": "of the lost tail recovered",
+        "c3_tail": "of the lost tail recovered, uniform keys only",
     },
     "pt-BR": {
         "form": "pt",
         "rtl": False,
         "title": "O preço do isolamento",
         "sub": "quando dividir um serviço em células compensa",
-        "thesis": "Mesma capacidade, uma métrica: o roteador decide o que as células dão e custam.",
+        "thesis": "Mesma capacidade, uma métrica: o roteador e os clientes definem o preço.",
         "seal": "Simulação pré-registrada · selos SHA-256",
-        "c1_label": "60 CÉLULAS · CARGA 0,8",
+        "c1_label": "60 CÉLULAS · CARGA 0,8 · CHAVES UNIFORMES",
         "c1_title": ("A cauda: percentil 99", "do tempo no sistema"),
         "c1_rows": (
             "Grupo único",
@@ -158,7 +160,7 @@ TEXTS = {
         "c2_label": "HIPÓTESE PRIMÁRIA",
         "c2_title": ("Regra de sinal",),
         "of": "{a} de {b}",
-        "c2_what": "configurações claras",
+        "c2_what": "configurações claras, todas com chaves uniformes",
         "c2_note": (
             "Uma fórmula fixada antes das execuções disse",
             "se diluir ou concentrar deixa menos clientes",
@@ -171,18 +173,16 @@ TEXTS = {
             "acima do orçamento que na afinidade",
         ),
         "range": "{a} a {b}",
-        "c3_tail": "da cauda perdida recuperada",
+        "c3_tail": "da cauda perdida recuperada, só com chaves uniformes",
     },
     "es": {
         "form": "pt",
         "rtl": False,
         "title": "El precio del aislamiento",
         "sub": "cuándo compensa dividir un servicio en células",
-        "thesis": (
-            "Misma capacidad, una métrica: el enrutador decide qué dan y cuestan las células."
-        ),
+        "thesis": ("Misma capacidad, una métrica: el enrutador y los clientes fijan el precio."),
         "seal": "Simulación prerregistrada · sellos SHA-256",
-        "c1_label": "60 CÉLULAS · CARGA 0,8",
+        "c1_label": "60 CÉLULAS · CARGA 0,8 · CLAVES UNIFORMES",
         "c1_title": ("La cola: percentil 99", "del tiempo en el sistema"),
         "c1_rows": (
             "Grupo único",
@@ -194,7 +194,7 @@ TEXTS = {
         "c2_label": "HIPÓTESIS PRIMARIA",
         "c2_title": ("Regla de signo",),
         "of": "{a} de {b}",
-        "c2_what": "configuraciones claras",
+        "c2_what": "configuraciones claras, todas con claves uniformes",
         "c2_note": (
             "Una fórmula fijada antes de las ejecuciones dijo",
             "si diluir o concentrar deja menos clientes",
@@ -207,16 +207,16 @@ TEXTS = {
             "sobre el presupuesto que con afinidad",
         ),
         "range": "{a} a {b}",
-        "c3_tail": "de la cola perdida recuperada",
+        "c3_tail": "de la cola perdida recuperada, solo con claves uniformes",
     },
     "it": {
         "form": "pt",
         "rtl": False,
         "title": "Il prezzo dell'isolamento",
         "sub": "quando conviene dividere un servizio in celle",
-        "thesis": "Stessa capacità, una metrica: il router decide cosa danno e costano le celle.",
+        "thesis": "Stessa capacità, una metrica: il router e i clienti fissano il prezzo.",
         "seal": "Simulazione preregistrata · sigilli SHA-256",
-        "c1_label": "60 CELLE · CARICO 0,8",
+        "c1_label": "60 CELLE · CARICO 0,8 · CHIAVI UNIFORMI",
         "c1_title": ("La coda: 99° percentile", "del tempo nel sistema"),
         "c1_rows": (
             "Gruppo unico",
@@ -228,7 +228,7 @@ TEXTS = {
         "c2_label": "IPOTESI PRIMARIA",
         "c2_title": ("Regola del segno",),
         "of": "{a} su {b}",
-        "c2_what": "configurazioni chiare",
+        "c2_what": "configurazioni chiare, tutte con chiavi uniformi",
         "c2_note": (
             "Una formula fissata prima delle esecuzioni ha",
             "detto se diluire o concentrare lascia meno",
@@ -241,16 +241,16 @@ TEXTS = {
             "oltre il budget rispetto all'affinità",
         ),
         "range": "dal {a} al {b}",
-        "c3_tail": "della coda persa recuperata",
+        "c3_tail": "della coda persa recuperata, solo con chiavi uniformi",
     },
     "he": {
         "form": "en",
         "rtl": True,
         "title": "מחיר הבידוד",
         "sub": "מתי משתלם לפצל שירות לתאים",
-        "thesis": "אותה קיבולת, מדד אחד: הנתב קובע מה התאים קונים ומה הם עולים.",
+        "thesis": "אותה קיבולת, מדד אחד: הנתב והלקוחות קובעים את המחיר.",
         "seal": "סימולציה ברישום מוקדם · חותמות SHA-256",
-        "c1_label": "60 תאים · עומס 0.8",
+        "c1_label": "60 תאים · עומס 0.8 · מפתחות אחידים",
         "c1_title": ("הזנב: אחוזון 99", "של זמן השהייה במערכת"),
         "c1_rows": (
             "מאגר אחד",
@@ -262,7 +262,7 @@ TEXTS = {
         "c2_label": "השערה ראשית",
         "c2_title": ("כלל הסימן",),
         "of": "{a} מתוך {b}",
-        "c2_what": "תצורות ברורות",
+        "c2_what": "תצורות ברורות, כולן עם מפתחות אחידים",
         "c2_note": (
             "נוסחה שנקבעה לפני ההרצות אמרה אם דילול",
             "או ריכוז משאירים פחות לקוחות",
@@ -273,7 +273,7 @@ TEXTS = {
         "c3_what": ("תצורות עם פחות לקוחות", "מעל התקציב לעומת זיקה"),
         # matplotlib lays the line out left to right, so the RTL reading "a to b" needs b first.
         "range": "{b} עד {a}",
-        "c3_tail": "מהזנב שאבד משוחזרים",
+        "c3_tail": "מהזנב שאבד משוחזרים, רק עם מפתחות אחידים",
     },
 }
 

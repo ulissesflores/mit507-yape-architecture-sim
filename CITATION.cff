@@ -26,21 +26,23 @@ license:
   - CC-BY-4.0
 abstract: >-
   Cell-based architecture splits a service into independent copies so that a failure reaches only
-  part of the clients, at the price of losing queue pooling. This study measures that price and
-  that gain at equal total capacity (120 servers) and with one metric (from arrival to completion
-  or failure), per router, in a simulator validated against closed forms, with the analysis plan
-  frozen and timestamped before the confirmatory grid (34,020 runs, 30 replications per
-  configuration). Per-request random splitting lengthens the tail as cells are added and spreads
-  the damage of a poison client over everyone; key affinity concentrates that damage on about 1/N
-  of the clients, but hash imbalance overloads cells even with uniform keys (99th percentile of
-  439.7 against 4.6 for the single pool at N = 60). A per-client formula predicted before the runs
-  which of the two leaves fewer clients over their error budget and got the sign right in all 21
-  clear configurations, with an inversion as the budget changes (+.912 and −.088). Shuffle
-  sharding with a choice of two cells recovers 91% to 98% of the lost tail and left fewer clients
-  over budget than key affinity in 24 of 24 configurations. Two secondary hypotheses failed and
-  are reported: equivalence of the failed fraction with few cells, for lack of precision, and the
-  prediction that the choice of two would lose under frequent poison, refuted in 7 of 12
-  configurations.
+  part of the clients, at the price of losing queue pooling. This study measures that price and that
+  gain at equal total capacity (120 servers) and with one metric (from arrival to completion or
+  failure), per router, in a simulator validated against closed forms, with the analysis plan frozen
+  and timestamped before the confirmatory grid (34,020 runs, 30 replications per configuration).
+  Per-request random splitting lengthens the tail as cells are added and spreads the damage of a
+  poison client over everyone; key affinity concentrates that damage on about 1/N of the clients
+  with 12 cells and on more with 60, and hash imbalance overloads cells even with uniform keys (99th
+  percentile of 439.7 against 4.6 for the single pool at N = 60). A per-client formula predicted
+  before the runs which of the two leaves fewer clients over their error budget and got the sign
+  right in all 21 clear configurations, out of 192 (in 164 the formula is undefined), with an
+  inversion as the budget changes (+.912 and −.088). With uniform keys, shuffle sharding with a
+  choice of two cells recovers 91% to 98% of the tail lost to per-request splitting; with a
+  popularity exponent of 0.8 and 60 cells at load 0.8, its 99th percentile reached 178.0. With rare
+  poison, it left fewer clients over budget than key affinity in 24 of 24 configurations. Two
+  secondary hypotheses failed and are reported: equivalence of the failed fraction with few cells,
+  for lack of precision, and the prediction that the choice of two would lose under frequent poison,
+  refuted in 7 of 12 configurations.
 keywords:
   - cell-based architecture
   - queueing theory
