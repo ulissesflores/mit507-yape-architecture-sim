@@ -33,13 +33,13 @@ abstract: >-
   Per-request random splitting lengthens the tail as cells are added and spreads the damage of a
   poison client over everyone; key affinity concentrates that damage on about 1/N of the clients
   with 12 cells and on more with 60, and hash imbalance overloads cells even with uniform keys (99th
-  percentile of 439.7 against 4.6 for the single pool at N = 60). A per-client formula predicted
+  percentile of 439.7 against 4.6 for the single pool at N = 60 and load 0.8). A per-client formula predicted
   before the runs which of the two leaves fewer clients over their error budget and got the sign
-  right in all 21 clear configurations, out of 192 (in 164 the formula is undefined), with an
+  right in all 21 clear configurations, out of 192, all at load 0.8 with uniform keys (in 164 the formula is undefined), with an
   inversion as the budget changes (+.912 and −.088). With uniform keys, shuffle sharding with a
   choice of two cells recovers 91% to 98% of the tail lost to per-request splitting; with a
-  popularity exponent of 0.8 and 60 cells at load 0.8, its 99th percentile reached 178.0. With rare
-  poison, it left fewer clients over budget than key affinity in 24 of 24 configurations. Two
+  popularity exponent of 0.8 and 60 cells at load 0.8, its 99th percentile reached 178.0, with 7.9% of the requests timed out and left out of it. With rare
+  poison, it left fewer clients over budget than key affinity in 24 of 24 configurations, with 12 to 60 cells and error budgets of 5% and 10%. Two
   secondary hypotheses failed and are reported: equivalence of the failed fraction with few cells,
   for lack of precision, and the prediction that the choice of two would lose under frequent poison,
   refuted in 7 of 12 configurations.

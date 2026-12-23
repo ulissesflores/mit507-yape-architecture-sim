@@ -21,6 +21,7 @@ Repository: https://github.com/ulissesflores/mit507-yape-architecture-sim
 import json
 import re
 from pathlib import Path
+from statistics import mean
 
 import pytest
 
@@ -41,13 +42,21 @@ def expected():
         for r in RESULTS["failure"]
         if (r["scenario"], r["level"], r["rho"], r["skew"]) == ("C", 0.5, 0.8, 0.0)
     }
+    timed_out = {}
+    for line in (ROOT / "output" / "runs" / "cost.jsonl").read_text(encoding="utf-8").splitlines():
+        run = json.loads(line)
+        if run["service"] == "exp" and run["rho"] == 0.8:
+            timed_out.setdefault((run["skew"], run["N"], run["router"]), []).append(run["F"])
     rows = []
     for skew in (0.0, 0.8, 1.1):
         for n in (30, 60):
             cells = [*tail[skew, n, "shuffle_choice"][:3], *tail[skew, n, "key"][:3]]
             head = [str(skew)] if skew else []
+            shares = [mean(timed_out[skew, n, r]) for r in ("shuffle_choice", "key")]
             rows.append(
-                [*head, str(n), f"{tail[skew, 1, 'key'][0]:.1f}"] + [f"{x:.1f}" for x in cells]
+                [*head, str(n), f"{tail[skew, 1, 'key'][0]:.1f}"]
+                + [f"{x:.1f}" for x in cells]
+                + [f"{100 * x:.1f}" for x in shares]
             )
     for n in (12, 60):
         for budget, label in (("0.01", "1"), ("0.1", "10")):
@@ -74,3 +83,7 @@ def test_condition_tables(name):
     second = lines.index(rows[6])
     assert lines[start : start + 6] == rows[:6]
     assert lines[second : second + 4] == rows[6:]
+    opening = re.search(r"> \[!IMPORTANT\]\n((?:> .*\n)+)", text)[1]
+    assert {rows[3][3], rows[3][-2] + "%", rows[1][2], rows[1][1]} <= set(
+        re.findall(r"\d+(?:\.\d+)?%?", opening)
+    )

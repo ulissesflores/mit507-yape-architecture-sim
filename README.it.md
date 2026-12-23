@@ -5,7 +5,7 @@
   <img src="assets/brand/banner-it-light.svg" width="100%" alt="Il prezzo dell'isolamento: quando conviene dividere un servizio in celle">
 </picture>
 
-<h3>Dividere un servizio in celle può contenere un cliente difettoso. Quanto costa dipende dal router e da quanto è uniforme l'uso dei clienti.</h3>
+<h3>Dividere un servizio in celle può contenere un cliente difettoso. Quanto costa dipende dal router e da quanto è uniforme l'uso da parte dei clienti.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18641335.svg)](https://doi.org/10.5281/zenodo.18641335)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
@@ -25,14 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** In una simulazione con 60 celle e un carico dell'80%, lo shuffle sharding con scelta
-> tra due ha mantenuto il 99° percentile del tempo nel sistema vicino al gruppo unico quando i clienti
-> erano ugualmente attivi: 5,3 contro 4,6 tempi medi di servizio. Con clienti diseguali (esponente di
-> popolarità 0,8) è arrivato a 178,0. Due ipotesi secondarie sono fallite e sono riportate sotto.
+> **Risultato.** In una simulazione con servizio esponenziale, 60 celle e un carico dell'80%, lo shuffle
+> sharding con scelta tra due ha mantenuto il 99° percentile del tempo nel sistema vicino al gruppo unico
+> quando i clienti erano ugualmente attivi: 5,3 contro 4,6 tempi medi di servizio. Con attività diseguale
+> tra i clienti (esponente di popolarità 0,8) è arrivato a 178,0, e il 7,9% delle richieste è scaduto e
+> non rientra in quel valore. Due ipotesi secondarie sono fallite e sono riportate sotto.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-it-dark.svg">
-  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre risultati. Con 60 celle, carico 0,8 e chiavi uniformi. Coda: il 99° percentile del tempo nel sistema è 4,6 per il gruppo unico, 12,0 per la suddivisione per richiesta, 5,3 per lo shuffle sharding con scelta tra due e 439,7 per l'affinità per chiave. Regola del segno: una formula fissata prima delle esecuzioni ha previsto quale router lascia meno clienti oltre il budget in 21 su 21 configurazioni chiare, tutte con chiavi uniformi. Shuffle sharding: meno clienti oltre il budget rispetto all'affinità per chiave in 24 su 24 configurazioni con veleno raro; con chiavi uniformi, recupera dal 91% al 98% della coda persa con la suddivisione per richiesta.">
+  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre risultati. Coda, con 60 celle, carico 0,8 e chiavi uniformi: il 99° percentile del tempo nel sistema è 4,6 per il gruppo unico, 12,0 per la suddivisione per richiesta, 5,3 per lo shuffle sharding con scelta tra due e 439,7 per l'affinità per chiave. Regola del segno: una formula fissata prima delle esecuzioni ha previsto quale router lascia meno clienti oltre il budget in 21 su 21 configurazioni chiare, tutte con carico 0,8 e chiavi uniformi. Shuffle sharding: meno clienti oltre il budget rispetto all'affinità per chiave in 24 su 24 configurazioni con veleno raro, da 12 a 60 celle e budget di errore del 5% e 10%; con chiavi uniformi, recupera dal 91% al 98% della coda persa con la suddivisione per richiesta.">
 </picture>
 
 <picture>
@@ -61,8 +62,8 @@ italiano ed ebraico rimandano all'edizione inglese.
    stessa metrica, router per router.
 2. **Forme chiuse che decidono prima dei dati.** Equazioni per il costo in coda dei router statici (suddivisione per richiesta, affinità per chiave, round robin) e per
    la quota di clienti oltre il loro budget di errore con un cliente avvelenato (Equazioni da 1 a 9
-   dell'articolo), usate per scegliere e dare il segno a ogni configurazione testata a partire dai
-   soli parametri; la regola del segno ha retto in 21 su 21 configurazioni chiare, tutte con
+   dell'articolo), usate per scegliere le configurazioni del test del segno e prevedere il segno di
+   ciascuna dai soli parametri; la regola del segno ha retto in 21 su 21 configurazioni chiare, tutte con
    carico 0,8 e chiavi uniformi, compresa un'inversione al variare del budget.
 3. **Un simulatore esatto, validato e preregistrato.** 19 righe a risposta nota contro le forme
    chiuse, mutanti e difetti piantati che devono essere scoperti, un piano di analisi congelato e
@@ -118,7 +119,7 @@ Che cosa prova ogni sigillo e con quale precisione: [`REPRODUCIBILITY.md`](REPRO
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-it-dark.png">
-  <img src="assets/figures/fig3-cost-it.png" width="100%" alt="99° percentile del tempo nel sistema rispetto al numero di celle, con carichi 0,8 e 0,9 e chiavi uniformi. Il gruppo unico resta a 4,6. L'affinità per chiave supera 400 da 30 celle in poi. La suddivisione per richiesta arriva a 12,0 e 23,3 con 60 celle, il round robin a 7,1 e 12,5, e lo shuffle sharding con scelta tra due a 5,3 e 5,9.">
+  <img src="assets/figures/fig3-cost-it.png" width="100%" alt="99° percentile del tempo nel sistema rispetto al numero di celle, con carichi 0,8 e 0,9 e chiavi uniformi. Il gruppo unico resta a 4,6. Con 30 e 60 celle l'affinità per chiave è a 324,8 e 439,7 con carico 0,8, e a 432,6 e 455,2 con carico 0,9. La suddivisione per richiesta arriva a 12,0 e 23,3 con 60 celle, il round robin a 7,1 e 12,5, e lo shuffle sharding con scelta tra due a 5,3 e 5,9.">
 </picture>
 
 | Ipotesi | Ruolo | Risultato |
@@ -127,22 +128,24 @@ Che cosa prova ogni sigillo e con quale precisione: [`REPRODUCIBILITY.md`](REPRO
 | H2 il round robin ha una coda più bassa della suddivisione per richiesta dove si accoda | secondaria | **superata**: 48 su 48 |
 | H3 l'Equazione (9) prevede se diluire o concentrare lascia meno clienti oltre il budget | **primaria** | **superata**: 21 su 21 configurazioni chiare, tra 192 (in 164 la formula è indefinita), con un'inversione (+0,912 con *b* = 0,01, −0,088 con *b* = 0,1) |
 | H3c l'Equazione (9) è calibrata | secondaria | **superata**: 28 su 28, errore massimo 0,007 |
-| H4 la frazione di fallimenti con arresti indipendenti segue l'Equazione (6) | secondaria | **fallita**: 32 su 72; un difetto di precisione con *N* piccolo, non una distorsione |
-| H5 lo shuffle sharding con scelta tra due batte l'affinità per chiave | **primaria** | **superata**: (a) 24 su 24, (b) con chiavi uniformi, dal 91% al 98% della coda persa con la suddivisione per richiesta, (c) almeno il 96% stabile |
+| H4 la frazione di fallimenti con arresti indipendenti segue l'Equazione (6) | secondaria | **fallita**: solo 32 celle su 72 entro il margine (richiesto il 90%); un difetto di precisione con *N* piccolo, non una distorsione |
+| H5 lo shuffle sharding con scelta tra due batte l'affinità per chiave | **primaria** | **superata**: (a) 24 su 24 con veleno raro, da 12 a 60 celle e budget del 5% e 10%, (b) con chiavi uniformi, dal 91% al 98% della coda persa con la suddivisione per richiesta, (c) coda stazionaria in almeno il 96% delle esecuzioni idonee |
 | H5d con veleno frequente, la scelta tra due perde contro l'affinità | secondaria | **fallita**: 7 su 12 configurazioni sono andate in direzione opposta |
 | H6 il controllo di integrità trasforma un cliente avvelenato in capacità persa (Equazione 7) | **primaria** | **superata**: 16 su 16 |
 
 **Dove regge la scelta tra due.** 99° percentile del tempo nel sistema, in tempi medi di servizio, con
 carico 0,8 e servizio esponenziale; tra parentesi, l'intervallo al 95% della media di 30 esecuzioni.
+I percentili riguardano solo le richieste servite: quella che supererebbe 500 tempi medi di servizio conta
+come scaduta.
 
-| Popolarità delle chiavi | Celle | Gruppo unico | Shuffle sharding, scelta tra due | Affinità per chiave |
-|---|---|---|---|---|
-| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) |
-| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) |
-| esponente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) |
-| esponente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) |
-| esponente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) |
-| esponente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) |
+| Popolarità delle chiavi | Celle | Gruppo unico | Shuffle sharding, scelta tra due | Affinità per chiave | Scadute: scelta tra due / affinità |
+|---|---|---|---|---|---|
+| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) | 0,0% / 2,4% |
+| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) | 0,0% / 9,0% |
+| esponente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) | 0,0% / 30,2% |
+| esponente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) | 7,9% / 36,3% |
+| esponente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) | 25,6% / 49,9% |
+| esponente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) | 35,9% / 56,6% |
 
 **Fin dove arriva un cliente avvelenato raro.** Quota di clienti oltre il loro budget di errore, con
 carico 0,8 e chiavi uniformi.
@@ -157,6 +160,7 @@ carico 0,8 e chiavi uniformi.
 Con il gruppo unico, tutti i clienti superano entrambi i budget. Con 12 celle, la suddivisione per richiesta
 lascia tutti oltre il budget stretto e nessuno oltre quello largo: è l'inversione di H3. L'affinità per chiave
 raggiunge circa 1/*N* dei clienti con 12 celle e molti di più con 60.
+Con un budget dello 0,1% l'ordine si inverte con 12 celle: il 31,4% dei clienti lo supera con la scelta tra due, l'8,8% con l'affinità per chiave.
 
 Verdetti completi: [`output/results.json`](output/results.json); figure (SVG, PDF, PNG, inglese e
 portoghese): [`output/figures/`](output/figures/).
@@ -166,8 +170,8 @@ portoghese): [`output/figures/`](output/figures/).
 **Si afferma.** In questo modello, a parità di capacità e con una sola metrica, il router decide se
 le celle comprano isolamento e quanto costano in coda; l'Equazione (9) prevede il segno di
 "concentrare o diluire" dai soli parametri, dove è definita; lo shuffle sharding con scelta tra due è
-rimasto vicino al gruppo unico in coda con chiavi uniformi, e davanti all'affinità per chiave quanto a
-clienti colpiti da veleno raro; inviare solo alle celle vive trasforma un cliente avvelenato frequente in
+rimasto vicino al gruppo unico in coda con chiavi uniformi; con veleno raro, da 12 a 60 celle e budget
+di errore del 5% e 10%, ha lasciato meno clienti oltre il budget rispetto all'affinità per chiave; inviare solo alle celle vive trasforma un cliente avvelenato frequente in
 capacità persa, all'utilizzazione prevista dall'Equazione (7).
 
 **Non si afferma.** Questo è un modello, non telemetria: non ci sono nuovi tentativi, tempeste di

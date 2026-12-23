@@ -25,14 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** In a simulation with 60 cells at 80% load, shuffle sharding with a choice of two
-> kept the 99th percentile of time in the system near that of one pool when clients were equally
-> active: 5.3 against 4.6 mean service times. With uneven clients (popularity exponent 0.8) it
-> reached 178.0. Two secondary hypotheses failed and are reported below.
+> **Finding.** In a simulation with exponential service, 60 cells and 80% load, shuffle sharding with
+> a choice of two kept the 99th percentile of time in the system near that of one pool when clients
+> were equally active: 5.3 against 4.6 mean service times. When client activity was uneven
+> (popularity exponent 0.8) it reached 178.0, and 7.9% of the requests timed out and are not in that
+> figure. Two secondary hypotheses failed and are reported below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-en-dark.svg">
-  <img src="assets/brand/findings-en-light.svg" width="100%" alt="Three findings. At 60 cells, load 0.8 and uniform keys. Tail: the 99th percentile of sojourn time is 4.6 for one pool, 12.0 for per-request splitting, 5.3 for shuffle sharding with a choice of two and 439.7 for key affinity. Sign rule: a formula fixed before the runs predicted which router leaves fewer clients over budget in 21 of 21 clear configurations, all with uniform keys. Shuffle sharding: fewer clients over budget than key affinity in 24 of 24 configurations with rare poison; with uniform keys, it recovers 91% to 98% of the tail lost to per-request splitting.">
+  <img src="assets/brand/findings-en-light.svg" width="100%" alt="Three findings. Tail, at 60 cells, load 0.8 and uniform keys: the 99th percentile of sojourn time is 4.6 for one pool, 12.0 for per-request splitting, 5.3 for shuffle sharding with a choice of two and 439.7 for key affinity. Sign rule: a formula fixed before the runs predicted which router leaves fewer clients over budget in 21 of 21 clear configurations, all at load 0.8 with uniform keys. Shuffle sharding: fewer clients over budget than key affinity in 24 of 24 configurations with rare poison, 12 to 60 cells and error budgets of 5% and 10%; with uniform keys, it recovers 91% to 98% of the tail lost to per-request splitting.">
 </picture>
 
 <picture>
@@ -60,7 +61,7 @@ READMEs point to the English edition.
    are measured at the same total capacity, with the same metric, router by router.
 2. **Closed forms that decide before the data.** Equations for the tail cost of the static routers (Bernoulli splitting, key affinity, round robin) and for
    the share of clients over their error budget under a poison client (Equations 1 to 9 of the
-   paper), used to pick and sign every tested configuration from parameters alone; the sign rule
+   paper), used to pick the configurations of the sign test and predict the sign of each from parameters alone; the sign rule
    held in 21 of 21 clear configurations, all at load 0.8 with uniform keys, including an inversion as the budget
    changes.
 3. **An exact, validated, pre-registered simulator.** 19 known-answer rows against the closed
@@ -117,7 +118,7 @@ What each seal proves and to what precision: [`REPRODUCIBILITY.md`](REPRODUCIBIL
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-en-dark.png">
-  <img src="output/figures/fig3-cost-en.png" width="100%" alt="99th percentile of sojourn time against the number of cells, at loads 0.8 and 0.9, with uniform keys. One pool stays at 4.6. Key affinity climbs past 400 from 30 cells on. Per-request splitting reaches 12.0 and 23.3 at 60 cells, round robin 7.1 and 12.5, and shuffle sharding with a choice of two 5.3 and 5.9.">
+  <img src="output/figures/fig3-cost-en.png" width="100%" alt="99th percentile of sojourn time against the number of cells, at loads 0.8 and 0.9, with uniform keys. One pool stays at 4.6. At 30 and 60 cells key affinity is at 324.8 and 439.7 at load 0.8, and at 432.6 and 455.2 at load 0.9. Per-request splitting reaches 12.0 and 23.3 at 60 cells, round robin 7.1 and 12.5, and shuffle sharding with a choice of two 5.3 and 5.9.">
 </picture>
 
 | Hypothesis | Role | Result |
@@ -126,22 +127,23 @@ What each seal proves and to what precision: [`REPRODUCIBILITY.md`](REPRODUCIBIL
 | H2 round robin has a lower tail than per-request splitting where it queues | secondary | **pass**: 48 of 48 |
 | H3 Equation (9) predicts whether diluting or concentrating leaves fewer clients over budget | **primary** | **pass**: 21 of 21 clear configurations out of 192 (in 164 the formula is undefined), with an inversion (+.912 at *b* = .01, −.088 at *b* = .1) |
 | H3c Equation (9) is calibrated | secondary | **pass**: 28 of 28, maximum error .007 |
-| H4 failed fraction under independent crashes follows Equation (6) | secondary | **fail**: 32 of 72; a precision failure at small *N*, not a bias |
-| H5 shuffle sharding with a choice of two beats key affinity | **primary** | **pass**: (a) 24 of 24, (b) with uniform keys, 91% to 98% of the tail lost to per-request splitting, (c) at least 96% stable |
+| H4 failed fraction under independent crashes follows Equation (6) | secondary | **fail**: only 32 of 72 cells within the margin (90% required); a precision failure at small *N*, not a bias |
+| H5 shuffle sharding with a choice of two beats key affinity | **primary** | **pass**: (a) 24 of 24 with rare poison, 12 to 60 cells and budgets of 5% and 10%, (b) with uniform keys, 91% to 98% of the tail lost to per-request splitting, (c) a stationary queue in at least 96% of the eligible runs |
 | H5d with frequent poison, the choice of two loses to affinity | secondary | **fail**: 7 of 12 configurations went the opposite way |
 | H6 health checking turns a poison client into lost capacity (Equation 7) | **primary** | **pass**: 16 of 16 |
 
 **Where the choice of two holds.** 99th percentile of time in the system, in mean service times, at
-load 0.8 with exponential service; 95% interval of the mean over 30 runs in parentheses.
+load 0.8 with exponential service; 95% interval of the mean over 30 runs in parentheses. Percentiles cover served requests only: a request
+that would take more than 500 mean service times counts as timed out.
 
-| Key popularity | Cells | One pool | Shuffle sharding, choice of two | Key affinity |
-|---|---|---|---|---|
-| uniform | 30 | 4.6 | 4.7 (4.7–4.7) | 324.8 (282.1–367.5) |
-| uniform | 60 | 4.6 | 5.3 (5.3–5.3) | 439.7 (430.5–448.9) |
-| exponent 0.8 | 30 | 4.6 | 5.0 (4.9–5.1) | 400.8 (362.8–438.7) |
-| exponent 0.8 | 60 | 4.6 | 178.0 (109.3–246.7) | 436.4 (424.9–448.0) |
-| exponent 1.1 | 30 | 4.6 | 364.1 (308.3–419.9) | 311.3 (237.3–385.3) |
-| exponent 1.1 | 60 | 4.6 | 229.2 (162.6–295.8) | 387.0 (347.7–426.3) |
+| Key popularity | Cells | One pool | Shuffle sharding, choice of two | Key affinity | Timed out: choice of two / affinity |
+|---|---|---|---|---|---|
+| uniform | 30 | 4.6 | 4.7 (4.7–4.7) | 324.8 (282.1–367.5) | 0.0% / 2.4% |
+| uniform | 60 | 4.6 | 5.3 (5.3–5.3) | 439.7 (430.5–448.9) | 0.0% / 9.0% |
+| exponent 0.8 | 30 | 4.6 | 5.0 (4.9–5.1) | 400.8 (362.8–438.7) | 0.0% / 30.2% |
+| exponent 0.8 | 60 | 4.6 | 178.0 (109.3–246.7) | 436.4 (424.9–448.0) | 7.9% / 36.3% |
+| exponent 1.1 | 30 | 4.6 | 364.1 (308.3–419.9) | 311.3 (237.3–385.3) | 25.6% / 49.9% |
+| exponent 1.1 | 60 | 4.6 | 229.2 (162.6–295.8) | 387.0 (347.7–426.3) | 35.9% / 56.6% |
 
 **What a rare poison client reaches.** Share of clients over their error budget, at load 0.8 with
 uniform keys.
@@ -156,6 +158,7 @@ uniform keys.
 With one pool, every client is over either budget. At 12 cells, per-request splitting leaves
 everyone over the strict budget and no one over the loose one: that is the inversion of H3. Key affinity reaches about
 1/*N* of the clients at 12 cells and far more at 60.
+With a budget of 0.1%, the order reverses at 12 cells: 31.4% of the clients over it with the choice of two, 8.8% with key affinity.
 
 Full verdicts: [`output/results.json`](output/results.json); figures (SVG, PDF, PNG, English and
 Portuguese): [`output/figures/`](output/figures/).
@@ -165,8 +168,8 @@ Portuguese): [`output/figures/`](output/figures/).
 **Claimed.** In this model, at equal capacity and with one metric, the router decides whether
 cells buy isolation and what they cost in tail; Equation (9) predicts the sign of "concentrate or
 dilute" from parameters alone where it is defined; shuffle sharding with a choice of two stayed
-close to one pool in tail with uniform keys, and ahead of key affinity in clients affected by rare
-poison; sending only to live cells turns a frequent poison client into lost capacity, at the
+close to one pool in tail with uniform keys; with rare poison, 12 to 60 cells and error budgets of 5%
+and 10%, it left fewer clients over budget than key affinity; sending only to live cells turns a frequent poison client into lost capacity, at the
 utilization Equation (7) predicts.
 
 **Not claimed.** This is a model, not telemetry: no retries, retry storms or metastable states,

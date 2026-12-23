@@ -25,14 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** En una simulación con 60 células y una carga del 80%, el shuffle sharding con elección
-> de dos mantuvo el percentil 99 del tiempo en el sistema cerca del grupo único cuando los clientes
-> eran igual de activos: 5,3 frente a 4,6 tiempos medios de servicio. Con clientes desiguales
-> (exponente de popularidad 0,8) llegó a 178,0. Dos hipótesis secundarias fallaron y se informan abajo.
+> **Hallazgo.** En una simulación con servicio exponencial, 60 células y una carga del 80%, el shuffle
+> sharding con elección de dos mantuvo el percentil 99 del tiempo en el sistema cerca del grupo único
+> cuando los clientes eran igual de activos: 5,3 frente a 4,6 tiempos medios de servicio. Con actividad
+> desigual entre los clientes (exponente de popularidad 0,8) llegó a 178,0, y el 7,9% de las solicitudes
+> agotó el tiempo y no entra en esa cifra. Dos hipótesis secundarias fallaron y se informan abajo.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-es-dark.svg">
-  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres hallazgos. Con 60 células, carga 0,8 y claves uniformes. Cola: el percentil 99 del tiempo en el sistema es 4,6 para el grupo único, 12,0 para el reparto por solicitud, 5,3 para el shuffle sharding con elección de dos y 439,7 para la afinidad por clave. Regla de signo: una fórmula fijada antes de las ejecuciones predijo qué enrutador deja menos clientes sobre el presupuesto en 21 de 21 configuraciones claras, todas con claves uniformes. Shuffle sharding: menos clientes sobre el presupuesto que con afinidad por clave en 24 de 24 configuraciones con veneno raro; con claves uniformes, recupera del 91% al 98% de la cola perdida en el reparto por solicitud.">
+  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres hallazgos. Cola, con 60 células, carga 0,8 y claves uniformes: el percentil 99 del tiempo en el sistema es 4,6 para el grupo único, 12,0 para el reparto por solicitud, 5,3 para el shuffle sharding con elección de dos y 439,7 para la afinidad por clave. Regla de signo: una fórmula fijada antes de las ejecuciones predijo qué enrutador deja menos clientes sobre el presupuesto en 21 de 21 configuraciones claras, todas con carga 0,8 y claves uniformes. Shuffle sharding: menos clientes sobre el presupuesto que con afinidad por clave en 24 de 24 configuraciones con veneno raro, de 12 a 60 células y presupuestos de error del 5% y 10%; con claves uniformes, recupera del 91% al 98% de la cola perdida en el reparto por solicitud.">
 </picture>
 
 <picture>
@@ -60,8 +61,8 @@ italiano y hebreo apuntan a la edición en inglés.
    cuestan (agrupamiento perdido); aquí ambos se miden con la misma capacidad total, con la misma
    métrica, enrutador por enrutador.
 2. **Fórmulas cerradas que deciden antes de los datos.** Ecuaciones para el coste de cola de los enrutadores estáticos (reparto por solicitud, afinidad por clave, round robin) y para la fracción de clientes por encima de su presupuesto de error ante un cliente
-   envenenado (Ecuaciones 1 a 9 del artículo), usadas para elegir y dar signo a cada configuración
-   probada solo a partir de los parámetros; la regla de signo se cumplió en 21 de 21 configuraciones
+   envenenado (Ecuaciones 1 a 9 del artículo), usadas para elegir las configuraciones de la prueba
+   de signo y predecir el signo de cada una solo a partir de los parámetros; la regla de signo se cumplió en 21 de 21 configuraciones
    claras, todas con carga 0,8 y claves uniformes, incluida una inversión cuando cambia el presupuesto.
 3. **Un simulador exacto, validado y prerregistrado.** 19 filas de respuesta conocida frente a las
    fórmulas cerradas, mutantes y defectos plantados que deben detectarse, un plan de análisis
@@ -119,7 +120,7 @@ Qué prueba cada sello y con qué precisión: [`REPRODUCIBILITY.md`](REPRODUCIBI
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-es-dark.png">
-  <img src="assets/figures/fig3-cost-es.png" width="100%" alt="Percentil 99 del tiempo en el sistema frente al número de células, con cargas 0,8 y 0,9 y claves uniformes. El grupo único se mantiene en 4,6. La afinidad por clave supera 400 a partir de 30 células. El reparto por solicitud llega a 12,0 y 23,3 con 60 células, el round robin a 7,1 y 12,5, y el shuffle sharding con elección de dos a 5,3 y 5,9.">
+  <img src="assets/figures/fig3-cost-es.png" width="100%" alt="Percentil 99 del tiempo en el sistema frente al número de células, con cargas 0,8 y 0,9 y claves uniformes. El grupo único se mantiene en 4,6. Con 30 y 60 células, la afinidad por clave está en 324,8 y 439,7 con carga 0,8, y en 432,6 y 455,2 con carga 0,9. El reparto por solicitud llega a 12,0 y 23,3 con 60 células, el round robin a 7,1 y 12,5, y el shuffle sharding con elección de dos a 5,3 y 5,9.">
 </picture>
 
 | Hipótesis | Papel | Resultado |
@@ -128,23 +129,24 @@ Qué prueba cada sello y con qué precisión: [`REPRODUCIBILITY.md`](REPRODUCIBI
 | H2 el round robin tiene menor cola que el reparto por solicitud donde hay espera | secundaria | **pasa**: 48 de 48 |
 | H3 la Ecuación (9) predice si diluir o concentrar deja menos clientes sobre el presupuesto | **primaria** | **pasa**: 21 de 21 configuraciones claras, entre 192 (en 164 la fórmula queda indefinida), con una inversión (+0,912 con *b* = 0,01, −0,088 con *b* = 0,1) |
 | H3c la Ecuación (9) está calibrada | secundaria | **pasa**: 28 de 28, error máximo 0,007 |
-| H4 la fracción de fallos con caídas independientes sigue la Ecuación (6) | secundaria | **falla**: 32 de 72; un fallo de precisión con *N* pequeño, no un sesgo |
-| H5 el shuffle sharding con elección de dos supera a la afinidad por clave | **primaria** | **pasa**: (a) 24 de 24, (b) con claves uniformes, del 91% al 98% de la cola perdida en el reparto por solicitud, (c) al menos 96% estable |
+| H4 la fracción de fallos con caídas independientes sigue la Ecuación (6) | secundaria | **falla**: solo 32 de 72 células dentro del margen (se exigía el 90%); un fallo de precisión con *N* pequeño, no un sesgo |
+| H5 el shuffle sharding con elección de dos supera a la afinidad por clave | **primaria** | **pasa**: (a) 24 de 24 con veneno raro, de 12 a 60 células y presupuestos del 5% y 10%, (b) con claves uniformes, del 91% al 98% de la cola perdida en el reparto por solicitud, (c) cola estacionaria en al menos el 96% de las ejecuciones elegibles |
 | H5d con veneno frecuente, la elección de dos pierde contra la afinidad | secundaria | **falla**: 7 de 12 configuraciones fueron en sentido contrario |
 | H6 la comprobación de salud convierte a un cliente envenenado en capacidad perdida (Ecuación 7) | **primaria** | **pasa**: 16 de 16 |
 
 **Dónde se sostiene la elección de dos.** Percentil 99 del tiempo en el sistema, en tiempos medios de
 servicio, con carga 0,8 y servicio exponencial; entre paréntesis, el intervalo del 95% de la media de
-30 ejecuciones.
+30 ejecuciones. Los percentiles cubren solo las solicitudes atendidas: la que pasaría de 500 tiempos
+medios de servicio cuenta como tiempo agotado.
 
-| Popularidad de las claves | Células | Grupo único | Shuffle sharding, elección de dos | Afinidad por clave |
-|---|---|---|---|---|
-| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) |
-| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) |
-| exponente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) |
-| exponente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) |
-| exponente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) |
-| exponente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) |
+| Popularidad de las claves | Células | Grupo único | Shuffle sharding, elección de dos | Afinidad por clave | Tiempo agotado: elección de dos / afinidad |
+|---|---|---|---|---|---|
+| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) | 0,0% / 2,4% |
+| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) | 0,0% / 9,0% |
+| exponente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) | 0,0% / 30,2% |
+| exponente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) | 7,9% / 36,3% |
+| exponente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) | 25,6% / 49,9% |
+| exponente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) | 35,9% / 56,6% |
 
 **Hasta dónde llega un cliente envenenado raro.** Fracción de clientes por encima de su presupuesto de
 error, con carga 0,8 y claves uniformes.
@@ -159,6 +161,7 @@ error, con carga 0,8 y claves uniformes.
 Con el grupo único, todos los clientes superan ambos presupuestos. Con 12 células, el reparto por solicitud
 deja a todos por encima del presupuesto estricto y a nadie por encima del holgado: esa es la inversión de H3.
 La afinidad por clave alcanza a cerca de 1/*N* de los clientes con 12 células y a muchos más con 60.
+Con un presupuesto del 0,1%, el orden se invierte con 12 células: el 31,4% de los clientes lo supera con la elección de dos y el 8,8% con la afinidad por clave.
 
 Veredictos completos: [`output/results.json`](output/results.json); figuras (SVG, PDF, PNG, inglés y
 portugués): [`output/figures/`](output/figures/).
@@ -168,8 +171,8 @@ portugués): [`output/figures/`](output/figures/).
 **Se afirma.** En este modelo, con la misma capacidad y una sola métrica, el enrutador decide si las
 células compran aislamiento y cuánto cuestan en cola; la Ecuación (9) predice el signo de
 "concentrar o diluir" solo a partir de los parámetros, donde está definida; el shuffle sharding con
-elección de dos se mantuvo cerca del grupo único en cola con claves uniformes, y por delante de la
-afinidad por clave en clientes afectados por veneno raro; enviar solo a células vivas convierte a un cliente
+elección de dos se mantuvo cerca del grupo único en cola con claves uniformes; con veneno raro, de 12 a
+60 células y presupuestos de error del 5% y 10%, dejó menos clientes sobre el presupuesto que la afinidad por clave; enviar solo a células vivas convierte a un cliente
 envenenado frecuente en capacidad perdida, en la utilización que predice la Ecuación (7).
 
 **No se afirma.** Esto es un modelo, no telemetría: no hay reintentos, tormentas de reintentos ni

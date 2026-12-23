@@ -5,7 +5,7 @@
   <img src="assets/brand/banner-pt-BR-light.svg" width="100%" alt="O preço do isolamento: quando dividir um serviço em células compensa">
 </picture>
 
-<h3>Dividir um serviço em células pode conter um cliente defeituoso. O custo disso depende do roteador e de quão igual é o uso dos clientes.</h3>
+<h3>Dividir um serviço em células pode conter um cliente defeituoso. O custo disso depende do roteador e de quão uniforme é o uso pelos clientes.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18641335.svg)](https://doi.org/10.5281/zenodo.18641335)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
@@ -25,14 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Achado.** Numa simulação com 60 células e 80% de carga, o shuffle sharding com escolha de duas
-> manteve o percentil 99 do tempo no sistema perto do grupo único quando os clientes eram igualmente
-> ativos: 5,3 contra 4,6 tempos médios de serviço. Com clientes desiguais (expoente de popularidade
-> 0,8), chegou a 178,0. Duas hipóteses secundárias falharam e são relatadas abaixo.
+> **Achado.** Numa simulação com serviço exponencial, 60 células e 80% de carga, o shuffle sharding com
+> escolha de duas manteve o percentil 99 do tempo no sistema perto do grupo único quando os clientes
+> eram igualmente ativos: 5,3 contra 4,6 tempos médios de serviço. Com atividade desigual entre os
+> clientes (expoente de popularidade 0,8), chegou a 178,0, e 7,9% das requisições estouraram o tempo
+> e não entram nesse número. Duas hipóteses secundárias falharam e são relatadas abaixo.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-pt-BR-dark.svg">
-  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três achados. Com 60 células, carga 0,8 e chaves uniformes. Cauda: o percentil 99 do tempo no sistema é 4,6 para o grupo único, 12,0 para a divisão por requisição, 5,3 para o shuffle sharding com escolha de duas e 439,7 para a afinidade por chave. Regra de sinal: uma fórmula fixada antes das execuções previu qual roteador deixa menos clientes acima do orçamento em 21 de 21 configurações claras, todas com chaves uniformes. Shuffle sharding: menos clientes acima do orçamento que a afinidade por chave em 24 de 24 configurações com veneno raro; com chaves uniformes, recupera de 91% a 98% da cauda perdida na divisão por requisição.">
+  <img src="assets/brand/findings-pt-BR-light.svg" width="100%" alt="Três achados. Cauda, com 60 células, carga 0,8 e chaves uniformes: o percentil 99 do tempo no sistema é 4,6 para o grupo único, 12,0 para a divisão por requisição, 5,3 para o shuffle sharding com escolha de duas e 439,7 para a afinidade por chave. Regra de sinal: uma fórmula fixada antes das execuções previu qual roteador deixa menos clientes acima do orçamento em 21 de 21 configurações claras, todas na carga 0,8 com chaves uniformes. Shuffle sharding: menos clientes acima do orçamento que a afinidade por chave em 24 de 24 configurações com veneno raro, de 12 a 60 células e orçamentos de erro de 5% e 10%; com chaves uniformes, recupera de 91% a 98% da cauda perdida na divisão por requisição.">
 </picture>
 
 <picture>
@@ -60,8 +61,8 @@ italiano e hebraico apontam para a edição inglesa.
    (agrupamento perdido); aqui os dois são medidos com a mesma capacidade total, com a mesma
    métrica, roteador por roteador.
 2. **Fórmulas fechadas que decidem antes dos dados.** Equações para o custo de cauda dos roteadores estáticos (divisão de Bernoulli, afinidade por chave, rodízio) e para a fração de clientes acima do orçamento de erro sob um cliente envenenado
-   (Equações 1 a 9 do artigo), usadas para escolher e dar o sinal de cada configuração testada só a
-   partir dos parâmetros; a regra de sinal valeu em 21 de 21 configurações claras, todas na carga 0,8
+   (Equações 1 a 9 do artigo), usadas para escolher as configurações do teste de sinal e prever
+   o sinal de cada uma só a partir dos parâmetros; a regra de sinal valeu em 21 de 21 configurações claras, todas na carga 0,8
    com chaves uniformes, incluindo uma inversão quando o orçamento muda.
 3. **Um simulador exato, validado e pré-registrado.** 19 linhas de resposta conhecida contra as
    fórmulas fechadas, mutantes e defeitos plantados que precisam ser pegos, um plano de análise
@@ -118,7 +119,7 @@ O que cada selo prova e com que precisão: [`REPRODUCIBILITY.md`](REPRODUCIBILIT
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-pt-dark.png">
-  <img src="output/figures/fig3-cost-pt.png" width="100%" alt="Percentil 99 do tempo no sistema contra o número de células, nas cargas 0,8 e 0,9, com chaves uniformes. O grupo único fica em 4,6. A afinidade por chave passa de 400 a partir de 30 células. A divisão por requisição chega a 12,0 e 23,3 com 60 células, o round robin a 7,1 e 12,5, e o shuffle sharding com escolha de duas a 5,3 e 5,9.">
+  <img src="output/figures/fig3-cost-pt.png" width="100%" alt="Percentil 99 do tempo no sistema contra o número de células, nas cargas 0,8 e 0,9, com chaves uniformes. O grupo único fica em 4,6. Com 30 e 60 células, a afinidade por chave fica em 324,8 e 439,7 na carga 0,8, e em 432,6 e 455,2 na carga 0,9. A divisão por requisição chega a 12,0 e 23,3 com 60 células, o round robin a 7,1 e 12,5, e o shuffle sharding com escolha de duas a 5,3 e 5,9.">
 </picture>
 
 | Hipótese | Papel | Resultado |
@@ -127,22 +128,24 @@ O que cada selo prova e com que precisão: [`REPRODUCIBILITY.md`](REPRODUCIBILIT
 | H2 o round robin tem cauda menor que a divisão por requisição onde há fila | secundária | **passa**: 48 de 48 |
 | H3 a Equação (9) prevê se diluir ou concentrar deixa menos clientes acima do orçamento | **primária** | **passa**: 21 de 21 configurações claras, entre 192 (em 164 a fórmula é indefinida), com uma inversão (+0,912 em *b* = 0,01, −0,088 em *b* = 0,1) |
 | H3c a Equação (9) é calibrada | secundária | **passa**: 28 de 28, erro máximo 0,007 |
-| H4 a fração de falhas sob quedas independentes segue a Equação (6) | secundária | **falha**: 32 de 72; uma falha de precisão com *N* pequeno, não um viés |
-| H5 o shuffle sharding com escolha de duas vence a afinidade por chave | **primária** | **passa**: (a) 24 de 24, (b) com chaves uniformes, de 91% a 98% da cauda perdida na divisão por requisição, (c) pelo menos 96% estável |
+| H4 a fração de falhas sob quedas independentes segue a Equação (6) | secundária | **falha**: só 32 de 72 células dentro da margem (eram exigidos 90%); uma falha de precisão com *N* pequeno, não um viés |
+| H5 o shuffle sharding com escolha de duas vence a afinidade por chave | **primária** | **passa**: (a) 24 de 24 com veneno raro, de 12 a 60 células e orçamentos de 5% e 10%, (b) com chaves uniformes, de 91% a 98% da cauda perdida na divisão por requisição, (c) fila estacionária em pelo menos 96% das execuções elegíveis |
 | H5d com veneno frequente, a escolha de duas perde para a afinidade | secundária | **falha**: 7 de 12 configurações foram no sentido oposto |
 | H6 a verificação de saúde transforma um cliente envenenado em capacidade perdida (Equação 7) | **primária** | **passa**: 16 de 16 |
 
 **Onde a escolha de duas se sustenta.** Percentil 99 do tempo no sistema, em tempos médios de serviço,
 na carga 0,8 com serviço exponencial; entre parênteses, o intervalo de 95% da média de 30 execuções.
+Os percentis cobrem só as requisições atendidas: a que passaria de 500 tempos médios de serviço conta
+como tempo estourado.
 
-| Popularidade das chaves | Células | Grupo único | Shuffle sharding, escolha de duas | Afinidade por chave |
-|---|---|---|---|---|
-| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) |
-| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) |
-| expoente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) |
-| expoente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) |
-| expoente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) |
-| expoente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) |
+| Popularidade das chaves | Células | Grupo único | Shuffle sharding, escolha de duas | Afinidade por chave | Tempo estourado: escolha de duas / afinidade |
+|---|---|---|---|---|---|
+| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) | 0,0% / 2,4% |
+| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) | 0,0% / 9,0% |
+| expoente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) | 0,0% / 30,2% |
+| expoente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) | 7,9% / 36,3% |
+| expoente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) | 25,6% / 49,9% |
+| expoente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) | 35,9% / 56,6% |
 
 **Até onde vai um cliente envenenado raro.** Fração de clientes acima do orçamento de erro, na carga
 0,8 com chaves uniformes.
@@ -157,6 +160,7 @@ na carga 0,8 com serviço exponencial; entre parênteses, o intervalo de 95% da 
 Com o grupo único, todos os clientes passam dos dois orçamentos. Com 12 células, a divisão por requisição
 deixa todos acima do orçamento apertado e ninguém acima do folgado: essa é a inversão da H3. A afinidade por chave
 atinge cerca de 1/*N* dos clientes com 12 células e muito mais com 60.
+Com orçamento de 0,1%, a ordem se inverte com 12 células: 31,4% dos clientes acima dele com a escolha de duas, 8,8% com a afinidade por chave.
 
 Vereditos completos: [`output/results.json`](output/results.json); figuras (SVG, PDF, PNG, inglês e
 português): [`output/figures/`](output/figures/).
@@ -166,8 +170,8 @@ português): [`output/figures/`](output/figures/).
 **Afirma-se.** Neste modelo, com capacidade igual e uma só métrica, o roteador decide se as células
 compram isolamento e quanto custam em cauda; a Equação (9) prevê o sinal de "concentrar ou diluir"
 só a partir dos parâmetros, onde está definida; o shuffle sharding com escolha de duas ficou perto
-do grupo único na cauda com chaves uniformes e à frente da afinidade por chave em clientes afetados
-por veneno raro; enviar só para células vivas transforma um cliente envenenado frequente em capacidade
+do grupo único na cauda com chaves uniformes; com veneno raro, de 12 a 60 células e orçamentos de erro
+de 5% e 10%, deixou menos clientes acima do orçamento que a afinidade por chave; enviar só para células vivas transforma um cliente envenenado frequente em capacidade
 perdida, na utilização que a Equação (7) prevê.
 
 **Não se afirma.** Isto é um modelo, não telemetria: não há novas tentativas, tempestades de

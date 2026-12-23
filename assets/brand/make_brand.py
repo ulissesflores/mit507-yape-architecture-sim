@@ -129,7 +129,7 @@ TEXTS = {
         "c2_label": "PRIMARY HYPOTHESIS",
         "c2_title": ("Sign rule",),
         "of": "{a} of {b}",
-        "c2_what": "clear configurations, all with uniform keys",
+        "c2_what": "clear configurations, load 0.8, uniform keys",
         "c2_note": (
             "A formula fixed before the runs said whether",
             "diluting or concentrating leaves fewer",
@@ -137,7 +137,10 @@ TEXTS = {
         ),
         "c3_label": "PRIMARY HYPOTHESIS",
         "c3_title": ("Shuffle sharding,", "choice of two"),
-        "c3_what": ("configurations with fewer clients", "over budget than key affinity"),
+        "c3_what": (
+            "with fewer clients over budgets of 5% and",
+            "10% than key affinity, rare poison",
+        ),
         "range": "{a} to {b}",
         "c3_tail": "of the lost tail recovered, uniform keys only",
     },
@@ -160,7 +163,7 @@ TEXTS = {
         "c2_label": "HIPÓTESE PRIMÁRIA",
         "c2_title": ("Regra de sinal",),
         "of": "{a} de {b}",
-        "c2_what": "configurações claras, todas com chaves uniformes",
+        "c2_what": "configurações claras, carga 0,8, chaves uniformes",
         "c2_note": (
             "Uma fórmula fixada antes das execuções disse",
             "se diluir ou concentrar deixa menos clientes",
@@ -169,8 +172,8 @@ TEXTS = {
         "c3_label": "HIPÓTESE PRIMÁRIA",
         "c3_title": ("Shuffle sharding,", "escolha de duas"),
         "c3_what": (
-            "configurações com menos clientes",
-            "acima do orçamento que na afinidade",
+            "com menos clientes acima de 5% e 10% de",
+            "orçamento que na afinidade, veneno raro",
         ),
         "range": "{a} a {b}",
         "c3_tail": "da cauda perdida recuperada, só com chaves uniformes",
@@ -194,7 +197,7 @@ TEXTS = {
         "c2_label": "HIPÓTESIS PRIMARIA",
         "c2_title": ("Regla de signo",),
         "of": "{a} de {b}",
-        "c2_what": "configuraciones claras, todas con claves uniformes",
+        "c2_what": "configuraciones claras, carga 0,8, claves uniformes",
         "c2_note": (
             "Una fórmula fijada antes de las ejecuciones dijo",
             "si diluir o concentrar deja menos clientes",
@@ -203,8 +206,8 @@ TEXTS = {
         "c3_label": "HIPÓTESIS PRIMARIA",
         "c3_title": ("Shuffle sharding,", "elección de dos"),
         "c3_what": (
-            "configuraciones con menos clientes",
-            "sobre el presupuesto que con afinidad",
+            "con menos clientes sobre 5% y 10% de",
+            "presupuesto que con afinidad, veneno raro",
         ),
         "range": "{a} a {b}",
         "c3_tail": "de la cola perdida recuperada, solo con claves uniformes",
@@ -228,7 +231,7 @@ TEXTS = {
         "c2_label": "IPOTESI PRIMARIA",
         "c2_title": ("Regola del segno",),
         "of": "{a} su {b}",
-        "c2_what": "configurazioni chiare, tutte con chiavi uniformi",
+        "c2_what": "configurazioni chiare, carico 0,8, chiavi uniformi",
         "c2_note": (
             "Una formula fissata prima delle esecuzioni ha",
             "detto se diluire o concentrare lascia meno",
@@ -237,8 +240,8 @@ TEXTS = {
         "c3_label": "IPOTESI PRIMARIA",
         "c3_title": ("Shuffle sharding,", "scelta tra due"),
         "c3_what": (
-            "configurazioni con meno clienti",
-            "oltre il budget rispetto all'affinità",
+            "con meno clienti oltre budget del 5% e 10%",
+            "rispetto all'affinità, veleno raro",
         ),
         "range": "dal {a} al {b}",
         "c3_tail": "della coda persa recuperata, solo con chiavi uniformi",
@@ -262,7 +265,7 @@ TEXTS = {
         "c2_label": "השערה ראשית",
         "c2_title": ("כלל הסימן",),
         "of": "{a} מתוך {b}",
-        "c2_what": "תצורות ברורות, כולן עם מפתחות אחידים",
+        "c2_what": "תצורות ברורות, עומס 0.8, מפתחות אחידים",
         "c2_note": (
             "נוסחה שנקבעה לפני ההרצות אמרה אם דילול",
             "או ריכוז משאירים פחות לקוחות",
@@ -270,9 +273,8 @@ TEXTS = {
         ),
         "c3_label": "השערה ראשית",
         "c3_title": ("shuffle sharding,", "בחירה מבין שניים"),
-        "c3_what": ("תצורות עם פחות לקוחות", "מעל התקציב לעומת זיקה"),
-        # matplotlib lays the line out left to right, so the RTL reading "a to b" needs b first.
-        "range": "{b} עד {a}",
+        "c3_what": ("עם פחות לקוחות מעל תקציב של 5% ו־10%", "לעומת זיקה, רעל נדיר"),
+        "range": "{a} עד {b}",
         "c3_tail": "מהזנב שאבד משוחזרים, רק עם מפתחות אחידים",
     },
 }
