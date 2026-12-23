@@ -129,7 +129,7 @@ Che cosa prova ogni sigillo e con quale precisione: [`REPRODUCIBILITY.md`](REPRO
 | H3 l'Equazione (9) prevede se diluire o concentrare lascia meno clienti oltre il budget | **primaria** | **superata**: 21 su 21 configurazioni chiare, tra 192 (in 164 la formula è indefinita), con un'inversione (+0,912 con *b* = 0,01, −0,088 con *b* = 0,1) |
 | H3c l'Equazione (9) è calibrata | secondaria | **superata**: 28 su 28, errore massimo 0,007 |
 | H4 la frazione di fallimenti con arresti indipendenti segue l'Equazione (6) | secondaria | **fallita**: solo 32 celle su 72 entro il margine (richiesto il 90%); un difetto di precisione con *N* piccolo, non una distorsione |
-| H5 lo shuffle sharding con scelta tra due batte l'affinità per chiave | **primaria** | **superata**: (a) 24 su 24 con veleno raro, da 12 a 60 celle e budget del 5% e 10%, (b) con chiavi uniformi, dal 91% al 98% della coda persa con la suddivisione per richiesta, (c) coda stazionaria in almeno il 96% delle esecuzioni idonee |
+| H5 lo shuffle sharding con scelta tra due batte l'affinità per chiave | **primaria** | **superata**: (a) 24 su 24 con veleno raro, da 12 a 60 celle e budget del 5% e 10%, (b) con chiavi uniformi, dal 91% al 98% della coda persa con la suddivisione per richiesta, (c) coda stazionaria in almeno il 96% delle esecuzioni in cui l'affinità era instabile ed esisteva una suddivisione stabile |
 | H5d con veleno frequente, la scelta tra due perde contro l'affinità | secondaria | **fallita**: 7 su 12 configurazioni sono andate in direzione opposta |
 | H6 il controllo di integrità trasforma un cliente avvelenato in capacità persa (Equazione 7) | **primaria** | **superata**: 16 su 16 |
 
@@ -170,8 +170,8 @@ portoghese): [`output/figures/`](output/figures/).
 **Si afferma.** In questo modello, a parità di capacità e con una sola metrica, il router decide se
 le celle comprano isolamento e quanto costano in coda; l'Equazione (9) prevede il segno di
 "concentrare o diluire" dai soli parametri, dove è definita; lo shuffle sharding con scelta tra due è
-rimasto vicino al gruppo unico in coda con chiavi uniformi; con veleno raro, da 12 a 60 celle e budget
-di errore del 5% e 10%, ha lasciato meno clienti oltre il budget rispetto all'affinità per chiave; inviare solo alle celle vive trasforma un cliente avvelenato frequente in
+rimasto vicino al gruppo unico in coda con chiavi uniformi; con veleno raro, con carichi 0,8 e 0,9, esponente 0 o 0,8,
+da 12 a 60 celle e budget di errore del 5% e 10%, ha lasciato meno clienti oltre il budget rispetto all'affinità per chiave; inviare solo alle celle vive trasforma un cliente avvelenato frequente in
 capacità persa, all'utilizzazione prevista dall'Equazione (7).
 
 **Non si afferma.** Questo è un modello, non telemetria: non ci sono nuovi tentativi, tempeste di

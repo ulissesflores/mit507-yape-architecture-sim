@@ -172,8 +172,8 @@ TEXTS = {
         "c3_label": "HIPÓTESE PRIMÁRIA",
         "c3_title": ("Shuffle sharding,", "escolha de duas"),
         "c3_what": (
-            "com menos clientes acima de 5% e 10% de",
-            "orçamento que na afinidade, veneno raro",
+            "com menos clientes acima do orçamento",
+            "(5% e 10%) que na afinidade, veneno raro",
         ),
         "range": "{a} a {b}",
         "c3_tail": "da cauda perdida recuperada, só com chaves uniformes",
@@ -206,8 +206,8 @@ TEXTS = {
         "c3_label": "HIPÓTESIS PRIMARIA",
         "c3_title": ("Shuffle sharding,", "elección de dos"),
         "c3_what": (
-            "con menos clientes sobre 5% y 10% de",
-            "presupuesto que con afinidad, veneno raro",
+            "con menos clientes sobre su presupuesto",
+            "(5% y 10%) que con afinidad, veneno raro",
         ),
         "range": "{a} a {b}",
         "c3_tail": "de la cola perdida recuperada, solo con claves uniformes",
@@ -240,7 +240,7 @@ TEXTS = {
         "c3_label": "IPOTESI PRIMARIA",
         "c3_title": ("Shuffle sharding,", "scelta tra due"),
         "c3_what": (
-            "con meno clienti oltre budget del 5% e 10%",
+            "con meno clienti oltre il budget (5% e 10%)",
             "rispetto all'affinità, veleno raro",
         ),
         "range": "dal {a} al {b}",

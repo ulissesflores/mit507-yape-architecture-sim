@@ -129,7 +129,7 @@ O que cada selo prova e com que precisão: [`REPRODUCIBILITY.md`](REPRODUCIBILIT
 | H3 a Equação (9) prevê se diluir ou concentrar deixa menos clientes acima do orçamento | **primária** | **passa**: 21 de 21 configurações claras, entre 192 (em 164 a fórmula é indefinida), com uma inversão (+0,912 em *b* = 0,01, −0,088 em *b* = 0,1) |
 | H3c a Equação (9) é calibrada | secundária | **passa**: 28 de 28, erro máximo 0,007 |
 | H4 a fração de falhas sob quedas independentes segue a Equação (6) | secundária | **falha**: só 32 de 72 células dentro da margem (eram exigidos 90%); uma falha de precisão com *N* pequeno, não um viés |
-| H5 o shuffle sharding com escolha de duas vence a afinidade por chave | **primária** | **passa**: (a) 24 de 24 com veneno raro, de 12 a 60 células e orçamentos de 5% e 10%, (b) com chaves uniformes, de 91% a 98% da cauda perdida na divisão por requisição, (c) fila estacionária em pelo menos 96% das execuções elegíveis |
+| H5 o shuffle sharding com escolha de duas vence a afinidade por chave | **primária** | **passa**: (a) 24 de 24 com veneno raro, de 12 a 60 células e orçamentos de 5% e 10%, (b) com chaves uniformes, de 91% a 98% da cauda perdida na divisão por requisição, (c) fila estacionária em pelo menos 96% das execuções em que a afinidade era instável e havia divisão estável |
 | H5d com veneno frequente, a escolha de duas perde para a afinidade | secundária | **falha**: 7 de 12 configurações foram no sentido oposto |
 | H6 a verificação de saúde transforma um cliente envenenado em capacidade perdida (Equação 7) | **primária** | **passa**: 16 de 16 |
 
@@ -170,8 +170,8 @@ português): [`output/figures/`](output/figures/).
 **Afirma-se.** Neste modelo, com capacidade igual e uma só métrica, o roteador decide se as células
 compram isolamento e quanto custam em cauda; a Equação (9) prevê o sinal de "concentrar ou diluir"
 só a partir dos parâmetros, onde está definida; o shuffle sharding com escolha de duas ficou perto
-do grupo único na cauda com chaves uniformes; com veneno raro, de 12 a 60 células e orçamentos de erro
-de 5% e 10%, deixou menos clientes acima do orçamento que a afinidade por chave; enviar só para células vivas transforma um cliente envenenado frequente em capacidade
+do grupo único na cauda com chaves uniformes; com veneno raro, nas cargas 0,8 e 0,9, expoente 0 ou 0,8,
+de 12 a 60 células e orçamentos de erro de 5% e 10%, deixou menos clientes acima do orçamento que a afinidade por chave; enviar só para células vivas transforma um cliente envenenado frequente em capacidade
 perdida, na utilização que a Equação (7) prevê.
 
 **Não se afirma.** Isto é um modelo, não telemetria: não há novas tentativas, tempestades de

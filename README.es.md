@@ -130,7 +130,7 @@ Qué prueba cada sello y con qué precisión: [`REPRODUCIBILITY.md`](REPRODUCIBI
 | H3 la Ecuación (9) predice si diluir o concentrar deja menos clientes sobre el presupuesto | **primaria** | **pasa**: 21 de 21 configuraciones claras, entre 192 (en 164 la fórmula queda indefinida), con una inversión (+0,912 con *b* = 0,01, −0,088 con *b* = 0,1) |
 | H3c la Ecuación (9) está calibrada | secundaria | **pasa**: 28 de 28, error máximo 0,007 |
 | H4 la fracción de fallos con caídas independientes sigue la Ecuación (6) | secundaria | **falla**: solo 32 de 72 células dentro del margen (se exigía el 90%); un fallo de precisión con *N* pequeño, no un sesgo |
-| H5 el shuffle sharding con elección de dos supera a la afinidad por clave | **primaria** | **pasa**: (a) 24 de 24 con veneno raro, de 12 a 60 células y presupuestos del 5% y 10%, (b) con claves uniformes, del 91% al 98% de la cola perdida en el reparto por solicitud, (c) cola estacionaria en al menos el 96% de las ejecuciones elegibles |
+| H5 el shuffle sharding con elección de dos supera a la afinidad por clave | **primaria** | **pasa**: (a) 24 de 24 con veneno raro, de 12 a 60 células y presupuestos del 5% y 10%, (b) con claves uniformes, del 91% al 98% de la cola perdida en el reparto por solicitud, (c) cola estacionaria en al menos el 96% de las ejecuciones en que la afinidad era inestable y había un reparto estable |
 | H5d con veneno frecuente, la elección de dos pierde contra la afinidad | secundaria | **falla**: 7 de 12 configuraciones fueron en sentido contrario |
 | H6 la comprobación de salud convierte a un cliente envenenado en capacidad perdida (Ecuación 7) | **primaria** | **pasa**: 16 de 16 |
 
@@ -171,8 +171,8 @@ portugués): [`output/figures/`](output/figures/).
 **Se afirma.** En este modelo, con la misma capacidad y una sola métrica, el enrutador decide si las
 células compran aislamiento y cuánto cuestan en cola; la Ecuación (9) predice el signo de
 "concentrar o diluir" solo a partir de los parámetros, donde está definida; el shuffle sharding con
-elección de dos se mantuvo cerca del grupo único en cola con claves uniformes; con veneno raro, de 12 a
-60 células y presupuestos de error del 5% y 10%, dejó menos clientes sobre el presupuesto que la afinidad por clave; enviar solo a células vivas convierte a un cliente
+elección de dos se mantuvo cerca del grupo único en cola con claves uniformes; con veneno raro, con cargas 0,8 y 0,9, exponente 0 o 0,8,
+de 12 a 60 células y presupuestos de error del 5% y 10%, dejó menos clientes sobre el presupuesto que la afinidad por clave; enviar solo a células vivas convierte a un cliente
 envenenado frecuente en capacidad perdida, en la utilización que predice la Ecuación (7).
 
 **No se afirma.** Esto es un modelo, no telemetría: no hay reintentos, tormentas de reintentos ni

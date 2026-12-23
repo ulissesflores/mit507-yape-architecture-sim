@@ -128,7 +128,7 @@ What each seal proves and to what precision: [`REPRODUCIBILITY.md`](REPRODUCIBIL
 | H3 Equation (9) predicts whether diluting or concentrating leaves fewer clients over budget | **primary** | **pass**: 21 of 21 clear configurations out of 192 (in 164 the formula is undefined), with an inversion (+.912 at *b* = .01, −.088 at *b* = .1) |
 | H3c Equation (9) is calibrated | secondary | **pass**: 28 of 28, maximum error .007 |
 | H4 failed fraction under independent crashes follows Equation (6) | secondary | **fail**: only 32 of 72 cells within the margin (90% required); a precision failure at small *N*, not a bias |
-| H5 shuffle sharding with a choice of two beats key affinity | **primary** | **pass**: (a) 24 of 24 with rare poison, 12 to 60 cells and budgets of 5% and 10%, (b) with uniform keys, 91% to 98% of the tail lost to per-request splitting, (c) a stationary queue in at least 96% of the eligible runs |
+| H5 shuffle sharding with a choice of two beats key affinity | **primary** | **pass**: (a) 24 of 24 with rare poison, 12 to 60 cells and budgets of 5% and 10%, (b) with uniform keys, 91% to 98% of the tail lost to per-request splitting, (c) a stationary queue in at least 96% of the runs where key affinity was unstable and a stable split existed |
 | H5d with frequent poison, the choice of two loses to affinity | secondary | **fail**: 7 of 12 configurations went the opposite way |
 | H6 health checking turns a poison client into lost capacity (Equation 7) | **primary** | **pass**: 16 of 16 |
 
@@ -168,8 +168,8 @@ Portuguese): [`output/figures/`](output/figures/).
 **Claimed.** In this model, at equal capacity and with one metric, the router decides whether
 cells buy isolation and what they cost in tail; Equation (9) predicts the sign of "concentrate or
 dilute" from parameters alone where it is defined; shuffle sharding with a choice of two stayed
-close to one pool in tail with uniform keys; with rare poison, 12 to 60 cells and error budgets of 5%
-and 10%, it left fewer clients over budget than key affinity; sending only to live cells turns a frequent poison client into lost capacity, at the
+close to one pool in tail with uniform keys; with rare poison, at loads 0.8 and 0.9, key
+exponent 0 or 0.8, 12 to 60 cells and error budgets of 5% and 10%, it left fewer clients over budget than key affinity; sending only to live cells turns a frequent poison client into lost capacity, at the
 utilization Equation (7) predicts.
 
 **Not claimed.** This is a model, not telemetry: no retries, retry storms or metastable states,
