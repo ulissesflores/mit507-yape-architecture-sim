@@ -44,8 +44,12 @@ KEYS = (
     "h5b_minrec",
     "h5b_maxrec",
 )
-# Condition labels of the first card: 60 cells, load 0.8, 99th percentile.
-LABELS = {"en": ("60", "0.8", "99"), "pt": ("60", "0,8", "99")}
+# Condition labels: 60 cells, load 0.8 (first and second cards), 99th percentile and the error
+# budgets of the third card.
+LABELS = {
+    "en": ("60", "0.8", "0.8", "99", "5%", "10%"),
+    "pt": ("60", "0,8", "0,8", "99", "5%", "10%"),
+}
 NUMBER = re.compile(r"\d+(?:[.,]\d+)?%?")
 
 

@@ -5,13 +5,13 @@
   <img src="assets/brand/banner-en-light.svg" width="100%" alt="The price of isolation: when splitting a service into cells pays off">
 </picture>
 
-<h3>At equal capacity and with one metric, splitting a service into cells buys isolation only through the router: per-request splitting pays the tail and buys nothing, key affinity buys isolation and pays the tail with interest, and shuffle sharding with a choice of two stays close to one pool on both.</h3>
+<h3>Splitting a service into cells can contain a faulty client. What that costs depends on the router and on how evenly clients use the service.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18641335.svg)](https://doi.org/10.5281/zenodo.18641335)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-174%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-179%20passing-brightgreen.svg)](tests/)
 [![Pre-registered](https://img.shields.io/badge/pre--registered-RFC%203161%20%2B%20OpenTimestamps-informational.svg)](data/PREREGISTRATION.md)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![CI](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml)
@@ -25,19 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Finding.** With 120 servers and one metric (arrival to completion or failure), over 34,020
-> pre-registered runs: per-request random splitting lengthens the tail as cells are added and
-> spreads a poison client's damage over everyone; key affinity confines that damage to about 1/*N*
-> of the clients, but hash imbalance overloads cells even with uniform keys (**99th percentile
-> 439.7 against 4.6 for one pool at *N* = 60**). A per-client formula fixed before the runs got the
-> sign of "concentrate or dilute" right in **21 of 21** clear configurations. Shuffle sharding with
-> a choice of two **recovers 91% to 98% of the lost tail** and left fewer clients over their error
-> budget than key affinity in **24 of 24** configurations. Two secondary hypotheses failed and are
-> reported.
+> **Finding.** In a simulation with exponential service, 60 cells and 80% load, shuffle sharding with
+> a choice of two kept the 99th percentile of time in the system near that of one pool when clients
+> were equally active: 5.3 against 4.6 mean service times. When client activity was uneven
+> (popularity exponent 0.8) it reached 178.0, and 7.9% of the requests timed out and are not in that
+> figure. Two secondary hypotheses failed and are reported below.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-en-dark.svg">
-  <img src="assets/brand/findings-en-light.svg" width="100%" alt="Three findings at 60 cells and load 0.8. Tail: the 99th percentile of sojourn time is 4.6 for one pool, 12.0 for per-request splitting, 5.3 for shuffle sharding with a choice of two and 439.7 for key affinity. Sign rule: a formula fixed before the runs predicted which router leaves fewer clients over budget in 21 of 21 clear configurations. Shuffle sharding: fewer clients over budget than key affinity in 24 of 24 configurations, recovering 91% to 98% of the tail.">
+  <img src="assets/brand/findings-en-light.svg" width="100%" alt="Three findings. Tail, at 60 cells, load 0.8 and uniform keys: the 99th percentile of sojourn time is 4.6 for one pool, 12.0 for per-request splitting, 5.3 for shuffle sharding with a choice of two and 439.7 for key affinity. Sign rule: a formula fixed before the runs predicted which router leaves fewer clients over budget in 21 of 21 clear configurations, all at load 0.8 with uniform keys. Shuffle sharding: fewer clients over budget than key affinity in 24 of 24 configurations with rare poison, 12 to 60 cells and error budgets of 5% and 10%; with uniform keys, it recovers 91% to 98% of the tail lost to per-request splitting.">
 </picture>
 
 <picture>
@@ -65,8 +61,9 @@ READMEs point to the English edition.
    are measured at the same total capacity, with the same metric, router by router.
 2. **Closed forms that decide before the data.** Equations for the tail cost of the static routers (Bernoulli splitting, key affinity, round robin) and for
    the share of clients over their error budget under a poison client (Equations 1 to 9 of the
-   paper), used to pick and sign every tested configuration from parameters alone; the sign rule
-   held in 21 of 21 clear configurations, including an inversion as the budget changes.
+   paper), used to pick the configurations of the sign test and predict the sign of each from parameters alone; the sign rule
+   held in 21 of 21 clear configurations, all at load 0.8 with uniform keys, including an inversion as the budget
+   changes.
 3. **An exact, validated, pre-registered simulator.** 19 known-answer rows against the closed
    forms, mutants and planted defects that must be caught, a frozen and timestamped analysis
    plan, and every printed number asserted by a test against the outputs.
@@ -121,19 +118,47 @@ What each seal proves and to what precision: [`REPRODUCIBILITY.md`](REPRODUCIBIL
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-en-dark.png">
-  <img src="output/figures/fig3-cost-en.png" width="100%" alt="99th percentile of sojourn time against the number of cells, at loads 0.8 and 0.9, with uniform keys. One pool stays at 4.6. Key affinity climbs past 400 from 30 cells on. Per-request splitting reaches 12.0 and 23.3 at 60 cells, round robin 7.1 and 12.5, and shuffle sharding with a choice of two 5.3 and 5.9.">
+  <img src="output/figures/fig3-cost-en.png" width="100%" alt="99th percentile of sojourn time against the number of cells, at loads 0.8 and 0.9, with uniform keys. One pool stays at 4.6. At 30 and 60 cells key affinity is at 324.8 and 439.7 at load 0.8, and at 432.6 and 455.2 at load 0.9. Per-request splitting reaches 12.0 and 23.3 at 60 cells, round robin 7.1 and 12.5, and shuffle sharding with a choice of two 5.3 and 5.9.">
 </picture>
 
 | Hypothesis | Role | Result |
 |---|---|---|
 | H1 the simulator reproduces the closed forms | gate | **pass**: 19 rows, 5 mutants, 10 transitions, 5 planted defects |
 | H2 round robin has a lower tail than per-request splitting where it queues | secondary | **pass**: 48 of 48 |
-| H3 Equation (9) predicts whether diluting or concentrating leaves fewer clients over budget | **primary** | **pass**: 21 of 21 clear configurations, with an inversion (+.912 at *b* = .01, −.088 at *b* = .1) |
+| H3 Equation (9) predicts whether diluting or concentrating leaves fewer clients over budget | **primary** | **pass**: 21 of 21 clear configurations out of 192 (in 164 the formula is undefined), with an inversion (+.912 at *b* = .01, −.088 at *b* = .1) |
 | H3c Equation (9) is calibrated | secondary | **pass**: 28 of 28, maximum error .007 |
-| H4 failed fraction under independent crashes follows Equation (6) | secondary | **fail**: 32 of 72; a precision failure at small *N*, not a bias |
-| H5 shuffle sharding with a choice of two beats key affinity | **primary** | **pass**: (a) 24 of 24, (b) 91% to 98% of the tail, (c) at least 96% stable |
+| H4 failed fraction under independent crashes follows Equation (6) | secondary | **fail**: only 32 of 72 cells within the margin (90% required); a precision failure at small *N*, not a bias |
+| H5 shuffle sharding with a choice of two beats key affinity | **primary** | **pass**: (a) 24 of 24 with rare poison, 12 to 60 cells and budgets of 5% and 10%, (b) with uniform keys, 91% to 98% of the tail lost to per-request splitting, (c) a stationary queue in at least 96% of the runs where key affinity was unstable and a stable split existed |
 | H5d with frequent poison, the choice of two loses to affinity | secondary | **fail**: 7 of 12 configurations went the opposite way |
 | H6 health checking turns a poison client into lost capacity (Equation 7) | **primary** | **pass**: 16 of 16 |
+
+**Where the choice of two holds.** 99th percentile of time in the system, in mean service times, at
+load 0.8 with exponential service; 95% interval of the mean over 30 runs in parentheses. Percentiles cover served requests only: a request
+that would take more than 500 mean service times counts as timed out.
+
+| Key popularity | Cells | One pool | Shuffle sharding, choice of two | Key affinity | Timed out: choice of two / affinity |
+|---|---|---|---|---|---|
+| uniform | 30 | 4.6 | 4.7 (4.7–4.7) | 324.8 (282.1–367.5) | 0.0% / 2.4% |
+| uniform | 60 | 4.6 | 5.3 (5.3–5.3) | 439.7 (430.5–448.9) | 0.0% / 9.0% |
+| exponent 0.8 | 30 | 4.6 | 5.0 (4.9–5.1) | 400.8 (362.8–438.7) | 0.0% / 30.2% |
+| exponent 0.8 | 60 | 4.6 | 178.0 (109.3–246.7) | 436.4 (424.9–448.0) | 7.9% / 36.3% |
+| exponent 1.1 | 30 | 4.6 | 364.1 (308.3–419.9) | 311.3 (237.3–385.3) | 25.6% / 49.9% |
+| exponent 1.1 | 60 | 4.6 | 229.2 (162.6–295.8) | 387.0 (347.7–426.3) | 35.9% / 56.6% |
+
+**What a rare poison client reaches.** Share of clients over their error budget, at load 0.8 with
+uniform keys.
+
+| Cells | Error budget | Per-request splitting | Shuffle sharding, choice of two | Key affinity |
+|---|---|---|---|---|
+| 12 | 1% | 100.0% | 2.9% | 8.8% |
+| 12 | 10% | 0.0% | 0.5% | 8.8% |
+| 60 | 1% | 40.4% | 0.7% | 17.0% |
+| 60 | 10% | 0.0% | 0.0% | 16.7% |
+
+With one pool, every client is over either budget. At 12 cells, per-request splitting leaves
+everyone over the strict budget and no one over the loose one: that is the inversion of H3. Key affinity reaches about
+1/*N* of the clients at 12 cells and far more at 60.
+With a budget of 0.1%, the order reverses at 12 cells: 31.4% of the clients over it with the choice of two, 8.8% with key affinity.
 
 Full verdicts: [`output/results.json`](output/results.json); figures (SVG, PDF, PNG, English and
 Portuguese): [`output/figures/`](output/figures/).
@@ -143,8 +168,8 @@ Portuguese): [`output/figures/`](output/figures/).
 **Claimed.** In this model, at equal capacity and with one metric, the router decides whether
 cells buy isolation and what they cost in tail; Equation (9) predicts the sign of "concentrate or
 dilute" from parameters alone where it is defined; shuffle sharding with a choice of two stayed
-close to one pool in tail and ahead of key affinity in clients affected under the measured
-conditions; sending only to live cells turns a frequent poison client into lost capacity, at the
+close to one pool in tail with uniform keys; with rare poison, at loads 0.8 and 0.9, key
+exponent 0 or 0.8, 12 to 60 cells and error budgets of 5% and 10%, it left fewer clients over budget than key affinity; sending only to live cells turns a frequent poison client into lost capacity, at the
 utilization Equation (7) predicts.
 
 **Not claimed.** This is a model, not telemetry: no retries, retry storms or metastable states,
@@ -169,19 +194,6 @@ The timestamped file is `data/preregistration.sha256`: it holds the SHA-256 of
 `data/prereg-code.sha256`, the list of frozen code and records. FreeTSA stamped it on 2026-12-22
 at 05:58:15 UTC (RFC 3161) and OpenTimestamps anchors it in Bitcoin. CI repeats Track 1 on every
 push.
-
-## Provenance and correction
-
-This repository started as academic coursework (versions 1.0.0 and 2.0.0, February 2026; version 2.0.0 is
-[DOI 10.5281/zenodo.18645894](https://doi.org/10.5281/zenodo.18645894)). That study compared unequal
-quantities: the monolith's time to database completion against the cells' time to acknowledgement, without
-the background completion; 50 slots against 100; and a ×5 service penalty applied to the monolith only. Both
-arms were overloaded (utilization 2.27 and 1.13), the "100.8% completed" figure divided acknowledgements by
-arrival rate × horizon, and every number came from one seed, with no tests. Measured to durable completion,
-only 25% to 32% of cell transactions finished within 1 s. Version 3.0.0 replaces it with the study above:
-same capacity, one metric from arrival to completion or failure, 30 replications, closed-form validation
-and a frozen analysis plan. The earlier code is kept unchanged in [`legacy/`](legacy/), at tags `v1.0.0` and
-`v2.0.0` and in the git history, as is the coursework PDF; none of its numbers is reused.
 
 ## Layout
 
@@ -216,8 +228,10 @@ LICENSES/             full licence texts
 **Carlos Ulisses Flores** — CTO and chief researcher, Codex Hash Research Laboratory.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[Project page](https://ulissesflores.com/en/repositorios/mit507-yape-architecture-sim) · [ulissesflores.com](https://ulissesflores.com)
 
 ## Citation
 
@@ -270,3 +284,10 @@ Exact entries from the paper's reference list (APA 7).
 - MacCárthaigh, C. (2019). *Workload isolation using shuffle-sharding*. Amazon Builders' Library. https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/
 - Mitzenmacher, M. (2001). The power of two choices in randomized load balancing. *IEEE Transactions on Parallel and Distributed Systems, 12*(10), 1094–1104. https://doi.org/10.1109/71.963420
 - Tsitsiklis, J. N., & Xu, K. (2012). On the power of (even a little) resource pooling. *Stochastic Systems, 2*(1), 1–66. https://doi.org/10.1287/11-SSY033
+
+## Provenance and correction
+
+The `mit507` in the repository name is a course code of American Global Tech University, not a link to
+the Massachusetts Institute of Technology. Versions 1.0.0 and 2.0.0 (February 2026) were coursework and
+compared unequal metrics and capacities; version 3.0.0 replaces them. The old code stays in
+[`legacy/`](legacy/) ([DOI](https://doi.org/10.5281/zenodo.18645894)); none of its numbers is reused.

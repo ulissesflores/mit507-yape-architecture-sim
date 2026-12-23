@@ -5,13 +5,13 @@
   <img src="assets/brand/banner-it-light.svg" width="100%" alt="Il prezzo dell'isolamento: quando conviene dividere un servizio in celle">
 </picture>
 
-<h3>A parità di capacità e con una sola metrica, dividere un servizio in celle compra isolamento solo attraverso il router: la suddivisione per richiesta paga la coda e non compra nulla, l'affinità per chiave compra isolamento e paga la coda con gli interessi, e lo shuffle sharding con scelta tra due resta vicino al gruppo unico su entrambi.</h3>
+<h3>Dividere un servizio in celle può contenere un cliente difettoso. Quanto costa dipende dal router e da quanto è uniforme l'uso da parte dei clienti.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18641335.svg)](https://doi.org/10.5281/zenodo.18641335)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-174%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-179%20passing-brightgreen.svg)](tests/)
 [![Pre-registered](https://img.shields.io/badge/pre--registered-RFC%203161%20%2B%20OpenTimestamps-informational.svg)](data/PREREGISTRATION.md)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![CI](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml)
@@ -25,20 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Risultato.** Con 120 server e una sola metrica (dall'arrivo al completamento o al fallimento),
-> su 34.020 esecuzioni preregistrate: la suddivisione casuale per richiesta allunga la coda man mano
-> che si aggiungono celle e distribuisce su tutti il danno di un cliente avvelenato; l'affinità per
-> chiave confina quel danno a circa 1/*N* dei clienti, ma lo squilibrio dell'hash sovraccarica le
-> celle anche con chiavi uniformi (**99° percentile di 439,7 contro 4,6 del gruppo unico con
-> *N* = 60**). Una formula per cliente fissata prima delle esecuzioni ha indovinato il segno di
-> "concentrare o diluire" in **21 su 21** configurazioni chiare. Lo shuffle sharding con scelta tra
-> due **recupera dal 91% al 98% della coda persa** e ha lasciato meno clienti oltre il loro budget di
-> errore rispetto all'affinità per chiave in **24 su 24** configurazioni. Due ipotesi secondarie sono
-> fallite e sono riportate.
+> **Risultato.** In una simulazione con servizio esponenziale, 60 celle e un carico dell'80%, lo shuffle
+> sharding con scelta tra due ha mantenuto il 99° percentile del tempo nel sistema vicino al gruppo unico
+> quando i clienti erano ugualmente attivi: 5,3 contro 4,6 tempi medi di servizio. Con attività diseguale
+> tra i clienti (esponente di popolarità 0,8) è arrivato a 178,0, e il 7,9% delle richieste è scaduto e
+> non rientra in quel valore. Due ipotesi secondarie sono fallite e sono riportate sotto.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-it-dark.svg">
-  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre risultati con 60 celle e carico 0,8. Coda: il 99° percentile del tempo nel sistema è 4,6 per il gruppo unico, 12,0 per la suddivisione per richiesta, 5,3 per lo shuffle sharding con scelta tra due e 439,7 per l'affinità per chiave. Regola del segno: una formula fissata prima delle esecuzioni ha previsto quale router lascia meno clienti oltre il budget in 21 su 21 configurazioni chiare. Shuffle sharding: meno clienti oltre il budget rispetto all'affinità per chiave in 24 su 24 configurazioni, recuperando dal 91% al 98% della coda.">
+  <img src="assets/brand/findings-it-light.svg" width="100%" alt="Tre risultati. Coda, con 60 celle, carico 0,8 e chiavi uniformi: il 99° percentile del tempo nel sistema è 4,6 per il gruppo unico, 12,0 per la suddivisione per richiesta, 5,3 per lo shuffle sharding con scelta tra due e 439,7 per l'affinità per chiave. Regola del segno: una formula fissata prima delle esecuzioni ha previsto quale router lascia meno clienti oltre il budget in 21 su 21 configurazioni chiare, tutte con carico 0,8 e chiavi uniformi. Shuffle sharding: meno clienti oltre il budget rispetto all'affinità per chiave in 24 su 24 configurazioni con veleno raro, da 12 a 60 celle e budget di errore del 5% e 10%; con chiavi uniformi, recupera dal 91% al 98% della coda persa con la suddivisione per richiesta.">
 </picture>
 
 <picture>
@@ -67,9 +62,9 @@ italiano ed ebraico rimandano all'edizione inglese.
    stessa metrica, router per router.
 2. **Forme chiuse che decidono prima dei dati.** Equazioni per il costo in coda dei router statici (suddivisione per richiesta, affinità per chiave, round robin) e per
    la quota di clienti oltre il loro budget di errore con un cliente avvelenato (Equazioni da 1 a 9
-   dell'articolo), usate per scegliere e dare il segno a ogni configurazione testata a partire dai
-   soli parametri; la regola del segno ha retto in 21 su 21 configurazioni chiare, compresa
-   un'inversione al variare del budget.
+   dell'articolo), usate per scegliere le configurazioni del test del segno e prevedere il segno di
+   ciascuna dai soli parametri; la regola del segno ha retto in 21 su 21 configurazioni chiare, tutte con
+   carico 0,8 e chiavi uniformi, compresa un'inversione al variare del budget.
 3. **Un simulatore esatto, validato e preregistrato.** 19 righe a risposta nota contro le forme
    chiuse, mutanti e difetti piantati che devono essere scoperti, un piano di analisi congelato e
    marcato temporalmente, e ogni numero stampato verificato da un test contro le uscite.
@@ -82,7 +77,7 @@ italiano ed ebraico rimandano all'edizione inglese.
 | Clienti | 1.000 chiavi con popolarità Zipf, esponente 0, 0,8 o 1,1 |
 | Router | suddivisione casuale (Bernoulli) per richiesta, la stessa tra le celle vive (controllo di integrità), round robin, affinità per chiave, shuffle sharding con scelta tra due, shuffle sharding senza controllo di integrità |
 | Arresti | una cella muore con tutto ciò che contiene, resta fuori per 20 tempi medi di servizio e riparte vuota; arresti indipendenti o un cliente avvelenato le cui richieste difettose fanno cadere la cella in cui arrivano |
-| Metriche | 99° percentile del tempo nel sistema; frazione di fallimenti; quota di clienti la cui frazione di fallimenti supera un budget di errore *b* ∈ {,001, ,01, ,05, ,1} |
+| Metriche | 99° percentile del tempo nel sistema; frazione di fallimenti; quota di clienti la cui frazione di fallimenti supera un budget di errore *b* ∈ {0,001, 0,01, 0,05, 0,1} |
 | Griglia | 18.900 esecuzioni senza arresti e 15.120 con arresti; 30 repliche per configurazione, numeri casuali comuni |
 | Inferenza | appaiata per replica; Bonferroni entro ogni famiglia di ipotesi |
 | Preregistrazione | congelata e marcata temporalmente (RFC 3161 e OpenTimestamps) il 2026-12-22, prima della prima esecuzione confermativa |
@@ -124,19 +119,48 @@ Che cosa prova ogni sigillo e con quale precisione: [`REPRODUCIBILITY.md`](REPRO
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-it-dark.png">
-  <img src="assets/figures/fig3-cost-it.png" width="100%" alt="99° percentile del tempo nel sistema rispetto al numero di celle, con carichi 0,8 e 0,9 e chiavi uniformi. Il gruppo unico resta a 4,6. L'affinità per chiave supera 400 da 30 celle in poi. La suddivisione per richiesta arriva a 12,0 e 23,3 con 60 celle, il round robin a 7,1 e 12,5, e lo shuffle sharding con scelta tra due a 5,3 e 5,9.">
+  <img src="assets/figures/fig3-cost-it.png" width="100%" alt="99° percentile del tempo nel sistema rispetto al numero di celle, con carichi 0,8 e 0,9 e chiavi uniformi. Il gruppo unico resta a 4,6. Con 30 e 60 celle l'affinità per chiave è a 324,8 e 439,7 con carico 0,8, e a 432,6 e 455,2 con carico 0,9. La suddivisione per richiesta arriva a 12,0 e 23,3 con 60 celle, il round robin a 7,1 e 12,5, e lo shuffle sharding con scelta tra due a 5,3 e 5,9.">
 </picture>
 
 | Ipotesi | Ruolo | Risultato |
 |---|---|---|
 | H1 il simulatore riproduce le forme chiuse | cancello | **superata**: 19 righe, 5 mutanti, 10 transizioni, 5 difetti piantati |
 | H2 il round robin ha una coda più bassa della suddivisione per richiesta dove si accoda | secondaria | **superata**: 48 su 48 |
-| H3 l'Equazione (9) prevede se diluire o concentrare lascia meno clienti oltre il budget | **primaria** | **superata**: 21 su 21 configurazioni chiare, con un'inversione (+,912 con *b* = ,01, −,088 con *b* = ,1) |
-| H3c l'Equazione (9) è calibrata | secondaria | **superata**: 28 su 28, errore massimo ,007 |
-| H4 la frazione di fallimenti con arresti indipendenti segue l'Equazione (6) | secondaria | **fallita**: 32 su 72; un difetto di precisione con *N* piccolo, non una distorsione |
-| H5 lo shuffle sharding con scelta tra due batte l'affinità per chiave | **primaria** | **superata**: (a) 24 su 24, (b) dal 91% al 98% della coda, (c) almeno il 96% stabile |
+| H3 l'Equazione (9) prevede se diluire o concentrare lascia meno clienti oltre il budget | **primaria** | **superata**: 21 su 21 configurazioni chiare, tra 192 (in 164 la formula è indefinita), con un'inversione (+0,912 con *b* = 0,01, −0,088 con *b* = 0,1) |
+| H3c l'Equazione (9) è calibrata | secondaria | **superata**: 28 su 28, errore massimo 0,007 |
+| H4 la frazione di fallimenti con arresti indipendenti segue l'Equazione (6) | secondaria | **fallita**: solo 32 celle su 72 entro il margine (richiesto il 90%); un difetto di precisione con *N* piccolo, non una distorsione |
+| H5 lo shuffle sharding con scelta tra due batte l'affinità per chiave | **primaria** | **superata**: (a) 24 su 24 con veleno raro, da 12 a 60 celle e budget del 5% e 10%, (b) con chiavi uniformi, dal 91% al 98% della coda persa con la suddivisione per richiesta, (c) coda stazionaria in almeno il 96% delle esecuzioni in cui l'affinità era instabile ed esisteva una suddivisione stabile |
 | H5d con veleno frequente, la scelta tra due perde contro l'affinità | secondaria | **fallita**: 7 su 12 configurazioni sono andate in direzione opposta |
 | H6 il controllo di integrità trasforma un cliente avvelenato in capacità persa (Equazione 7) | **primaria** | **superata**: 16 su 16 |
+
+**Dove regge la scelta tra due.** 99° percentile del tempo nel sistema, in tempi medi di servizio, con
+carico 0,8 e servizio esponenziale; tra parentesi, l'intervallo al 95% della media di 30 esecuzioni.
+I percentili riguardano solo le richieste servite: quella che supererebbe 500 tempi medi di servizio conta
+come scaduta.
+
+| Popolarità delle chiavi | Celle | Gruppo unico | Shuffle sharding, scelta tra due | Affinità per chiave | Scadute: scelta tra due / affinità |
+|---|---|---|---|---|---|
+| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) | 0,0% / 2,4% |
+| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) | 0,0% / 9,0% |
+| esponente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) | 0,0% / 30,2% |
+| esponente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) | 7,9% / 36,3% |
+| esponente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) | 25,6% / 49,9% |
+| esponente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) | 35,9% / 56,6% |
+
+**Fin dove arriva un cliente avvelenato raro.** Quota di clienti oltre il loro budget di errore, con
+carico 0,8 e chiavi uniformi.
+
+| Celle | Budget di errore | Suddivisione per richiesta | Shuffle sharding, scelta tra due | Affinità per chiave |
+|---|---|---|---|---|
+| 12 | 1% | 100,0% | 2,9% | 8,8% |
+| 12 | 10% | 0,0% | 0,5% | 8,8% |
+| 60 | 1% | 40,4% | 0,7% | 17,0% |
+| 60 | 10% | 0,0% | 0,0% | 16,7% |
+
+Con il gruppo unico, tutti i clienti superano entrambi i budget. Con 12 celle, la suddivisione per richiesta
+lascia tutti oltre il budget stretto e nessuno oltre quello largo: è l'inversione di H3. L'affinità per chiave
+raggiunge circa 1/*N* dei clienti con 12 celle e molti di più con 60.
+Con un budget dello 0,1% l'ordine si inverte con 12 celle: il 31,4% dei clienti lo supera con la scelta tra due, l'8,8% con l'affinità per chiave.
 
 Verdetti completi: [`output/results.json`](output/results.json); figure (SVG, PDF, PNG, inglese e
 portoghese): [`output/figures/`](output/figures/).
@@ -146,8 +170,8 @@ portoghese): [`output/figures/`](output/figures/).
 **Si afferma.** In questo modello, a parità di capacità e con una sola metrica, il router decide se
 le celle comprano isolamento e quanto costano in coda; l'Equazione (9) prevede il segno di
 "concentrare o diluire" dai soli parametri, dove è definita; lo shuffle sharding con scelta tra due è
-rimasto vicino al gruppo unico in coda e davanti all'affinità per chiave quanto a clienti colpiti
-nelle condizioni misurate; inviare solo alle celle vive trasforma un cliente avvelenato frequente in
+rimasto vicino al gruppo unico in coda con chiavi uniformi; con veleno raro, con carichi 0,8 e 0,9, esponente 0 o 0,8,
+da 12 a 60 celle e budget di errore del 5% e 10%, ha lasciato meno clienti oltre il budget rispetto all'affinità per chiave; inviare solo alle celle vive trasforma un cliente avvelenato frequente in
 capacità persa, all'utilizzazione prevista dall'Equazione (7).
 
 **Non si afferma.** Questo è un modello, non telemetria: non ci sono nuovi tentativi, tempeste di
@@ -173,22 +197,6 @@ Il file marcato temporalmente è `data/preregistration.sha256`: contiene lo SHA-
 `data/prereg-code.sha256`, l'elenco del codice e dei registri congelati. FreeTSA lo ha marcato il
 2026-12-22 alle 05:58:15 UTC (RFC 3161) e OpenTimestamps lo ancora in Bitcoin. La CI ripete il
 Percorso 1 a ogni push.
-
-## Provenienza e correzione
-
-Questo repository è nato come lavoro accademico di corso (versioni 1.0.0 e 2.0.0, febbraio 2026;
-la versione 2.0.0 è il
-[DOI 10.5281/zenodo.18645894](https://doi.org/10.5281/zenodo.18645894)). Quello studio confrontava
-grandezze disuguali: il tempo del monolite fino al completamento sul database contro il tempo delle
-celle fino alla presa in carico, senza il completamento in background; 50 slot contro 100; e una
-penalità di servizio di ×5 applicata solo al monolite. Entrambi i bracci erano sovraccarichi
-(utilizzazione di 2,27 e 1,13), il dato "100,8% completate" divideva le prese in carico per tasso di
-arrivo × orizzonte, e tutti i numeri venivano da un solo seme, senza test. Misurate fino al
-completamento durevole, solo dal 25% al 32% delle transazioni delle celle terminavano entro 1 s. La
-versione 3.0.0 lo sostituisce con lo studio qui sopra: stessa capacità, una sola metrica dall'arrivo
-al completamento o al fallimento, 30 repliche, validazione con forme chiuse e un piano di analisi
-congelato. Il codice precedente resta invariato in [`legacy/`](legacy/), ai tag `v1.0.0` e `v2.0.0` e
-nella cronologia di git, come pure il PDF del lavoro di corso; nessuno dei suoi numeri è riutilizzato.
 
 ## Struttura
 
@@ -223,8 +231,10 @@ LICENSES/             full licence texts
 **Carlos Ulisses Flores** — CTO e ricercatore capo, Codex Hash Research Laboratory.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[Pagina del progetto](https://ulissesflores.com/it/repositorios/mit507-yape-architecture-sim) · [ulissesflores.com](https://ulissesflores.com)
 
 ## Citazione
 
@@ -277,3 +287,10 @@ Voci esatte dall'elenco dei riferimenti dell'articolo (APA 7).
 - MacCárthaigh, C. (2019). *Workload isolation using shuffle-sharding*. Amazon Builders' Library. https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/
 - Mitzenmacher, M. (2001). The power of two choices in randomized load balancing. *IEEE Transactions on Parallel and Distributed Systems, 12*(10), 1094–1104. https://doi.org/10.1109/71.963420
 - Tsitsiklis, J. N., & Xu, K. (2012). On the power of (even a little) resource pooling. *Stochastic Systems, 2*(1), 1–66. https://doi.org/10.1287/11-SSY033
+
+## Provenienza e correzione
+
+Il `mit507` nel nome del repository è un codice di corso della American Global Tech University, senza
+legami con il Massachusetts Institute of Technology. Le versioni 1.0.0 e 2.0.0 (febbraio 2026) erano un
+lavoro di corso e confrontavano metriche e capacità diseguali; la 3.0.0 le sostituisce. Il vecchio codice
+resta in [`legacy/`](legacy/) ([DOI](https://doi.org/10.5281/zenodo.18645894)); nessun suo numero è usato.

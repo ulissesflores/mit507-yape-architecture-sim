@@ -5,13 +5,13 @@
   <img src="assets/brand/banner-es-light.svg" width="100%" alt="El precio del aislamiento: cuándo compensa dividir un servicio en células">
 </picture>
 
-<h3>Con la misma capacidad y una sola métrica, dividir un servicio en células compra aislamiento solo a través del enrutador: el reparto por solicitud paga la cola y no compra nada, la afinidad por clave compra aislamiento y paga la cola con intereses, y el shuffle sharding con elección de dos se mantiene cerca del grupo único en ambos.</h3>
+<h3>Dividir un servicio en células puede contener a un cliente defectuoso. Lo que cuesta depende del enrutador y de cuán parejo es el uso de los clientes.</h3>
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.18641335.svg)](https://doi.org/10.5281/zenodo.18641335)
 [![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-blue.svg)](LICENSE)
 [![Content: CC BY 4.0](https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](pyproject.toml)
-[![Tests](https://img.shields.io/badge/tests-174%20passing-brightgreen.svg)](tests/)
+[![Tests](https://img.shields.io/badge/tests-179%20passing-brightgreen.svg)](tests/)
 [![Pre-registered](https://img.shields.io/badge/pre--registered-RFC%203161%20%2B%20OpenTimestamps-informational.svg)](data/PREREGISTRATION.md)
 [![Seals](https://img.shields.io/badge/reproducible-SHA--256%20seals-informational.svg)](REPRODUCIBILITY.md)
 [![CI](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml/badge.svg)](https://github.com/ulissesflores/mit507-yape-architecture-sim/actions/workflows/ci.yml)
@@ -25,20 +25,15 @@
 </div>
 
 > [!IMPORTANT]
-> **Hallazgo.** Con 120 servidores y una sola métrica (desde la llegada hasta la finalización o el
-> fallo), en 34.020 ejecuciones prerregistradas: el reparto aleatorio por solicitud alarga la cola a
-> medida que se añaden células y esparce entre todos el daño de un cliente envenenado; la afinidad
-> por clave confina ese daño a cerca de 1/*N* de los clientes, pero el desequilibrio del hash
-> sobrecarga células incluso con claves uniformes (**percentil 99 de 439,7 frente a 4,6 del grupo
-> único con *N* = 60**). Una fórmula por cliente fijada antes de las ejecuciones acertó el signo de
-> "concentrar o diluir" en **21 de 21** configuraciones claras. El shuffle sharding con elección de
-> dos **recupera del 91% al 98% de la cola perdida** y dejó menos clientes por encima de su
-> presupuesto de error que la afinidad por clave en **24 de 24** configuraciones. Dos hipótesis
-> secundarias fallaron y se informan.
+> **Hallazgo.** En una simulación con servicio exponencial, 60 células y una carga del 80%, el shuffle
+> sharding con elección de dos mantuvo el percentil 99 del tiempo en el sistema cerca del grupo único
+> cuando los clientes eran igual de activos: 5,3 frente a 4,6 tiempos medios de servicio. Con actividad
+> desigual entre los clientes (exponente de popularidad 0,8) llegó a 178,0, y el 7,9% de las solicitudes
+> agotó el tiempo y no entra en esa cifra. Dos hipótesis secundarias fallaron y se informan abajo.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/findings-es-dark.svg">
-  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres hallazgos con 60 células y carga 0,8. Cola: el percentil 99 del tiempo en el sistema es 4,6 para el grupo único, 12,0 para el reparto por solicitud, 5,3 para el shuffle sharding con elección de dos y 439,7 para la afinidad por clave. Regla de signo: una fórmula fijada antes de las ejecuciones predijo qué enrutador deja menos clientes sobre el presupuesto en 21 de 21 configuraciones claras. Shuffle sharding: menos clientes sobre el presupuesto que con afinidad por clave en 24 de 24 configuraciones, recuperando del 91% al 98% de la cola.">
+  <img src="assets/brand/findings-es-light.svg" width="100%" alt="Tres hallazgos. Cola, con 60 células, carga 0,8 y claves uniformes: el percentil 99 del tiempo en el sistema es 4,6 para el grupo único, 12,0 para el reparto por solicitud, 5,3 para el shuffle sharding con elección de dos y 439,7 para la afinidad por clave. Regla de signo: una fórmula fijada antes de las ejecuciones predijo qué enrutador deja menos clientes sobre el presupuesto en 21 de 21 configuraciones claras, todas con carga 0,8 y claves uniformes. Shuffle sharding: menos clientes sobre el presupuesto que con afinidad por clave en 24 de 24 configuraciones con veneno raro, de 12 a 60 células y presupuestos de error del 5% y 10%; con claves uniformes, recupera del 91% al 98% de la cola perdida en el reparto por solicitud.">
 </picture>
 
 <picture>
@@ -66,9 +61,9 @@ italiano y hebreo apuntan a la edición en inglés.
    cuestan (agrupamiento perdido); aquí ambos se miden con la misma capacidad total, con la misma
    métrica, enrutador por enrutador.
 2. **Fórmulas cerradas que deciden antes de los datos.** Ecuaciones para el coste de cola de los enrutadores estáticos (reparto por solicitud, afinidad por clave, round robin) y para la fracción de clientes por encima de su presupuesto de error ante un cliente
-   envenenado (Ecuaciones 1 a 9 del artículo), usadas para elegir y dar signo a cada configuración
-   probada solo a partir de los parámetros; la regla de signo se cumplió en 21 de 21 configuraciones
-   claras, incluida una inversión cuando cambia el presupuesto.
+   envenenado (Ecuaciones 1 a 9 del artículo), usadas para elegir las configuraciones de la prueba
+   de signo y predecir el signo de cada una solo a partir de los parámetros; la regla de signo se cumplió en 21 de 21 configuraciones
+   claras, todas con carga 0,8 y claves uniformes, incluida una inversión cuando cambia el presupuesto.
 3. **Un simulador exacto, validado y prerregistrado.** 19 filas de respuesta conocida frente a las
    fórmulas cerradas, mutantes y defectos plantados que deben detectarse, un plan de análisis
    congelado y sellado en el tiempo, y cada número impreso comprobado por una prueba contra las
@@ -82,7 +77,7 @@ italiano y hebreo apuntan a la edición en inglés.
 | Clientes | 1.000 claves con popularidad Zipf, exponente 0, 0,8 o 1,1 |
 | Enrutadores | reparto aleatorio (Bernoulli) por solicitud, el mismo entre células vivas (comprobación de salud), round robin, afinidad por clave, shuffle sharding con elección de dos, shuffle sharding sin comprobación de salud |
 | Caídas | una célula muere con todo lo que contiene, queda fuera durante 20 tiempos medios de servicio y reinicia vacía; caídas independientes o un cliente envenenado cuyas solicitudes defectuosas tumban la célula en la que caen |
-| Métricas | percentil 99 del tiempo en el sistema; fracción de fallos; fracción de clientes cuya fracción de fallos supera un presupuesto de error *b* ∈ {,001, ,01, ,05, ,1} |
+| Métricas | percentil 99 del tiempo en el sistema; fracción de fallos; fracción de clientes cuya fracción de fallos supera un presupuesto de error *b* ∈ {0,001, 0,01, 0,05, 0,1} |
 | Rejilla | 18.900 ejecuciones sin caídas y 15.120 con caídas; 30 réplicas por configuración, números aleatorios comunes |
 | Inferencia | pareada por réplica; Bonferroni dentro de cada familia de hipótesis |
 | Prerregistro | congelado y sellado en el tiempo (RFC 3161 y OpenTimestamps) el 2026-12-22, antes de la primera ejecución confirmatoria |
@@ -125,19 +120,48 @@ Qué prueba cada sello y con qué precisión: [`REPRODUCIBILITY.md`](REPRODUCIBI
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/figures/fig3-cost-es-dark.png">
-  <img src="assets/figures/fig3-cost-es.png" width="100%" alt="Percentil 99 del tiempo en el sistema frente al número de células, con cargas 0,8 y 0,9 y claves uniformes. El grupo único se mantiene en 4,6. La afinidad por clave supera 400 a partir de 30 células. El reparto por solicitud llega a 12,0 y 23,3 con 60 células, el round robin a 7,1 y 12,5, y el shuffle sharding con elección de dos a 5,3 y 5,9.">
+  <img src="assets/figures/fig3-cost-es.png" width="100%" alt="Percentil 99 del tiempo en el sistema frente al número de células, con cargas 0,8 y 0,9 y claves uniformes. El grupo único se mantiene en 4,6. Con 30 y 60 células, la afinidad por clave está en 324,8 y 439,7 con carga 0,8, y en 432,6 y 455,2 con carga 0,9. El reparto por solicitud llega a 12,0 y 23,3 con 60 células, el round robin a 7,1 y 12,5, y el shuffle sharding con elección de dos a 5,3 y 5,9.">
 </picture>
 
 | Hipótesis | Papel | Resultado |
 |---|---|---|
 | H1 el simulador reproduce las fórmulas cerradas | puerta | **pasa**: 19 filas, 5 mutantes, 10 transiciones, 5 defectos plantados |
 | H2 el round robin tiene menor cola que el reparto por solicitud donde hay espera | secundaria | **pasa**: 48 de 48 |
-| H3 la Ecuación (9) predice si diluir o concentrar deja menos clientes sobre el presupuesto | **primaria** | **pasa**: 21 de 21 configuraciones claras, con una inversión (+,912 con *b* = ,01, −,088 con *b* = ,1) |
-| H3c la Ecuación (9) está calibrada | secundaria | **pasa**: 28 de 28, error máximo ,007 |
-| H4 la fracción de fallos con caídas independientes sigue la Ecuación (6) | secundaria | **falla**: 32 de 72; un fallo de precisión con *N* pequeño, no un sesgo |
-| H5 el shuffle sharding con elección de dos supera a la afinidad por clave | **primaria** | **pasa**: (a) 24 de 24, (b) del 91% al 98% de la cola, (c) al menos 96% estable |
+| H3 la Ecuación (9) predice si diluir o concentrar deja menos clientes sobre el presupuesto | **primaria** | **pasa**: 21 de 21 configuraciones claras, entre 192 (en 164 la fórmula queda indefinida), con una inversión (+0,912 con *b* = 0,01, −0,088 con *b* = 0,1) |
+| H3c la Ecuación (9) está calibrada | secundaria | **pasa**: 28 de 28, error máximo 0,007 |
+| H4 la fracción de fallos con caídas independientes sigue la Ecuación (6) | secundaria | **falla**: solo 32 de 72 células dentro del margen (se exigía el 90%); un fallo de precisión con *N* pequeño, no un sesgo |
+| H5 el shuffle sharding con elección de dos supera a la afinidad por clave | **primaria** | **pasa**: (a) 24 de 24 con veneno raro, de 12 a 60 células y presupuestos del 5% y 10%, (b) con claves uniformes, del 91% al 98% de la cola perdida en el reparto por solicitud, (c) cola estacionaria en al menos el 96% de las ejecuciones en que la afinidad era inestable y había un reparto estable |
 | H5d con veneno frecuente, la elección de dos pierde contra la afinidad | secundaria | **falla**: 7 de 12 configuraciones fueron en sentido contrario |
 | H6 la comprobación de salud convierte a un cliente envenenado en capacidad perdida (Ecuación 7) | **primaria** | **pasa**: 16 de 16 |
+
+**Dónde se sostiene la elección de dos.** Percentil 99 del tiempo en el sistema, en tiempos medios de
+servicio, con carga 0,8 y servicio exponencial; entre paréntesis, el intervalo del 95% de la media de
+30 ejecuciones. Los percentiles cubren solo las solicitudes atendidas: la que pasaría de 500 tiempos
+medios de servicio cuenta como tiempo agotado.
+
+| Popularidad de las claves | Células | Grupo único | Shuffle sharding, elección de dos | Afinidad por clave | Tiempo agotado: elección de dos / afinidad |
+|---|---|---|---|---|---|
+| uniforme | 30 | 4,6 | 4,7 (4,7–4,7) | 324,8 (282,1–367,5) | 0,0% / 2,4% |
+| uniforme | 60 | 4,6 | 5,3 (5,3–5,3) | 439,7 (430,5–448,9) | 0,0% / 9,0% |
+| exponente 0,8 | 30 | 4,6 | 5,0 (4,9–5,1) | 400,8 (362,8–438,7) | 0,0% / 30,2% |
+| exponente 0,8 | 60 | 4,6 | 178,0 (109,3–246,7) | 436,4 (424,9–448,0) | 7,9% / 36,3% |
+| exponente 1,1 | 30 | 4,6 | 364,1 (308,3–419,9) | 311,3 (237,3–385,3) | 25,6% / 49,9% |
+| exponente 1,1 | 60 | 4,6 | 229,2 (162,6–295,8) | 387,0 (347,7–426,3) | 35,9% / 56,6% |
+
+**Hasta dónde llega un cliente envenenado raro.** Fracción de clientes por encima de su presupuesto de
+error, con carga 0,8 y claves uniformes.
+
+| Células | Presupuesto de error | Reparto por solicitud | Shuffle sharding, elección de dos | Afinidad por clave |
+|---|---|---|---|---|
+| 12 | 1% | 100,0% | 2,9% | 8,8% |
+| 12 | 10% | 0,0% | 0,5% | 8,8% |
+| 60 | 1% | 40,4% | 0,7% | 17,0% |
+| 60 | 10% | 0,0% | 0,0% | 16,7% |
+
+Con el grupo único, todos los clientes superan ambos presupuestos. Con 12 células, el reparto por solicitud
+deja a todos por encima del presupuesto estricto y a nadie por encima del holgado: esa es la inversión de H3.
+La afinidad por clave alcanza a cerca de 1/*N* de los clientes con 12 células y a muchos más con 60.
+Con un presupuesto del 0,1%, el orden se invierte con 12 células: el 31,4% de los clientes lo supera con la elección de dos y el 8,8% con la afinidad por clave.
 
 Veredictos completos: [`output/results.json`](output/results.json); figuras (SVG, PDF, PNG, inglés y
 portugués): [`output/figures/`](output/figures/).
@@ -147,8 +171,8 @@ portugués): [`output/figures/`](output/figures/).
 **Se afirma.** En este modelo, con la misma capacidad y una sola métrica, el enrutador decide si las
 células compran aislamiento y cuánto cuestan en cola; la Ecuación (9) predice el signo de
 "concentrar o diluir" solo a partir de los parámetros, donde está definida; el shuffle sharding con
-elección de dos se mantuvo cerca del grupo único en cola y por delante de la afinidad por clave en
-clientes afectados en las condiciones medidas; enviar solo a células vivas convierte a un cliente
+elección de dos se mantuvo cerca del grupo único en cola con claves uniformes; con veneno raro, con cargas 0,8 y 0,9, exponente 0 o 0,8,
+de 12 a 60 células y presupuestos de error del 5% y 10%, dejó menos clientes sobre el presupuesto que la afinidad por clave; enviar solo a células vivas convierte a un cliente
 envenenado frecuente en capacidad perdida, en la utilización que predice la Ecuación (7).
 
 **No se afirma.** Esto es un modelo, no telemetría: no hay reintentos, tormentas de reintentos ni
@@ -174,23 +198,6 @@ El archivo sellado es `data/preregistration.sha256`: contiene el SHA-256 de
 `data/prereg-code.sha256`, la lista del código y los registros congelados. FreeTSA lo selló el
 2026-12-22 a las 05:58:15 UTC (RFC 3161) y OpenTimestamps lo ancla en Bitcoin. La CI repite la
 Pista 1 en cada push.
-
-## Procedencia y corrección
-
-Este repositorio comenzó como trabajo académico de curso (versiones 1.0.0 y 2.0.0, febrero de 2026;
-la versión 2.0.0 es el
-[DOI 10.5281/zenodo.18645894](https://doi.org/10.5281/zenodo.18645894)). Aquel estudio comparó
-cantidades desiguales: el tiempo del monolito hasta la finalización en la base de datos frente al
-tiempo de las células hasta el acuse de recibo, sin la finalización en segundo plano; 50 ranuras
-frente a 100; y una penalización de servicio de ×5 aplicada solo al monolito. Los dos brazos estaban
-sobrecargados (utilización de 2,27 y 1,13), la cifra de "100,8% completadas" dividía los acuses por
-tasa de llegada × horizonte, y todos los números procedían de una sola semilla, sin pruebas. Medidas
-hasta la finalización duradera, solo del 25% al 32% de las transacciones de las células terminaban en
-1 s. La versión 3.0.0 lo sustituye por el estudio anterior: misma capacidad, una sola métrica desde la
-llegada hasta la finalización o el fallo, 30 réplicas, validación con fórmulas cerradas y un plan de
-análisis congelado. El código anterior se conserva sin cambios en [`legacy/`](legacy/), en las
-etiquetas `v1.0.0` y `v2.0.0` y en el historial de git, al igual que el PDF del trabajo de curso;
-ninguno de sus números se reutiliza.
 
 ## Estructura
 
@@ -225,8 +232,10 @@ LICENSES/             full licence texts
 **Carlos Ulisses Flores** — CTO e investigador jefe, Codex Hash Research Laboratory.
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0002--6034--7765-a6ce39.svg)](https://orcid.org/0000-0002-6034-7765)
-[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com/research/)
+[![Website](https://img.shields.io/badge/web-ulissesflores.com-blue.svg)](https://ulissesflores.com)
 [![Lattes](https://img.shields.io/badge/Lattes-6905246706890561-green.svg)](https://lattes.cnpq.br/6905246706890561)
+
+[Página del proyecto](https://ulissesflores.com/es/repositorios/mit507-yape-architecture-sim) · [ulissesflores.com](https://ulissesflores.com)
 
 ## Cita
 
@@ -279,3 +288,11 @@ Entradas exactas de la lista de referencias del artículo (APA 7).
 - MacCárthaigh, C. (2019). *Workload isolation using shuffle-sharding*. Amazon Builders' Library. https://aws.amazon.com/builders-library/workload-isolation-using-shuffle-sharding/
 - Mitzenmacher, M. (2001). The power of two choices in randomized load balancing. *IEEE Transactions on Parallel and Distributed Systems, 12*(10), 1094–1104. https://doi.org/10.1109/71.963420
 - Tsitsiklis, J. N., & Xu, K. (2012). On the power of (even a little) resource pooling. *Stochastic Systems, 2*(1), 1–66. https://doi.org/10.1287/11-SSY033
+
+## Procedencia y corrección
+
+El `mit507` del nombre del repositorio es un código de asignatura de American Global Tech University,
+sin vínculo con el Massachusetts Institute of Technology. Las versiones 1.0.0 y 2.0.0 (febrero de 2026)
+fueron trabajo de curso y comparaban métricas y capacidades desiguales; la 3.0.0 las sustituye. El
+código antiguo sigue en [`legacy/`](legacy/) ([DOI](https://doi.org/10.5281/zenodo.18645894)); no se usa
+ninguno de sus números.
